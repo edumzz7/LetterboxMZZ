@@ -48,15 +48,26 @@ function LockedPanel({ title }: { title: string }) {
   );
 }
 
-export default function PublicDashboardLite({ user }: { user: RankedUser }) {
+export default function PublicDashboardLite({
+  user,
+  watchlist = false,
+}: {
+  user: RankedUser;
+  watchlist?: boolean;
+}) {
   const [, setLocation] = useLocation();
-  const [activeTab, setActiveTab] = useState<PublicTab>("movies");
+  const [activeTab, setActiveTab] = useState<PublicTab>(
+    watchlist ? "personal" : "movies",
+  );
 
   return (
     <main className="mx-auto flex w-full max-w-[1700px] flex-col gap-6 overflow-x-hidden px-3 py-6 sm:px-6 lg:px-8 lg:py-8">
       <AppHeader
         activeTab={activeTab}
-        onTabChange={setActiveTab}
+        onTabChange={(tab) => {
+          setActiveTab(tab);
+          if (watchlist) setLocation(`/${user.username}`);
+        }}
         canAccessHome={false}
         canAccessOscars
         onGoHome={() => setLocation("/")}
@@ -123,6 +134,8 @@ export default function PublicDashboardLite({ user }: { user: RankedUser }) {
               <ReviewsScreen />
             ) : activeTab === "dashboard" ? (
               <LockedPanel title="Perfil completo" />
+            ) : activeTab === "personal" ? (
+              <LockedPanel title="Watchlist" />
             ) : (
               <LockedPanel title="Predições do Oscar" />
             )}

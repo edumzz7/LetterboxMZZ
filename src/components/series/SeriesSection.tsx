@@ -12,6 +12,8 @@ interface SeriesSectionProps {
   canEdit: boolean;
   currentUserId?: string;
   publicReadOnly?: boolean;
+  /** Shows only the watchlist, without the status tabs. */
+  watchlistOnly?: boolean;
 }
 
 export default function SeriesSection({
@@ -19,6 +21,7 @@ export default function SeriesSection({
   canEdit,
   currentUserId,
   publicReadOnly = false,
+  watchlistOnly = false,
 }: SeriesSectionProps) {
   const [, setLocation] = useLocation();
   const {
@@ -28,7 +31,8 @@ export default function SeriesSection({
     deleteSeriesMutation,
     rateSeriesMutation,
   } = useSeries(userId);
-  const [filter, setFilter] = useState<SeriesStatus>("watched");
+  const [selectedFilter, setFilter] = useState<SeriesStatus>("watched");
+  const filter = watchlistOnly ? "watchlist" : selectedFilter;
   const [isExpanded, setIsExpanded] = useState(false);
   const [mobileVisibleCount, setMobileVisibleCount] = useState(10);
 
@@ -54,43 +58,49 @@ export default function SeriesSection({
         <h2 className="text-xl md:text-2xl font-light tracking-widest text-brand-gold">
           SERIES
         </h2>
-        <div className="flex items-center gap-4 text-xs md:text-sm tracking-widest font-light uppercase mt-1 md:mt-0">
-          <button
-            onClick={() => setFilter("watched")}
-            className={clsx(
-              "transition-colors pb-1",
-              filter === "watched"
-                ? "text-brand-gold border-b border-brand-gold"
-                : "text-brand-text-muted hover:text-brand-text",
-            )}
-          >
-            Vistas
-          </button>
-          <span className="text-[#333]">|</span>
-          <button
-            onClick={() => setFilter("watching")}
-            className={clsx(
-              "transition-colors pb-1",
-              filter === "watching"
-                ? "text-brand-gold border-b border-brand-gold"
-                : "text-brand-text-muted hover:text-brand-text",
-            )}
-          >
-            Em andamento
-          </button>
-          <span className="text-[#333]">|</span>
-          <button
-            onClick={() => setFilter("watchlist")}
-            className={clsx(
-              "transition-colors pb-1",
-              filter === "watchlist"
-                ? "text-brand-gold border-b border-brand-gold"
-                : "text-brand-text-muted hover:text-brand-text",
-            )}
-          >
+        {watchlistOnly ? (
+          <span className="text-xs font-light uppercase tracking-widest text-brand-text-muted md:text-sm">
             Watchlist
-          </button>
-        </div>{" "}
+          </span>
+        ) : (
+          <div className="flex items-center gap-4 text-xs md:text-sm tracking-widest font-light uppercase mt-1 md:mt-0">
+            <button
+              onClick={() => setFilter("watched")}
+              className={clsx(
+                "transition-colors pb-1",
+                filter === "watched"
+                  ? "text-brand-gold border-b border-brand-gold"
+                  : "text-brand-text-muted hover:text-brand-text",
+              )}
+            >
+              Vistas
+            </button>
+            <span className="text-[#333]">|</span>
+            <button
+              onClick={() => setFilter("watching")}
+              className={clsx(
+                "transition-colors pb-1",
+                filter === "watching"
+                  ? "text-brand-gold border-b border-brand-gold"
+                  : "text-brand-text-muted hover:text-brand-text",
+              )}
+            >
+              Em andamento
+            </button>
+            <span className="text-[#333]">|</span>
+            <button
+              onClick={() => setFilter("watchlist")}
+              className={clsx(
+                "transition-colors pb-1",
+                filter === "watchlist"
+                  ? "text-brand-gold border-b border-brand-gold"
+                  : "text-brand-text-muted hover:text-brand-text",
+              )}
+            >
+              Watchlist
+            </button>
+          </div>
+        )}
       </div>
 
       {seriesQuery.isLoading ? (

@@ -13,6 +13,8 @@ interface PersonalMoviesSectionProps {
   canEdit: boolean;
   currentUserId?: string;
   publicReadOnly?: boolean;
+  /** Shows only the watchlist, without the status tabs. */
+  watchlistOnly?: boolean;
 }
 
 export default function PersonalMoviesSection({
@@ -20,6 +22,7 @@ export default function PersonalMoviesSection({
   canEdit,
   currentUserId,
   publicReadOnly = false,
+  watchlistOnly = false,
 }: PersonalMoviesSectionProps) {
   const [, setLocation] = useLocation();
   const {
@@ -30,10 +33,11 @@ export default function PersonalMoviesSection({
     deleteMovieMutation,
   } = usePersonalMovies(userId);
   const { rateMutation } = useSocialActions();
-  const [filter, setFilter] = useState<"watchlist" | "watched">(
+  const [selectedFilter, setFilter] = useState<"watchlist" | "watched">(
     publicReadOnly ? "watched" : "watchlist",
   );
   const [optimisticMovies, setOptimisticMovies] = useState<PersonalMovie[]>([]);
+  const filter = watchlistOnly ? "watchlist" : selectedFilter;
   const [isExpanded, setIsExpanded] = useState(false);
   const [mobileVisibleCount, setMobileVisibleCount] = useState(10);
 
@@ -88,31 +92,37 @@ export default function PersonalMoviesSection({
         <h2 className="text-xl md:text-2xl font-light tracking-widest text-brand-gold">
           FILMES
         </h2>
-        <div className="flex items-center gap-4 text-xs md:text-sm tracking-widest font-light uppercase mt-1 md:mt-0">
-          <button
-            onClick={() => setFilter("watched")}
-            className={clsx(
-              "transition-colors pb-1",
-              filter === "watched"
-                ? "text-brand-gold border-b border-brand-gold"
-                : "text-brand-text-muted hover:text-brand-text",
-            )}
-          >
-            Vistos
-          </button>
-          <span className="text-[#333]">|</span>
-          <button
-            onClick={() => setFilter("watchlist")}
-            className={clsx(
-              "transition-colors pb-1",
-              filter === "watchlist"
-                ? "text-brand-gold border-b border-brand-gold"
-                : "text-brand-text-muted hover:text-brand-text",
-            )}
-          >
+        {watchlistOnly ? (
+          <span className="text-xs font-light uppercase tracking-widest text-brand-text-muted md:text-sm">
             Watchlist
-          </button>
-        </div>
+          </span>
+        ) : (
+          <div className="flex items-center gap-4 text-xs md:text-sm tracking-widest font-light uppercase mt-1 md:mt-0">
+            <button
+              onClick={() => setFilter("watched")}
+              className={clsx(
+                "transition-colors pb-1",
+                filter === "watched"
+                  ? "text-brand-gold border-b border-brand-gold"
+                  : "text-brand-text-muted hover:text-brand-text",
+              )}
+            >
+              Vistos
+            </button>
+            <span className="text-[#333]">|</span>
+            <button
+              onClick={() => setFilter("watchlist")}
+              className={clsx(
+                "transition-colors pb-1",
+                filter === "watchlist"
+                  ? "text-brand-gold border-b border-brand-gold"
+                  : "text-brand-text-muted hover:text-brand-text",
+              )}
+            >
+              Watchlist
+            </button>
+          </div>
+        )}
       </div>
 
       {moviesQuery.isLoading ? (

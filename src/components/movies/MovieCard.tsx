@@ -199,16 +199,18 @@ export default function MovieCard({
 
   const handleAddToWishlist = () => {
     if (!currentUserId || addedToWatchlist) return;
-    addMovieMutation.mutate({
-      titulo: movie.titulo,
-      capa_url: movie.capa_url,
-      source_movie_id: movie.source_movie_id,
-      status: "watchlist",
-      plataforma_slug: movie.plataforma_slug,
-      ano_lancamento: movie.ano_lancamento,
-      source: "manual",
-    });
-    setAddedToWatchlist(true);
+    addMovieMutation.mutate(
+      {
+        titulo: movie.titulo,
+        capa_url: movie.capa_url,
+        source_movie_id: movie.source_movie_id,
+        status: "watchlist",
+        plataforma_slug: movie.plataforma_slug,
+        ano_lancamento: movie.ano_lancamento,
+        source: "manual",
+      },
+      { onSuccess: () => setAddedToWatchlist(true) },
+    );
   };
 
   const resolveProviders = async () => {

@@ -126,11 +126,7 @@ export default function MovieDetailScreen({
   // Find if current user has this movie in their list
   const userMovieDoc = useMemo(() => {
     if (!movie) return null;
-    return userMovies.find(
-      (m) =>
-        m.source_movie_id === String(movie.id) ||
-        m.titulo.toLowerCase().trim() === movie.title.toLowerCase().trim(),
-    );
+    return userMovies.find((m) => m.source_movie_id === String(movie.id));
   }, [userMovies, movie]);
   const canEditUserReview = Boolean(
     currentUserId && userMovieDoc && userMovieDoc.user_id === currentUserId,
@@ -342,9 +338,13 @@ export default function MovieDetailScreen({
           {/* Action Buttons */}
           <div className="flex flex-wrap items-center justify-center md:justify-start gap-3">
             <button
-              onClick={handleToggleWatchlist}
+              onClick={() => {
+                // The mutation already reports failures in a toast.
+                handleToggleWatchlist().catch(() => {});
+              }}
               disabled={isPending || isGuest}
               title={isGuest ? "Entre para usar a watchlist" : undefined}
+              aria-pressed={userMovieDoc?.status === "watchlist"}
               className={clsx(
                 "flex items-center gap-2 py-3 px-6 rounded-xl text-xs font-semibold uppercase tracking-wider transition-all active:scale-95 border disabled:opacity-50 disabled:cursor-not-allowed",
                 userMovieDoc?.status === "watchlist"
@@ -368,9 +368,12 @@ export default function MovieDetailScreen({
 
             {canMarkWatched && (
               <button
-                onClick={handleToggleWatched}
+                onClick={() => {
+                  handleToggleWatched().catch(() => {});
+                }}
                 disabled={isPending || isGuest}
                 title={isGuest ? "Entre para marcar como visto" : undefined}
+                aria-pressed={userMovieDoc?.status === "watched"}
                 className={clsx(
                   "flex items-center gap-2 py-3 px-6 rounded-xl text-xs font-semibold uppercase tracking-wider transition-all active:scale-95 border disabled:opacity-50 disabled:cursor-not-allowed",
                   userMovieDoc?.status === "watched"

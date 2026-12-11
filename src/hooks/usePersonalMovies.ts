@@ -10,6 +10,7 @@ import {
   completeWatchParty,
   listActiveWatchParties,
 } from "../service/watchParties";
+import { showErrorToast, showToast } from "../utils/toast";
 
 export function usePersonalMovieMutations(userId: string | null) {
   const queryClient = useQueryClient();
@@ -49,7 +50,11 @@ export function usePersonalMovieMutations(userId: string | null) {
         void queryClient.invalidateQueries({ queryKey: ["users"] });
       }
       void queryClient.invalidateQueries({ queryKey: ["watchparties"] });
+      if (variables.status === "watchlist") {
+        showToast(`Adicionado à watchlist: ${variables.titulo}`);
+      }
     },
+    onError: showErrorToast,
   });
 
   const updatePlatformMutation = useMutation({
@@ -124,17 +129,33 @@ export function usePersonalMovieMutations(userId: string | null) {
         void queryClient.invalidateQueries({ queryKey: ["users"] });
       }
       void queryClient.invalidateQueries({ queryKey: ["watchparties"] });
+      if (variables.status === "watchlist") {
+        showToast("Movido para a watchlist");
+      }
     },
+    onError: showErrorToast,
   });
 
   const deleteMovieMutation = useMutation({
     mutationFn: deletePersonalMovie,
     onSuccess: (_data, deletedId) => {
+      const removed = queryClient
+        .getQueryData<PersonalMovie[]>(["personal-movies", userId])
+        ?.find((m) => m.id === deletedId);
       queryClient.setQueryData(
         ["personal-movies", userId],
         (old: PersonalMovie[] = []) => old.filter((m) => m.id !== deletedId),
       );
+      // Only watchlist items can be restored without losing points or reviews.
+      if (removed?.status === "watchlist") {
+        showToast(`Removido da watchlist: ${removed.titulo}`, {
+          onUndo: () => addMovieMutation.mutate(removed),
+        });
+      } else {
+        showToast("Removido da sua lista");
+      }
     },
+    onError: showErrorToast,
   });
 
   return {

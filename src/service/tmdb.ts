@@ -6,6 +6,7 @@ const TMDB_BASE_URL = "https://api.themoviedb.org/3";
 export interface TMDBMovie {
   id: number;
   title: string;
+  original_title?: string;
   release_date: string;
   poster_path: string | null;
   vote_average?: number;
@@ -16,6 +17,7 @@ export interface TMDBMovie {
 export interface TMDBSeries {
   id: number;
   name: string;
+  original_name?: string;
   first_air_date: string;
   poster_path: string | null;
   vote_average?: number;
@@ -69,7 +71,9 @@ export interface TMDBMultiResult {
   id: number;
   media_type: "movie" | "tv";
   title?: string;
+  original_title?: string;
   name?: string;
+  original_name?: string;
   release_date?: string;
   first_air_date?: string;
   poster_path: string | null;
@@ -634,6 +638,33 @@ export async function getCatalogPage(
     return { page, totalPages: 0, results: [] };
   }
 }
+
+const normalizeTitle = (title = "") =>
+  title
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
+
+/** TMDB ranks by popularity; titles typed in full must come before lookalikes. */
+export function exactTitleFirst<
+  T extends {
+    title?: string;
+    original_title?: string;
+    name?: string;
+    original_name?: string;
+  },
+>(results: T[], query: string): T[] {
+  const wanted = normalizeTitle(query);
+  const isExact = (item: T) =>
+    Boolean(wanted) &&
+    [item.title, item.original_title, item.name, item.original_name].some(
+      (title) => normalizeTitle(title) === wanted,
+    );
+  return [...results].sort((a, b) => Number(isExact(b)) - Number(isExact(a)));
+}
+
 export async function searchMovies(query: string): Promise<TMDBMovie[]> {
   if (!query || !query.trim()) return [];
 
@@ -650,7 +681,7 @@ export async function searchMovies(query: string): Promise<TMDBMovie[]> {
     if (!response.ok) throw new Error("TMDB Fetch Error");
 
     const data = await response.json();
-    return data.results || [];
+    return exactTitleFirst(data.results || [], query);
   } catch (error) {
     console.error("Error searching TMDB:", error);
     return [];
@@ -673,7 +704,7 @@ export async function searchSeries(query: string): Promise<TMDBSeries[]> {
     if (!response.ok) throw new Error("TMDB Fetch Error");
 
     const data = await response.json();
-    return data.results || [];
+    return exactTitleFirst(data.results || [], query);
   } catch (error) {
     console.error("Error searching TMDB series:", error);
     return [];
@@ -1044,10 +1075,11 @@ export async function searchMulti(
     if (!response.ok) throw new Error("TMDB Multi Fetch Error");
 
     const data = await response.json();
-    return (data.results || []).filter(
+    const media: TMDBMultiResult[] = (data.results || []).filter(
       (item: TMDBMultiResult) =>
         item.media_type === "movie" || item.media_type === "tv",
     );
+    return exactTitleFirst(media, query);
   } catch (error) {
     if (signal?.aborted) return [];
     console.error("Error searching TMDB multi:", error);

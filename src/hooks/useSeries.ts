@@ -13,6 +13,7 @@ import {
   listActiveWatchParties,
   updateWatchPartyProgress,
 } from "../service/watchParties";
+import { showErrorToast, showToast } from "../utils/toast";
 
 export function useSeriesMutations(userId: string | null) {
   const queryClient = useQueryClient();
@@ -88,6 +89,15 @@ export function useSeriesMutations(userId: string | null) {
       });
     },
     onSuccess: (data, variables) => {
+      const previous = queryClient
+        .getQueryData<SeriesEntry[]>(["series", userId])
+        ?.find((s) => s.id === variables.id);
+      if (
+        variables.status === "watchlist" &&
+        previous?.status !== "watchlist"
+      ) {
+        showToast("Movido para a watchlist");
+      }
       if (data) {
         queryClient.setQueryData(
           ["series", userId],
@@ -108,6 +118,7 @@ export function useSeriesMutations(userId: string | null) {
       void queryClient.invalidateQueries({ queryKey: ["users"] });
       void queryClient.invalidateQueries({ queryKey: ["watchparties"] });
     },
+    onError: showErrorToast,
   });
 
   const addSeriesMutation = useMutation({
@@ -140,7 +151,10 @@ export function useSeriesMutations(userId: string | null) {
       }
       return addSeries(userId as string, newSeries);
     },
-    onSuccess: (data) => {
+    onSuccess: (data, variables) => {
+      if (variables.status === "watchlist") {
+        showToast(`Adicionado à watchlist: ${variables.titulo}`);
+      }
       if (data) {
         queryClient.setQueryData(
           ["series", userId],
@@ -152,15 +166,28 @@ export function useSeriesMutations(userId: string | null) {
       void queryClient.invalidateQueries({ queryKey: ["users"] });
       void queryClient.invalidateQueries({ queryKey: ["watchparties"] });
     },
+    onError: showErrorToast,
   });
 
   const deleteSeriesMutation = useMutation({
     mutationFn: deleteSeries,
     onSuccess: (_data, deletedId) => {
+      const removed = queryClient
+        .getQueryData<SeriesEntry[]>(["series", userId])
+        ?.find((s) => s.id === deletedId);
       queryClient.setQueryData(["series", userId], (old: SeriesEntry[] = []) =>
         old.filter((s) => s.id !== deletedId),
       );
+      // Only watchlist items can be restored without losing points or reviews.
+      if (removed?.status === "watchlist") {
+        showToast(`Removido da watchlist: ${removed.titulo}`, {
+          onUndo: () => addSeriesMutation.mutate(removed),
+        });
+      } else {
+        showToast("Removido da sua lista");
+      }
     },
+    onError: showErrorToast,
   });
 
   const rateSeriesMutation = useMutation({

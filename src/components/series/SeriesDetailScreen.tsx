@@ -165,9 +165,7 @@ export default function SeriesDetailScreen({
   // Match current user's local series document
   const userSeriesDoc = useMemo(() => {
     if (!series) return null;
-    return userSeriesList.find(
-      (s) => s.titulo.toLowerCase().trim() === series.name.toLowerCase().trim(),
-    );
+    return userSeriesList.find((s) => s.source_movie_id === String(series.id));
   }, [userSeriesList, series]);
   const canEditUserReview = Boolean(
     currentUserId && userSeriesDoc && userSeriesDoc.user_id === currentUserId,
@@ -519,9 +517,13 @@ export default function SeriesDetailScreen({
           {/* Action Buttons */}
           <div className="flex flex-wrap items-center justify-center md:justify-start gap-3">
             <button
-              onClick={handleToggleWatchlistOnly}
+              onClick={() => {
+                // The mutation already reports failures in a toast.
+                handleToggleWatchlistOnly().catch(() => {});
+              }}
               disabled={isPending || isGuest}
               title={isGuest ? "Entre para usar a watchlist" : undefined}
+              aria-pressed={userSeriesDoc?.status === "watchlist"}
               className={clsx(
                 "flex items-center gap-2 py-3 px-6 rounded-xl text-xs font-semibold uppercase tracking-wider transition-all active:scale-95 border disabled:opacity-50",
                 userSeriesDoc?.status === "watchlist"

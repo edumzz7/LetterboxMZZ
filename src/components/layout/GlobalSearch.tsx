@@ -130,7 +130,7 @@ export default function GlobalSearch({
       )}
 
       {focused && query.trim() && (
-        <div className="absolute left-0 right-0 top-[calc(100%+8px)] z-100 overflow-hidden rounded-xl border border-[#252525] bg-[#080a0f] shadow-2xl">
+        <div className="absolute left-0 right-0 top-[calc(100%+8px)] z-100 max-h-[70dvh] overflow-y-auto overscroll-contain rounded-xl border border-[#252525] bg-[#080a0f] shadow-2xl">
           {[...userResults, ...results, ...personResults].length === 0 &&
           !loading ? (
             <p className="px-4 py-4 text-center text-xs text-brand-text-muted">
@@ -164,6 +164,18 @@ export default function GlobalSearch({
           {results.map((item) => {
             const movie = item.media_type === "movie";
             const title = movie ? item.title : item.name;
+            const originalTitle = movie
+              ? item.original_title
+              : item.original_name;
+            const year = (
+              (movie ? item.release_date : item.first_air_date) ?? ""
+            ).split("-")[0];
+            const details = [
+              year,
+              originalTitle !== title ? originalTitle : undefined,
+            ]
+              .filter(Boolean)
+              .join(" · ");
             return (
               <button
                 key={`${item.media_type}-${item.id}`}
@@ -181,15 +193,22 @@ export default function GlobalSearch({
                   <img
                     src={`https://image.tmdb.org/t/p/w92${item.poster_path}`}
                     alt=""
-                    className="h-9 w-6 rounded object-cover"
+                    className="h-10 w-7 shrink-0 rounded object-cover"
                   />
                 ) : (
-                  <span className="flex h-9 w-6 items-center justify-center rounded bg-brand-card">
+                  <span className="flex h-10 w-7 shrink-0 items-center justify-center rounded bg-brand-card">
                     <Film size={12} />
                   </span>
                 )}
-                <span className="min-w-0 flex-1 truncate text-sm text-brand-text">
-                  {title}
+                <span className="min-w-0 flex-1">
+                  <span className="line-clamp-2 text-sm text-brand-text">
+                    {title}
+                  </span>
+                  {details && (
+                    <span className="line-clamp-2 text-xs text-brand-text-muted">
+                      {details}
+                    </span>
+                  )}
                 </span>
                 <span className="text-[9px] uppercase tracking-wider text-brand-gold-alt">
                   {movie ? "filme" : "série"}

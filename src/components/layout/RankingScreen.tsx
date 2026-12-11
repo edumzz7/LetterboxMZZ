@@ -426,18 +426,19 @@ export default function RankingScreen({
     );
   }
 
+  const scrollToPoints = () =>
+    document
+      .getElementById("pontuacao")
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+
   return (
     <div className="space-y-8">
       {!isPointsSectionVisible && (
         <button
           type="button"
           aria-label="Ver detalhes da pontuação no fim da página"
-          onClick={() =>
-            document
-              .getElementById("pontuacao")
-              ?.scrollIntoView({ behavior: "smooth", block: "start" })
-          }
-          className="fixed bottom-5 right-4 z-40 inline-flex items-center gap-2 rounded-full border border-brand-gold/40 bg-[#080c14]/95 px-4 py-3 text-xs font-semibold text-brand-gold shadow-lg shadow-black/40 backdrop-blur transition hover:border-brand-gold hover:bg-brand-gold/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold sm:bottom-7 sm:right-7"
+          onClick={scrollToPoints}
+          className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] right-4 z-40 inline-flex items-center gap-2 rounded-full border border-brand-gold/40 bg-[#080c14]/95 px-4 py-3 text-xs font-semibold text-brand-gold shadow-lg shadow-black/40 backdrop-blur transition hover:border-brand-gold hover:bg-brand-gold/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold sm:right-7 lg:bottom-7"
         >
           <Icons.Coins size={16} />
           <span>Ver pontuação</span>
@@ -474,7 +475,7 @@ export default function RankingScreen({
                 Sua jornada cinéfila está em movimento. Cada filme, série e
                 interação aproxima você da próxima conquista.
               </p>
-              <div className="mt-4 flex flex-wrap gap-2 text-[10px] uppercase tracking-[0.12em]">
+              <div className="mt-4 flex flex-wrap items-center gap-2 text-[10px] uppercase tracking-[0.12em]">
                 <span className="rounded-full border border-white/10 bg-black/20 px-3 py-1.5 text-brand-text-muted">
                   @{user.username}
                 </span>
@@ -484,6 +485,14 @@ export default function RankingScreen({
                 <span className="rounded-full border border-white/10 bg-black/20 px-3 py-1.5 text-brand-text-muted">
                   {unlockedCount} conquistas
                 </span>
+                <button
+                  type="button"
+                  onClick={scrollToPoints}
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-full text-xs sm:px-3 normal-case tracking-normal text-brand-gold underline decoration-brand-gold/50 underline-offset-4 transition hover:text-brand-text lg:min-h-0"
+                >
+                  Como ganhar pontos
+                  <Icons.ArrowDown size={12} />
+                </button>
               </div>
             </div>
           </div>
@@ -621,7 +630,7 @@ export default function RankingScreen({
 
       <section
         id="pontuacao"
-        className="scroll-mt-6 rounded-3xl border border-[#151b28] bg-[#06080d] p-5 sm:p-7"
+        className="scroll-mt-28 rounded-3xl lg:scroll-mt-23 border border-[#151b28] bg-[#06080d] p-5 sm:p-7"
       >
         <div className="flex items-start gap-3">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-brand-gold/30 bg-brand-gold/10 text-brand-gold">

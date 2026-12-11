@@ -2,6 +2,7 @@ import { type ReactNode, useEffect, useRef } from "react";
 
 interface SmartStickySidebarProps {
   children: ReactNode;
+  /** Must match the sidebar's resting top; a larger value pushes it down on tall pages only. */
   topGap?: number;
   bottomGap?: number;
   className?: string;

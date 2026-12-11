@@ -94,32 +94,38 @@ function SidebarMediaItem({
   const handleAddToWatchlist = (e: React.MouseEvent) => {
     e.stopPropagation();
     if (addedToWatchlist) return;
+    const onSuccess = () => setAddedToWatchlist(true);
 
     if (item.type === "movie") {
-      addMovieMutation.mutate({
-        titulo: item.title,
-        capa_url: item.coverUrl,
-        source_movie_id: String(item.tmdbId),
-        status: "watchlist",
-        plataforma_slug: null,
-        ano_lancamento: details?.release_date
-          ? parseInt(details.release_date.split("-")[0], 10)
-          : null,
-        source: "manual",
-      });
+      addMovieMutation.mutate(
+        {
+          titulo: item.title,
+          capa_url: item.coverUrl,
+          source_movie_id: String(item.tmdbId),
+          status: "watchlist",
+          plataforma_slug: null,
+          ano_lancamento: details?.release_date
+            ? parseInt(details.release_date.split("-")[0], 10)
+            : null,
+          source: "manual",
+        },
+        { onSuccess },
+      );
     } else {
-      addSeriesMutation.mutate({
-        titulo: item.title,
-        capa_url: item.coverUrl,
-        source_movie_id: String(item.tmdbId),
-        status: "watchlist",
-        temporada: 1,
-        total_episodios: details?.number_of_episodes || 0,
-        episodios_vistos: 0,
-        plataforma_slug: null,
-      });
+      addSeriesMutation.mutate(
+        {
+          titulo: item.title,
+          capa_url: item.coverUrl,
+          source_movie_id: String(item.tmdbId),
+          status: "watchlist",
+          temporada: 1,
+          total_episodios: details?.number_of_episodes || 0,
+          episodios_vistos: 0,
+          plataforma_slug: null,
+        },
+        { onSuccess },
+      );
     }
-    setAddedToWatchlist(true);
   };
 
   const handleOpenDetails = () => {

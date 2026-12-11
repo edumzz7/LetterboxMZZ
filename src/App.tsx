@@ -112,7 +112,7 @@ function readStoredSession(): SessionUser | null {
 }
 
 function App() {
-  const [activeTab, setActiveTab] = useState<
+  const [selectedTab, setActiveTab] = useState<
     | "home"
     | "dashboard"
     | "oscars"
@@ -125,6 +125,8 @@ function App() {
   const [session, setSession] = useState<SessionUser | null>(storedSession);
   const [location, setLocation] = useLocation();
   const [match, params] = useRoute("/:username");
+  const [matchWatchlist, watchlistParams] = useRoute("/:username/watchlist");
+  const activeTab = matchWatchlist ? "personal" : selectedTab;
   const [matchMovie, movieParams] = useRoute("/filme/:id");
   const [matchSerie, serieParams] = useRoute("/serie/:id");
   const [matchActor, actorParams] = useRoute("/actor/:id");
@@ -245,7 +247,11 @@ function App() {
   }, []);
 
   const users: RankedUser[] = usersQuery.data || [];
-  const urlUsername = match ? params.username : null;
+  const urlUsername = match
+    ? params.username
+    : matchWatchlist
+      ? watchlistParams.username
+      : null;
   const publicRankingQuery = useQuery({
     queryKey: ["public-ranking"],
     queryFn: listPublicRanking,
@@ -313,7 +319,10 @@ function App() {
 
   useEffect(() => {
     if (urlUsername === "ranking") setLocation("/conquistas");
-  }, [urlUsername, setLocation]);
+    if (location === "/watchlist" && session) {
+      setLocation(`/${session.username}/watchlist`, { replace: true });
+    }
+  }, [urlUsername, location, session, setLocation]);
 
   useEffect(() => {
     if (!canAccessOscars && activeTab === "oscars") {
@@ -399,7 +408,8 @@ function App() {
     setSession(nextSession);
     if (nextSession) {
       localStorage.setItem(SESSION_KEY, JSON.stringify(nextSession));
-      setLocation(`/${nextSession.username}`);
+      // "/watchlist" redirects to the user's own list once logged in.
+      if (location !== "/watchlist") setLocation(`/${nextSession.username}`);
       return;
     }
 
@@ -673,12 +683,12 @@ function App() {
           </section>
         </main>
       ) : viewedUser ? (
-        <PublicDashboardLite user={viewedUser} />
+        <PublicDashboardLite user={viewedUser} watchlist={matchWatchlist} />
       ) : null;
     if (!session && viewedUser) {
       return (
         <div className="min-h-screen bg-brand-bg text-brand-text">
-          <PublicDashboardLite user={viewedUser} />
+          <PublicDashboardLite user={viewedUser} watchlist={matchWatchlist} />
           <PublicFooter />
         </div>
       );
@@ -855,7 +865,7 @@ function App() {
             {isProfileRoute && viewedUser && (
               <aside className="contents lg:block lg:self-stretch">
                 <SmartStickySidebar
-                  topGap={136}
+                  topGap={92}
                   bottomGap={16}
                   fixedTop={!isOwnDashboard}
                   className="order-3 flex flex-col gap-5 lg:w-65"
@@ -907,7 +917,7 @@ function App() {
                       className="mt-1 flex items-center gap-3 border-t border-white/10 px-3 pt-3 pb-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-text-muted transition hover:bg-white/5 hover:text-brand-text"
                     >
                       <Award size={16} strokeWidth={1.8} />
-                      <span>Minhas Conquistas</span>
+                      <span>Pontos e Conquistas</span>
                     </button>
                     <button
                       type="button"
@@ -1033,7 +1043,11 @@ function App() {
                         <button
                           key={tab.id}
                           type="button"
-                          onClick={() => setActiveTab(tab.id)}
+                          onClick={() => {
+                            setActiveTab(tab.id);
+                            if (matchWatchlist)
+                              setLocation(`/${viewedUser.username}`);
+                          }}
                           aria-current={
                             activeTab === tab.id ? "page" : undefined
                           }
@@ -1155,18 +1169,20 @@ function App() {
                     ) : activeTab === "reviews" ? (
                       <ReviewsScreen />
                     ) : (
-                      <>
+                      <div className="flex flex-col gap-12">
                         <PersonalMoviesSection
                           userId={viewedUser.id}
                           canEdit={isOwnDashboard}
                           currentUserId={session.id}
+                          watchlistOnly
                         />
                         <SeriesSection
                           userId={viewedUser.id}
                           canEdit={isOwnDashboard}
                           currentUserId={session.id}
+                          watchlistOnly
                         />
-                      </>
+                      </div>
                     )}
                   </div>
                 )
@@ -1176,7 +1192,7 @@ function App() {
             {isProfileRoute && viewedUser && (
               <aside className="order-4 min-w-0 lg:self-stretch">
                 <SmartStickySidebar
-                  topGap={136}
+                  topGap={92}
                   bottomGap={16}
                   className="flex flex-col gap-5"
                 >
@@ -1308,7 +1324,7 @@ function App() {
                 className="mt-2 flex items-center gap-3 border-t border-white/10 px-3 pt-4 pb-3 text-left text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-text-muted transition hover:bg-white/5 hover:text-brand-text"
               >
                 <Award size={17} strokeWidth={1.8} />
-                <span>Minhas Conquistas</span>
+                <span>Pontos e Conquistas</span>
               </button>
               <button
                 type="button"

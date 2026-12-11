@@ -24,7 +24,6 @@ import {
   getTvDetails,
   getTvSeasonEpisodes,
   getTvWatchProviders,
-  searchSeries,
   type TMDBSeasonEpisode,
   type TMDBTvSeasonMeta,
 } from "../../service/tmdb";
@@ -61,22 +60,16 @@ export default function SeriesCard({
 }: SeriesCardProps) {
   const [, setLocation] = useLocation();
 
-  const handleCardClick = async (event?: React.MouseEvent) => {
+  // Never look the id up by title: homonyms resolve to another series.
+  const tmdbSeriesId = Number(series.source_movie_id) || null;
+
+  const handleCardClick = (event?: React.MouseEvent) => {
     if (event) {
       event.preventDefault();
       event.stopPropagation();
     }
-    let currentId = tmdbSeriesId;
-    if (!currentId) {
-      const candidates = await searchSeries(series.titulo);
-      const picked = candidates[0];
-      if (picked) {
-        currentId = picked.id;
-        setTmdbSeriesId(currentId);
-      }
-    }
-    if (currentId) {
-      setLocation(`/serie/${currentId}`);
+    if (tmdbSeriesId) {
+      setLocation(`/serie/${tmdbSeriesId}`);
     }
   };
 
@@ -97,7 +90,6 @@ export default function SeriesCard({
       logo_path?: string | null;
     }>
   >([]);
-  const [tmdbSeriesId, setTmdbSeriesId] = useState<number | null>(null);
   const [seasonMeta, setSeasonMeta] = useState<TMDBTvSeasonMeta[]>([]);
   const [seasonEpisodes, setSeasonEpisodes] = useState<TMDBSeasonEpisode[]>([]);
   const [episodesLoading, setEpisodesLoading] = useState(false);
@@ -114,22 +106,7 @@ export default function SeriesCard({
   const [isReviewModalOpen, setIsReviewModalOpen] = useState(false);
   const [pendingRating, setPendingRating] = useState<number>(localRating);
   const [synopsisModalOpen, setSynopsisModalOpen] = useState(false);
-  const [resolvedTmdbId, setResolvedTmdbId] = useState<number | null>(null);
   const providersRef = useRef<HTMLDivElement | null>(null);
-
-  const handleOpenSynopsis = async () => {
-    let currentId = tmdbSeriesId;
-    if (!currentId) {
-      const candidates = await searchSeries(series.titulo);
-      const picked = candidates[0];
-      if (picked) {
-        currentId = picked.id;
-        setTmdbSeriesId(currentId);
-      }
-    }
-    setResolvedTmdbId(currentId);
-    setSynopsisModalOpen(true);
-  };
 
   const syncLocalState = () => {
     setLocalEps(series.episodios_vistos.toString());
@@ -158,21 +135,10 @@ export default function SeriesCard({
 
   const hydrateSeriesContext = async (seasonNumberArg: number | string) => {
     const seasonNumber = Number(seasonNumberArg);
-    let currentId = tmdbSeriesId;
-    if (!currentId) {
-      const candidates = await searchSeries(series.titulo);
-      const picked = candidates[0];
-      if (!picked) {
-        setSeasonMeta([]);
-        setSeasonEpisodes([]);
-        return;
-      }
-      currentId = picked.id;
-      setTmdbSeriesId(currentId);
-    }
+    if (!tmdbSeriesId) return;
 
     if (seasonMeta.length === 0) {
-      const details = await getTvDetails(currentId);
+      const details = await getTvDetails(tmdbSeriesId);
       if (details) {
         setSeasonMeta(details.seasons);
         const activeSeason = details.seasons.find(
@@ -184,7 +150,7 @@ export default function SeriesCard({
       }
     }
 
-    await loadSeasonEpisodes(currentId, seasonNumber);
+    await loadSeasonEpisodes(tmdbSeriesId, seasonNumber);
   };
 
   const limit = parseInt(localTotalEps, 10) || 1;
@@ -262,18 +228,10 @@ export default function SeriesCard({
     }
 
     let seasons = seasonMeta;
-    if (seasons.length === 0) {
-      let currentId = tmdbSeriesId || Number(series.source_movie_id);
-      if (!Number.isFinite(currentId) || currentId <= 0) {
-        const picked = (await searchSeries(series.titulo))[0];
-        currentId = picked?.id || 0;
-      }
-      if (currentId > 0) {
-        const details = await getTvDetails(currentId);
-        seasons = details?.seasons || [];
-        setTmdbSeriesId(currentId);
-        setSeasonMeta(seasons);
-      }
+    if (seasons.length === 0 && tmdbSeriesId) {
+      const details = await getTvDetails(tmdbSeriesId);
+      seasons = details?.seasons || [];
+      setSeasonMeta(seasons);
     }
     const regularSeasons = seasons
       .filter((season) => season.season_number > 0)
@@ -312,13 +270,10 @@ export default function SeriesCard({
   const showRating = isWatched && (canRate || localRating > 0);
 
   useEffect(() => {
-    if (series.total_episodios > 0 || !series.source_movie_id) return;
+    if (series.total_episodios > 0 || !tmdbSeriesId) return;
     let cancelled = false;
     const fetchTotal = async () => {
-      const id = Number(series.source_movie_id);
-      if (Number.isNaN(id)) return;
-      setTmdbSeriesId(id);
-      const details = await getTvDetails(id);
+      const details = await getTvDetails(tmdbSeriesId);
       if (cancelled || !details) return;
       const season = details.seasons.find(
         (s) => Number(s.season_number) === (series.temporada || 1),
@@ -332,7 +287,7 @@ export default function SeriesCard({
     return () => {
       cancelled = true;
     };
-  }, [series.source_movie_id, series.total_episodios, series.temporada]);
+  }, [tmdbSeriesId, series.total_episodios, series.temporada]);
 
   useEffect(() => {
     setLocalRating(series.rating ?? series.avaliacao ?? 0);
@@ -365,16 +320,10 @@ export default function SeriesCard({
   }, []);
 
   const resolveProviders = async () => {
-    if (providers.length > 0 || providersLoading) return;
+    if (!tmdbSeriesId || providers.length > 0 || providersLoading) return;
     setProvidersLoading(true);
     try {
-      const candidates = await searchSeries(series.titulo);
-      const picked = candidates[0];
-      if (!picked) {
-        setProviders([]);
-        return;
-      }
-      const nextProviders = await getTvWatchProviders(picked.id, "BR");
+      const nextProviders = await getTvWatchProviders(tmdbSeriesId, "BR");
       setProviders(nextProviders);
       await updateSeriesStreaming(series.id, JSON.stringify(nextProviders));
     } finally {
@@ -483,7 +432,7 @@ export default function SeriesCard({
                     <DropdownMenu.Item
                       onSelect={(e) => {
                         e.preventDefault();
-                        setTimeout(() => handleOpenSynopsis(), 50);
+                        setTimeout(() => setSynopsisModalOpen(true), 50);
                       }}
                       className="flex items-center gap-2 px-2 py-2 text-xs text-brand-text rounded-md cursor-pointer outline-none hover:bg-brand-gold/10 hover:text-brand-gold transition-colors focus:bg-brand-gold/10 focus:text-brand-gold"
                     >
@@ -847,7 +796,7 @@ export default function SeriesCard({
         isOpen={synopsisModalOpen}
         onOpenChange={setSynopsisModalOpen}
         title={series.titulo}
-        movieId={resolvedTmdbId}
+        movieId={tmdbSeriesId}
         mediaType="tv"
       />
     </>

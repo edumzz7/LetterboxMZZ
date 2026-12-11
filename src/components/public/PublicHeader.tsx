@@ -6,7 +6,7 @@ import {
   useState,
 } from "react";
 import { ChevronDown, Loader2, Lock, Menu, UserRound, X } from "lucide-react";
-import { useLocation } from "wouter";
+import { Link } from "wouter";
 import type { ReactElement, ReactNode } from "react";
 import type { SessionUser } from "../../types";
 
@@ -31,7 +31,6 @@ export default function PublicHeader({
   loginError,
   loginPending,
 }: PublicHeaderProps) {
-  const [, setLocation] = useLocation();
   const [visible, setVisible] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
@@ -67,11 +66,10 @@ export default function PublicHeader({
     return () =>
       document.removeEventListener("pointerdown", closeOnOutsidePointerDown);
   }, [loginOpen]);
-  const go = (path: string) => {
+  const closePanels = () => {
     setMenuOpen(false);
     setMobileSearchOpen(false);
     setLoginOpen(false);
-    setLocation(path);
   };
   const submitLogin = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -104,15 +102,15 @@ export default function PublicHeader({
     >
       <header className="relative border-b border-[#151b28] bg-[#06080d]/95 px-4 py-3 shadow-[0_12px_36px_rgba(0,0,0,0.25)] backdrop-blur sm:px-6 lg:px-8">
         <div className="relative mx-auto flex max-w-[1700px] items-center gap-2 sm:gap-3">
-          <button
-            type="button"
-            onClick={() => go("/")}
+          <Link
+            href="/"
+            onClick={closePanels}
             className="shrink-0 text-lg font-semibold uppercase tracking-[0.12em] text-brand-text sm:text-xl"
             aria-label="Ir para a home do CineRats"
           >
             <span className="text-brand-gold">C</span>ine
             <span className="text-brand-gold">R</span>ats
-          </button>
+          </Link>
           <div
             className={`min-w-0 flex-1 ${mobileSearchOpen ? "max-md:absolute max-md:inset-x-0 max-md:top-0 max-md:z-30" : ""}`}
           >
@@ -120,25 +118,25 @@ export default function PublicHeader({
           </div>
           <nav className="hidden items-center gap-4 xl:flex">
             {nav.map(([label, path]) => (
-              <button
+              <Link
                 key={path}
-                type="button"
-                onClick={() => go(path)}
+                href={path}
+                onClick={closePanels}
                 className="whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-text-muted transition hover:text-brand-gold"
               >
                 {label}
-              </button>
+              </Link>
             ))}
           </nav>
           <div className="flex shrink-0 items-center gap-1 sm:gap-2">
             {session ? (
-              <button
-                type="button"
-                onClick={() => go(`/${session.username}`)}
+              <Link
+                href={`/${session.username}`}
+                onClick={closePanels}
                 className="rounded-xl border border-brand-gold/40 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-gold transition hover:bg-brand-gold/10"
               >
                 Minha dashboard
-              </button>
+              </Link>
             ) : (
               <>
                 <div ref={loginDropdownRef} className="relative">
@@ -180,13 +178,13 @@ export default function PublicHeader({
                         />
                       </div>
                       <div className="flex items-center justify-between gap-3">
-                        <button
-                          type="button"
-                          onClick={() => go("/conta/esqueci-senha")}
+                        <Link
+                          href="/conta/esqueci-senha"
+                          onClick={closePanels}
                           className="text-[10px] uppercase tracking-[0.12em] text-brand-text-muted hover:text-brand-gold"
                         >
                           Esqueci minha senha
-                        </button>
+                        </Link>
                         <button
                           type="submit"
                           disabled={loginPending}
@@ -205,14 +203,14 @@ export default function PublicHeader({
                     </form>
                   )}
                 </div>
-                <button
-                  type="button"
-                  onClick={() => go("/cadastro")}
+                <Link
+                  href="/cadastro"
+                  onClick={closePanels}
                   className="rounded-xl bg-brand-gold px-2 py-2 text-[9px] font-semibold uppercase tracking-[0.08em] text-black transition hover:opacity-90 sm:px-3 sm:text-[10px] sm:tracking-[0.14em]"
                 >
                   <span className="sm:hidden">Criar conta</span>
                   <span className="hidden sm:inline">Crie sua conta</span>
-                </button>
+                </Link>
               </>
             )}
           </div>
@@ -231,14 +229,14 @@ export default function PublicHeader({
         {menuOpen && (
           <nav className="mx-auto mt-3 grid max-w-[1700px] grid-cols-2 gap-1 border-t border-white/5 pt-3 md:hidden">
             {nav.map(([label, path]) => (
-              <button
+              <Link
                 key={path}
-                type="button"
-                onClick={() => go(path)}
+                href={path}
+                onClick={closePanels}
                 className="rounded-lg px-3 py-2 text-left text-xs text-brand-text-muted hover:bg-white/5 hover:text-brand-gold"
               >
                 {label}
-              </button>
+              </Link>
             ))}
           </nav>
         )}

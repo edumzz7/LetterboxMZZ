@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { Bell } from "lucide-react";
-import { useLocation } from "wouter";
+import { Link } from "wouter";
 import { useUserActivity } from "../../hooks/useUserActivity";
 import { useSpecialNotifications } from "../../hooks/useSpecialNotifications";
 import SpecialNotificationsList from "./SpecialNotificationsList";
@@ -21,7 +21,6 @@ export default function ActivitiesScreen({
   isOwnDashboard,
   friendIds = [],
 }: ActivitiesScreenProps) {
-  const [, setLocation] = useLocation();
   const activityUserIds = useMemo(
     () =>
       isOwnDashboard ? [currentUserId, "global", ...friendIds] : [viewedUserId],
@@ -76,22 +75,30 @@ export default function ActivitiesScreen({
         <ul className="mt-3 divide-y divide-white/5">
           {activities.map((activity) => {
             const destination = activityDestination(activity);
+            const rowClass = "block w-full px-1 py-4 text-left transition";
+            const row = (
+              <>
+                <p className="text-sm leading-relaxed text-brand-text">
+                  {activity.message}
+                </p>
+                <p className="mt-1.5 text-[10px] uppercase tracking-[0.12em] text-brand-text-muted">
+                  {formatTimestamp(activity.created_at)}
+                </p>
+              </>
+            );
 
             return (
               <li key={activity.id}>
-                <button
-                  type="button"
-                  disabled={!destination}
-                  onClick={() => destination && setLocation(destination)}
-                  className="w-full px-1 py-4 text-left transition enabled:hover:rounded-xl enabled:hover:bg-white/5"
-                >
-                  <p className="text-sm leading-relaxed text-brand-text">
-                    {activity.message}
-                  </p>
-                  <p className="mt-1.5 text-[10px] uppercase tracking-[0.12em] text-brand-text-muted">
-                    {formatTimestamp(activity.created_at)}
-                  </p>
-                </button>
+                {destination ? (
+                  <Link
+                    href={destination}
+                    className={`${rowClass} hover:rounded-xl hover:bg-white/5`}
+                  >
+                    {row}
+                  </Link>
+                ) : (
+                  <div className={rowClass}>{row}</div>
+                )}
               </li>
             );
           })}

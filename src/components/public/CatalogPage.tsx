@@ -1,7 +1,7 @@
 ﻿import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { ChevronLeft, ChevronRight, Filter, Star, Tv } from "lucide-react";
-import { useLocation } from "wouter";
+import { Link, useLocation } from "wouter";
 import {
   getCatalogGenres,
   getCatalogPage,
@@ -193,6 +193,8 @@ export default function CatalogPage({ type, page }: CatalogPageProps) {
   };
   const routeFor = (target: number) =>
     `/${type === "movie" ? "movies" : "series"}${target <= 1 ? "" : `/page/${target}`}${location.includes("?") ? `?${location.split("?")[1]}` : ""}`;
+  const pageLinkClass =
+    "inline-flex h-10 items-center gap-1 rounded-xl border border-[#222] px-3 text-xs";
   const genresForType = (genreQuery.data || []).map((genre) => [
     String(genre.id),
     genre.name,
@@ -393,33 +395,41 @@ export default function CatalogPage({ type, page }: CatalogPageProps) {
             </div>
           )}
           <div className="mt-8 flex items-center justify-center gap-3">
-            <button
-              type="button"
-              disabled={page <= 1}
-              onClick={() => setLocation(routeFor(page - 1))}
-              className="inline-flex h-10 items-center gap-1 rounded-xl border border-[#222] px-3 text-xs disabled:opacity-40"
-            >
-              <ChevronLeft size={15} />
-              Anterior
-            </button>
+            {page > 1 ? (
+              <Link href={routeFor(page - 1)} className={pageLinkClass}>
+                <ChevronLeft size={15} />
+                Anterior
+              </Link>
+            ) : (
+              <span
+                aria-disabled="true"
+                className={`${pageLinkClass} opacity-40`}
+              >
+                <ChevronLeft size={15} />
+                Anterior
+              </span>
+            )}
             <span className="text-xs text-brand-text-muted">
               Página {page}
               {catalogQuery.data?.totalPages
                 ? ` de ${catalogQuery.data.totalPages}`
                 : ""}
             </span>
-            <button
-              type="button"
-              disabled={
-                !catalogQuery.data?.totalPages ||
-                page >= catalogQuery.data.totalPages
-              }
-              onClick={() => setLocation(routeFor(page + 1))}
-              className="inline-flex h-10 items-center gap-1 rounded-xl border border-[#222] px-3 text-xs disabled:opacity-40"
-            >
-              Próxima
-              <ChevronRight size={15} />
-            </button>
+            {catalogQuery.data?.totalPages &&
+            page < catalogQuery.data.totalPages ? (
+              <Link href={routeFor(page + 1)} className={pageLinkClass}>
+                Próxima
+                <ChevronRight size={15} />
+              </Link>
+            ) : (
+              <span
+                aria-disabled="true"
+                className={`${pageLinkClass} opacity-40`}
+              >
+                Próxima
+                <ChevronRight size={15} />
+              </span>
+            )}
           </div>
         </section>
       </div>
@@ -466,14 +476,10 @@ function MediaCard({
   type: "movie" | "tv";
   episodes?: number;
 }) {
-  const [, setLocation] = useLocation();
   const title = item.title || item.name || "Sem título";
   return (
-    <button
-      type="button"
-      onClick={() =>
-        setLocation(type === "tv" ? `/serie/${item.id}` : `/filme/${item.id}`)
-      }
+    <Link
+      href={type === "tv" ? `/serie/${item.id}` : `/filme/${item.id}`}
       className="group w-[calc((100vw-5rem)/3.333)] flex-none snap-start text-left sm:w-auto sm:flex-auto sm:snap-none"
     >
       <div className="aspect-2/3 overflow-hidden rounded-lg border border-[#222] bg-brand-card transition duration-300 group-hover:-translate-y-1 group-hover:border-brand-gold sm:rounded-xl">
@@ -497,6 +503,6 @@ function MediaCard({
         {(Number(item.vote_average || 0) / 2).toFixed(1)} TMDB{" "}
         {episodes ? `· ${episodes} eps.` : ""}
       </p>
-    </button>
+    </Link>
   );
 }

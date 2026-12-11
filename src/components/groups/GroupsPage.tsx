@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useLocation } from "wouter";
+import { Link, useLocation } from "wouter";
 import clsx from "clsx";
 import { Loader2, Mail, Plus, Search } from "lucide-react";
 import {
@@ -42,8 +42,9 @@ export default function GroupsPage() {
     ? Math.max(1, Math.ceil(searchQuery.data.total / searchQuery.data.pageSize))
     : 1;
 
+  const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
   const openGroup = (groupId: string) => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    scrollToTop();
     setLocation(groupPath(groupId));
   };
 
@@ -135,9 +136,9 @@ export default function GroupsPage() {
                   <ul className="mt-3 flex flex-col gap-2">
                     {invites.map((invite) => (
                       <li key={invite.requestId}>
-                        <button
-                          type="button"
-                          onClick={() => openGroup(invite.groupId)}
+                        <Link
+                          href={groupPath(invite.groupId)}
+                          onClick={scrollToTop}
                           className="flex w-full items-center gap-3 rounded-2xl border border-brand-gold/30 bg-brand-gold/5 px-4 py-3 text-left transition hover:bg-brand-gold/10"
                         >
                           <Mail
@@ -153,7 +154,7 @@ export default function GroupsPage() {
                           <span className="shrink-0 text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-gold">
                             Ver convite
                           </span>
-                        </button>
+                        </Link>
                       </li>
                     ))}
                   </ul>
@@ -182,7 +183,7 @@ export default function GroupsPage() {
                         <GroupCard
                           group={group}
                           role={group.role}
-                          onOpen={() => openGroup(group.id)}
+                          href={groupPath(group.id)}
                         />
                       </li>
                     ))}
@@ -236,10 +237,7 @@ export default function GroupsPage() {
                 >
                   {searchQuery.data!.items.map((group) => (
                     <li key={group.id} className="min-w-0">
-                      <GroupCard
-                        group={group}
-                        onOpen={() => openGroup(group.id)}
-                      />
+                      <GroupCard group={group} href={groupPath(group.id)} />
                     </li>
                   ))}
                 </ul>

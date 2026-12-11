@@ -9,7 +9,7 @@ import {
   Trophy,
   Tv,
 } from "lucide-react";
-import { useLocation } from "wouter";
+import { Link } from "wouter";
 import type { PersonalMovie, SeriesEntry, SessionUser } from "../../types";
 import homeHero from "../../assets/public/cinerats-home-hero.webp";
 import homeHeroMobile from "../../assets/public/cinerats-home-hero-mobile.webp";
@@ -40,7 +40,6 @@ function MediaRow({
   items: TMDBHomeMedia[];
   loading: boolean;
 }) {
-  const [, setLocation] = useLocation();
   const scrollerRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
@@ -104,16 +103,13 @@ function MediaRow({
             {items.slice(0, 10).map((item) => {
               const name = item.title || item.name || "Sem título";
               return (
-                <button
-                  key={`${item.media_type}-${item.id}`}
-                  type="button"
-                  onClick={() =>
-                    setLocation(
-                      item.media_type === "tv"
-                        ? `/serie/${item.id}`
-                        : `/filme/${item.id}`,
-                    )
+                <Link
+                  href={
+                    item.media_type === "tv"
+                      ? `/serie/${item.id}`
+                      : `/filme/${item.id}`
                   }
+                  key={`${item.media_type}-${item.id}`}
                   className="group w-41.5 shrink-0 text-left"
                 >
                   <div className="aspect-2/3 overflow-hidden rounded-xl border border-[#222] bg-brand-card transition duration-300 group-hover:-translate-y-1 group-hover:border-brand-gold">
@@ -139,7 +135,7 @@ function MediaRow({
                     />
                     {(Number(item.vote_average || 0) / 2).toFixed(1)} TMDB
                   </p>
-                </button>
+                </Link>
               );
             })}
           </div>
@@ -181,7 +177,6 @@ export default function PublicHome({
   series,
   favoriteGenre,
 }: PublicHomeProps) {
-  const [, setLocation] = useLocation();
   const rankingQuery = useQuery({
     queryKey: ["public-ranking"],
     queryFn: listPublicRanking,
@@ -239,13 +234,12 @@ export default function PublicHome({
               }
             </p>
             {!session && (
-              <button
-                type="button"
-                onClick={() => setLocation("/cadastro")}
-                className="mt-7 rounded-xl bg-brand-gold px-6 py-3 text-sm font-semibold text-black transition hover:opacity-90"
+              <Link
+                href={"/cadastro"}
+                className="mt-7 inline-block rounded-xl bg-brand-gold px-6 py-3 text-sm font-semibold text-black transition hover:opacity-90"
               >
                 {"Criar conta gr\u00e1tis"}
-              </button>
+              </Link>
             )}
           </div>
         </div>
@@ -272,10 +266,9 @@ export default function PublicHome({
             ))
           ) : ranking.length ? (
             ranking.map((user) => (
-              <button
+              <Link
+                href={`/${user.username}`}
                 key={user.username}
-                type="button"
-                onClick={() => setLocation(`/${user.username}`)}
                 className="flex items-center gap-3 rounded-2xl border border-white/5 bg-black/20 p-3 text-left transition hover:border-brand-gold/40 hover:bg-brand-gold/5"
               >
                 <span className="text-lg text-brand-gold">{user.rank}</span>
@@ -292,7 +285,7 @@ export default function PublicHome({
                     {user.totalPoints} MCoins
                   </span>
                 </span>
-              </button>
+              </Link>
             ))
           ) : (
             <p className="sm:col-span-2 lg:col-span-3 xl:col-span-5 rounded-2xl border border-red-500/20 bg-red-500/5 px-4 py-4 text-sm text-brand-text-muted">
@@ -341,20 +334,17 @@ export default function PublicHome({
                 />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-start justify-between gap-2">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setLocation(
-                          item.type === "movie"
-                            ? `/filme/${item.providerExternalId}`
-                            : `/serie/${item.providerExternalId}`,
-                        )
+                    <Link
+                      href={
+                        item.type === "movie"
+                          ? `/filme/${item.providerExternalId}`
+                          : `/serie/${item.providerExternalId}`
                       }
                       className="min-w-0 truncate text-left text-sm font-semibold text-brand-text transition hover:text-brand-gold"
                       title={`Abrir ${item.title}`}
                     >
                       {item.title}
-                    </button>
+                    </Link>
                     <span className="shrink-0 text-[10px] text-brand-text-muted">
                       {new Date(item.createdAt).toLocaleDateString("pt-BR")}
                     </span>
@@ -373,9 +363,8 @@ export default function PublicHome({
                   <p className="mt-3 line-clamp-3 wrap-break-word border-l-2 border-brand-gold/30 pl-3 text-xs italic leading-relaxed text-brand-text/90">
                     “{item.review}”
                   </p>
-                  <button
-                    type="button"
-                    onClick={() => setLocation(`/${item.username}`)}
+                  <Link
+                    href={`/${item.username}`}
                     className="mt-3 inline-flex max-w-full items-center gap-2 text-[10px] text-brand-text-muted transition hover:text-brand-gold"
                   >
                     <AvatarDisplay
@@ -386,7 +375,7 @@ export default function PublicHome({
                     <span className="truncate">
                       {item.displayName || item.username}
                     </span>
-                  </button>
+                  </Link>
                 </div>
               </article>
             ))}

@@ -1,5 +1,5 @@
 import { Clapperboard, Star, Tv } from "lucide-react";
-import { useLocation } from "wouter";
+import { Link } from "wouter";
 import {
   SIMILAR_MEDIA_MIN_RATING,
   type TMDBRecommendationItem,
@@ -18,7 +18,6 @@ export default function SimilarMediaSection({
   type,
   isLoading = false,
 }: SimilarMediaSectionProps) {
-  const [, setLocation] = useLocation();
   const mediaLabel = type === "movie" ? "filmes" : "séries";
   const visibleItems = items
     .filter(
@@ -64,16 +63,11 @@ export default function SimilarMediaSection({
             const rating = Number(item.vote_average || 0) / 2;
 
             return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() =>
-                  setLocation(
-                    type === "movie"
-                      ? `/filme/${item.id}`
-                      : `/serie/${item.id}`,
-                  )
+              <Link
+                href={
+                  type === "movie" ? `/filme/${item.id}` : `/serie/${item.id}`
                 }
+                key={item.id}
                 className="group flex min-w-0 cursor-pointer items-center gap-3 rounded-2xl border border-[#151515] bg-black/25 p-3 text-left transition hover:-translate-y-0.5 hover:border-brand-gold/50 hover:bg-brand-gold/5"
                 aria-label={`Abrir ${title}`}
               >
@@ -105,7 +99,7 @@ export default function SimilarMediaSection({
                     {rating ? `${rating.toFixed(1)} TMDB` : "Sem nota"}
                   </span>
                 </span>
-              </button>
+              </Link>
             );
           })}
         </div>

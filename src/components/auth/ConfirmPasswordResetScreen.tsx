@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "wouter";
 import { Film, Loader2, Lock, Mail, Hash } from "lucide-react";
 
 interface ConfirmPasswordResetScreenProps {
@@ -8,7 +9,6 @@ interface ConfirmPasswordResetScreenProps {
     password: string,
     confirmPassword: string,
   ) => Promise<void>;
-  onBackToLogin: () => void;
   error: string | null;
   isPending: boolean;
   initialEmail?: string;
@@ -17,7 +17,6 @@ interface ConfirmPasswordResetScreenProps {
 
 export default function ConfirmPasswordResetScreen({
   onSubmit,
-  onBackToLogin,
   error,
   isPending,
   initialEmail = "",
@@ -92,13 +91,9 @@ export default function ConfirmPasswordResetScreen({
           </div>
 
           <div className="flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-brand-text-muted mb-6">
-            <button
-              type="button"
-              onClick={onBackToLogin}
-              className="hover:text-brand-text"
-            >
+            <Link href="/" className="hover:text-brand-text">
               Voltar ao login
-            </button>
+            </Link>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-5">

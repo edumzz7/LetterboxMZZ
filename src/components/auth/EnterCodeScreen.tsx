@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "wouter";
 import { Film, Loader2, Lock, Hash } from "lucide-react";
 
 interface EnterCodeScreenProps {
@@ -8,7 +9,6 @@ interface EnterCodeScreenProps {
     password: string,
     confirmPassword: string,
   ) => Promise<void>;
-  onBackToLogin: () => void;
   error: string | null;
   isPending: boolean;
   initialEmail: string;
@@ -17,7 +17,6 @@ interface EnterCodeScreenProps {
 
 export default function EnterCodeScreen({
   onSubmit,
-  onBackToLogin,
   error,
   isPending,
   initialEmail,
@@ -97,13 +96,9 @@ export default function EnterCodeScreen({
             </div>
 
             <div className="flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-brand-text-muted mb-6">
-              <button
-                type="button"
-                onClick={onBackToLogin}
-                className="hover:text-brand-text"
-              >
+              <Link href="/" className="hover:text-brand-text">
                 Voltar ao login
-              </button>
+              </Link>
             </div>
 
             <form onSubmit={handleCodeSubmit} className="space-y-5">
@@ -197,13 +192,9 @@ export default function EnterCodeScreen({
           </div>
 
           <div className="flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-brand-text-muted mb-6">
-            <button
-              type="button"
-              onClick={onBackToLogin}
-              className="hover:text-brand-text"
-            >
+            <Link href="/" className="hover:text-brand-text">
               Voltar ao login
-            </button>
+            </Link>
           </div>
 
           <form onSubmit={handlePasswordSubmit} className="space-y-5">

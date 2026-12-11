@@ -1,19 +1,18 @@
 import clsx from "clsx";
 import { Crown } from "lucide-react";
+import { Link } from "wouter";
 import AvatarDisplay from "../layout/AvatarDisplay";
 import type { GroupRankingItem } from "../../types";
 
 interface GroupRankingListProps {
   items: GroupRankingItem[];
   currentUserId: string;
-  onSelectUser: (username: string) => void;
 }
 
 /** Same look as the general ranking rows in the sidebar, listing every member. */
 export default function GroupRankingList({
   items,
   currentUserId,
-  onSelectUser,
 }: GroupRankingListProps) {
   return (
     <ol className="flex flex-col gap-1.5">
@@ -22,9 +21,9 @@ export default function GroupRankingList({
         const isLeader = item.rank === 1 && item.totalPoints > 0;
         return (
           <li key={item.id}>
-            <button
-              type="button"
-              onClick={() => onSelectUser(item.username)}
+            <Link
+              href={`/${item.username}`}
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
               className={clsx(
                 "flex w-full min-w-0 items-center gap-3 rounded-xl border px-3 py-2 text-left transition",
                 isLeader ? "border-2 border-yellow-600" : "border-slate-400/40",
@@ -62,7 +61,7 @@ export default function GroupRankingList({
               <span className="shrink-0 text-xs font-semibold text-brand-gold">
                 {item.totalPoints} MCoins
               </span>
-            </button>
+            </Link>
           </li>
         );
       })}

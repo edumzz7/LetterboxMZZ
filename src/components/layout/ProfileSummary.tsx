@@ -1,4 +1,5 @@
 import { ChevronRight, UserCheck, UserPlus } from "lucide-react";
+import { Link } from "wouter";
 import type { RankedUser } from "../../types";
 import AvatarDisplay from "./AvatarDisplay";
 import { useFavorites } from "../../hooks/useFavorites";
@@ -6,13 +7,14 @@ import { useFavorites } from "../../hooks/useFavorites";
 interface ProfileSummaryProps {
   user: RankedUser;
   currentUserId: string;
-  onSelectUser: (id: string) => void;
+  /** URL of the logged user's own profile. */
+  ownProfileHref: string;
 }
 
 export default function ProfileSummary({
   user,
   currentUserId,
-  onSelectUser,
+  ownProfileHref,
 }: ProfileSummaryProps) {
   const { isUserFavorited, toggleFavorite, isToggling } =
     useFavorites(currentUserId);
@@ -65,13 +67,13 @@ export default function ProfileSummary({
       </div>
 
       {user.id !== currentUserId && (
-        <button
-          type="button"
-          onClick={() => onSelectUser(currentUserId)}
+        <Link
+          href={ownProfileHref}
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           className="mt-5 flex w-full items-center justify-center gap-1 border-t border-white/10 pt-4 text-[10px] uppercase tracking-[0.14em] text-brand-gold-alt hover:text-brand-gold"
         >
           Voltar ao meu perfil <ChevronRight size={13} />
-        </button>
+        </Link>
       )}
     </section>
   );

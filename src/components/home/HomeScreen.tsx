@@ -11,7 +11,7 @@ import {
   Star,
   Tv,
 } from "lucide-react";
-import { useLocation } from "wouter";
+import { Link } from "wouter";
 import type { PersonalMovie, SeriesEntry } from "../../types";
 import {
   getMovieRecommendations,
@@ -51,17 +51,13 @@ function toHomeMedia(
 }
 
 function HomeCard({ item }: { item: TMDBHomeMedia }) {
-  const [, setLocation] = useLocation();
   const title = item.title || item.name || "Sem título";
   const rating = Number(item.vote_average || 0) / 2;
 
   return (
-    <button
-      type="button"
-      onClick={() =>
-        setLocation(
-          item.media_type === "tv" ? `/serie/${item.id}` : `/filme/${item.id}`,
-        )
+    <Link
+      href={
+        item.media_type === "tv" ? `/serie/${item.id}` : `/filme/${item.id}`
       }
       className="group relative z-0 flex w-30.75 shrink-0 cursor-pointer flex-col gap-2 text-left transition hover:z-10 sm:w-35.25"
       aria-label={`Abrir ${title}`}
@@ -93,7 +89,7 @@ function HomeCard({ item }: { item: TMDBHomeMedia }) {
         <Star size={11} className="fill-brand-gold text-brand-gold" />{" "}
         {rating ? `${rating.toFixed(1)} TMDB` : "Sem nota"}
       </span>
-    </button>
+    </Link>
   );
 }
 

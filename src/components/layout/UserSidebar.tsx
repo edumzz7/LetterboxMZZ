@@ -17,7 +17,7 @@ import {
   useFavoritePeople,
 } from "../../hooks/useFavoritePeople";
 import { useQuery } from "@tanstack/react-query";
-import { useLocation } from "wouter";
+import { Link } from "wouter";
 import { motion } from "motion/react";
 import type { RankedUser } from "../../types";
 import AvatarDisplay from "./AvatarDisplay";
@@ -77,7 +77,6 @@ function SidebarMediaItem({
   currentUserId: string;
 }) {
   const [expanded, setExpanded] = useState(false);
-  const [, setLocation] = useLocation();
   const { addMovieMutation } = usePersonalMovieMutations(currentUserId);
   const { addSeriesMutation } = useSeriesMutations(currentUserId);
   const [addedToWatchlist, setAddedToWatchlist] = useState(false);
@@ -128,12 +127,8 @@ function SidebarMediaItem({
     }
   };
 
-  const handleOpenDetails = () => {
-    setExpanded(false);
-    setLocation(
-      item.type === "movie" ? `/filme/${item.tmdbId}` : `/serie/${item.tmdbId}`,
-    );
-  };
+  const detailsHref =
+    item.type === "movie" ? `/filme/${item.tmdbId}` : `/serie/${item.tmdbId}`;
 
   return (
     <Dialog.Root open={expanded} onOpenChange={setExpanded}>
@@ -190,10 +185,10 @@ function SidebarMediaItem({
         <Dialog.Overlay className="fixed inset-0 bg-black/80 backdrop-blur-sm z-60" />
         <Dialog.Content className="fixed left-[50%] top-[50%] z-70 w-[90vw] max-w-sm translate-x-[-50%] translate-y-[-50%] border border-[#222] bg-[#111] p-5 shadow-2xl rounded-xl">
           <div className="flex gap-4">
-            <button
-              type="button"
-              onClick={handleOpenDetails}
-              className="relative w-24 aspect-2/3 shrink-0 self-start rounded overflow-hidden border border-[#222] bg-black cursor-pointer transition-colors hover:border-brand-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
+            <Link
+              href={detailsHref}
+              onClick={() => setExpanded(false)}
+              className="relative block w-24 aspect-2/3 shrink-0 self-start rounded overflow-hidden border border-[#222] bg-black cursor-pointer transition-colors hover:border-brand-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
               aria-label={`Abrir página de ${item.title}`}
             >
               {item.coverUrl ? (
@@ -209,16 +204,16 @@ function SidebarMediaItem({
                   <Film size={24} className="text-[#333]" />
                 </div>
               )}
-            </button>
+            </Link>
             <div className="flex flex-col flex-1">
               <Dialog.Title className="text-lg font-medium text-brand-text mb-1 leading-tight">
-                <button
-                  type="button"
-                  onClick={handleOpenDetails}
+                <Link
+                  href={detailsHref}
+                  onClick={() => setExpanded(false)}
                   className="text-left cursor-pointer transition-colors hover:text-brand-gold focus:outline-none focus-visible:text-brand-gold"
                 >
                   {item.title}
-                </button>
+                </Link>
               </Dialog.Title>
               <span className="text-[10px] uppercase tracking-wider text-brand-gold-alt mb-3 block">
                 {item.type === "movie"
@@ -358,10 +353,12 @@ export default function UserSidebar({
                 {isSearchFocused && searchResults.length > 0 && (
                   <div className="absolute top-full -left-10 -right-2.5 sm:left-auto sm:right-0 mt-1 bg-[#0a0a0a] border border-[#222] rounded-lg shadow-xl z-50 overflow-hidden min-w-50 max-h-75 overflow-y-auto">
                     {searchResults.map((u) => (
-                      <button
+                      <Link
                         key={u.id}
+                        href={`/${u.username}`}
                         className="w-full text-left px-2.5 py-2 hover:bg-[#151515] text-brand-text transition-colors flex items-center gap-2"
                         onClick={(e) => {
+                          // Plain clicks keep the caller's navigation; modified clicks open a new tab.
                           e.preventDefault();
                           onSelectUser(u.id);
                           setSearchQuery("");
@@ -380,7 +377,7 @@ export default function UserSidebar({
                             (@{u.username})
                           </span>
                         </span>
-                      </button>
+                      </Link>
                     ))}
                   </div>
                 )}
@@ -444,15 +441,10 @@ export default function UserSidebar({
                 const isLeader = user.rank === 1;
 
                 return (
-                  <button
+                  <div
                     key={user.id}
-                    type="button"
-                    onClick={() => {
-                      onSelectUser(user.id);
-                      onClose();
-                    }}
                     className={clsx(
-                      "w-full rounded-xl border px-2.5 py-1.5 text-left transition",
+                      "relative w-full rounded-xl border transition",
                       isLeader
                         ? "border-2 border-yellow-600"
                         : "border-slate-400/40",
@@ -461,57 +453,69 @@ export default function UserSidebar({
                         : "bg-black/25 hover:border-[#656565]",
                     )}
                   >
-                    <div className="flex items-center justify-between gap-2 text-xs uppercase tracking-[0.12em]">
-                      <span className="text-brand-gold-alt">
-                        {user.rank}&ordm;
-                      </span>
-                      <span className="normal-case tracking-normal text-brand-gold">
-                        {user.mcoins} MCoins
-                      </span>
-                    </div>
+                    <Link
+                      href={`/${user.username}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onSelectUser(user.id);
+                        onClose();
+                      }}
+                      className="block w-full px-2.5 py-1.5 text-left"
+                    >
+                      <div className="flex items-center justify-between gap-2 text-xs uppercase tracking-[0.12em]">
+                        <span className="text-brand-gold-alt">
+                          {user.rank}&ordm;
+                        </span>
+                        <span className="normal-case tracking-normal text-brand-gold">
+                          {user.mcoins} MCoins
+                        </span>
+                      </div>
 
-                    <div className="mt-0.5 flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-2 min-w-0">
+                      <div className="mt-0.5 flex items-center justify-between gap-2">
                         <div
                           className={clsx(
-                            "w-8 h-8 rounded-full border flex items-center justify-center shrink-0",
-                            isSelected
-                              ? "border-brand-gold text-brand-gold"
-                              : "border-[#252525] text-brand-gold-alt",
+                            "flex items-center gap-2 min-w-0",
+                            !isCurrent && "pr-7",
                           )}
                         >
-                          <AvatarDisplay
-                            avatarId={user.avatar_id}
-                            className="w-full h-full"
-                            emojiClassName="text-lg"
-                          />
-                        </div>
-                        <p className="text-sm uppercase tracking-[0.14em] text-brand-text truncate">
-                          {user.display_name || user.username}{" "}
-                          {isCurrent ? "(Você)" : ""}
-                        </p>
-                      </div>
-                      {!isCurrent && (
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            toggleFavorite(user.id);
-                          }}
-                          className="p-1 hover:bg-white/5 rounded-full transition-colors shrink-0"
-                        >
-                          <Star
-                            size={16}
+                          <div
                             className={clsx(
-                              isUserFavorited(user.id)
-                                ? "fill-brand-gold text-brand-gold"
-                                : "text-brand-text-muted hover:text-white",
+                              "w-8 h-8 rounded-full border flex items-center justify-center shrink-0",
+                              isSelected
+                                ? "border-brand-gold text-brand-gold"
+                                : "border-[#252525] text-brand-gold-alt",
                             )}
-                          />
-                        </button>
-                      )}
-                    </div>
-                  </button>
+                          >
+                            <AvatarDisplay
+                              avatarId={user.avatar_id}
+                              className="w-full h-full"
+                              emojiClassName="text-lg"
+                            />
+                          </div>
+                          <p className="text-sm uppercase tracking-[0.14em] text-brand-text truncate">
+                            {user.display_name || user.username}{" "}
+                            {isCurrent ? "(Você)" : ""}
+                          </p>
+                        </div>
+                      </div>
+                    </Link>
+                    {!isCurrent && (
+                      <button
+                        type="button"
+                        onClick={() => toggleFavorite(user.id)}
+                        className="absolute bottom-2.5 right-2.5 p-1 hover:bg-white/5 rounded-full transition-colors shrink-0"
+                      >
+                        <Star
+                          size={16}
+                          className={clsx(
+                            isUserFavorited(user.id)
+                              ? "fill-brand-gold text-brand-gold"
+                              : "text-brand-text-muted hover:text-white",
+                          )}
+                        />
+                      </button>
+                    )}
+                  </div>
                 );
               })}
 
@@ -520,14 +524,15 @@ export default function UserSidebar({
                   <p className="text-[10px] uppercase tracking-[0.2em] text-brand-text-muted mb-1.5 px-2">
                     Sua Posição
                   </p>
-                  <button
-                    type="button"
-                    onClick={() => {
+                  <Link
+                    href={`/${currentUserItem.username}`}
+                    onClick={(e) => {
+                      e.preventDefault();
                       onSelectUser(currentUserItem.id);
                       onClose();
                     }}
                     className={clsx(
-                      "w-full rounded-xl border px-2.5 py-1.5 text-left transition",
+                      "block w-full rounded-xl border px-2.5 py-1.5 text-left transition",
                       selectedUserId === currentUserId
                         ? "bg-brand-gold/10 border-slate-400/40"
                         : "bg-black/25 border-slate-400/40 hover:border-[#656565]",
@@ -563,7 +568,7 @@ export default function UserSidebar({
                         (Você)
                       </p>
                     </div>
-                  </button>
+                  </Link>
                 </div>
               )}
             </div>

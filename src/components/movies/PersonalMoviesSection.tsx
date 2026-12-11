@@ -1,20 +1,25 @@
 import { useState } from "react";
 import clsx from "clsx";
-import { useLocation } from "wouter";
+import { Link } from "wouter";
 import { usePersonalMovies } from "../../hooks/usePersonalMovies";
+import { useRestoredState } from "../../hooks/useRestoredState";
 import { useSocialActions } from "../../hooks/useSocialActions";
 import type { PersonalMovie } from "../../types";
 import AddMovieDialog from "./AddMovieDialog";
 import MovieCard from "./MovieCard";
 import { PosterGridSkeleton } from "../ui/LoadingSkeleton";
 
+type MovieFilter = "watched" | "watchlist";
+
 interface PersonalMoviesSectionProps {
   userId: string;
   canEdit: boolean;
   currentUserId?: string;
   publicReadOnly?: boolean;
-  /** Shows only the watchlist, without the status tabs. */
-  watchlistOnly?: boolean;
+  /** Sub-tab shown; the URL owns it. */
+  filter: MovieFilter;
+  /** URL of each sub-tab, so the tabs are real links. */
+  filterHref: (filter: MovieFilter) => string;
 }
 
 export default function PersonalMoviesSection({
@@ -22,9 +27,9 @@ export default function PersonalMoviesSection({
   canEdit,
   currentUserId,
   publicReadOnly = false,
-  watchlistOnly = false,
+  filter,
+  filterHref,
 }: PersonalMoviesSectionProps) {
-  const [, setLocation] = useLocation();
   const {
     moviesQuery,
     addMovieMutation,
@@ -33,13 +38,15 @@ export default function PersonalMoviesSection({
     deleteMovieMutation,
   } = usePersonalMovies(userId);
   const { rateMutation } = useSocialActions();
-  const [selectedFilter, setFilter] = useState<"watchlist" | "watched">(
-    publicReadOnly ? "watched" : "watchlist",
-  );
   const [optimisticMovies, setOptimisticMovies] = useState<PersonalMovie[]>([]);
-  const filter = watchlistOnly ? "watchlist" : selectedFilter;
-  const [isExpanded, setIsExpanded] = useState(false);
-  const [mobileVisibleCount, setMobileVisibleCount] = useState(10);
+  const [isExpanded, setIsExpanded] = useRestoredState(
+    "movies.expanded",
+    false,
+  );
+  const [mobileVisibleCount, setMobileVisibleCount] = useRestoredState(
+    "movies.mobileCount",
+    10,
+  );
 
   const mergedMovies = [...optimisticMovies, ...(moviesQuery.data || [])];
   const filteredMovies = mergedMovies.filter(
@@ -92,37 +99,31 @@ export default function PersonalMoviesSection({
         <h2 className="text-xl md:text-2xl font-light tracking-widest text-brand-gold">
           FILMES
         </h2>
-        {watchlistOnly ? (
-          <span className="text-xs font-light uppercase tracking-widest text-brand-text-muted md:text-sm">
+        <div className="flex items-center gap-4 text-xs md:text-sm tracking-widest font-light mt-1 md:mt-0">
+          <Link
+            href={filterHref("watched")}
+            className={clsx(
+              "transition-colors pb-1",
+              filter === "watched"
+                ? "text-brand-gold border-b border-brand-gold"
+                : "text-brand-text-muted hover:text-brand-text",
+            )}
+          >
+            Vistos
+          </Link>
+          <span className="text-[#333]">|</span>
+          <Link
+            href={filterHref("watchlist")}
+            className={clsx(
+              "transition-colors pb-1",
+              filter === "watchlist"
+                ? "text-brand-gold border-b border-brand-gold"
+                : "text-brand-text-muted hover:text-brand-text",
+            )}
+          >
             Watchlist
-          </span>
-        ) : (
-          <div className="flex items-center gap-4 text-xs md:text-sm tracking-widest font-light uppercase mt-1 md:mt-0">
-            <button
-              onClick={() => setFilter("watched")}
-              className={clsx(
-                "transition-colors pb-1",
-                filter === "watched"
-                  ? "text-brand-gold border-b border-brand-gold"
-                  : "text-brand-text-muted hover:text-brand-text",
-              )}
-            >
-              Vistos
-            </button>
-            <span className="text-[#333]">|</span>
-            <button
-              onClick={() => setFilter("watchlist")}
-              className={clsx(
-                "transition-colors pb-1",
-                filter === "watchlist"
-                  ? "text-brand-gold border-b border-brand-gold"
-                  : "text-brand-text-muted hover:text-brand-text",
-              )}
-            >
-              Watchlist
-            </button>
-          </div>
-        )}
+          </Link>
+        </div>
       </div>
 
       {moviesQuery.isLoading ? (
@@ -130,21 +131,13 @@ export default function PersonalMoviesSection({
       ) : isPublicLocked ? (
         <div className="rounded-2xl border border-brand-gold/25 bg-brand-gold/4 px-6 py-12 text-center text-sm text-brand-text-muted">
           Para visualização completa,{" "}
-          <button
-            type="button"
-            onClick={() => setLocation("/login")}
-            className="text-brand-gold hover:underline"
-          >
+          <Link href="/login" className="text-brand-gold hover:underline">
             entre
-          </button>{" "}
+          </Link>{" "}
           ou{" "}
-          <button
-            type="button"
-            onClick={() => setLocation("/cadastro")}
-            className="text-brand-gold hover:underline"
-          >
+          <Link href="/cadastro" className="text-brand-gold hover:underline">
             crie sua conta
-          </button>
+          </Link>
           .
         </div>
       ) : (

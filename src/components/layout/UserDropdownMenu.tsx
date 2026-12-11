@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
-import { useLocation } from "wouter";
+import { Link } from "wouter";
 import {
   KeyRound,
   LogOut,
@@ -19,6 +19,7 @@ import AdminPanel from "./AdminPanel";
 import ShareReviewModal from "./ShareReviewModal";
 import { HEADER_MENU_OPEN_EVENT } from "../../utils/constants";
 import { notifyHeaderMenuOpen } from "../../utils/functions";
+import { profileTabPath } from "../../utils/navigation";
 
 interface UserDropdownMenuProps {
   session: SessionUser;
@@ -28,7 +29,6 @@ interface UserDropdownMenuProps {
   onLogout: () => void;
   avatarMutationPending: boolean;
   onSaveAvatar: (avatarId: string, displayName: string) => Promise<unknown>;
-  onOpenPreferences: () => void;
   onDeleteProfile: (currentPassword: string) => Promise<void>;
   deleteProfilePending?: boolean;
   onChangePassword: (
@@ -47,14 +47,12 @@ export default function UserDropdownMenu({
   onLogout,
   avatarMutationPending,
   onSaveAvatar,
-  onOpenPreferences,
   onDeleteProfile,
   deleteProfilePending = false,
   onChangePassword,
   onAdminReset,
   adminUsername,
 }: UserDropdownMenuProps) {
-  const [, setLocation] = useLocation();
   const [activeModal, setActiveModal] = useState<
     | "avatar"
     | "suggest"
@@ -99,20 +97,20 @@ export default function UserDropdownMenu({
             sideOffset={8}
             align="end"
           >
-            <div
-              onClick={() => {
-                setLocation(`/${session.username}`);
-              }}
-              className="px-2 py-2 mb-1 border-b border-[#151b28] cursor-pointer hover:bg-brand-gold/10 hover:text-brand-gold transition rounded"
-              title="Ir para minha dashboard"
-            >
-              <p className="font-semibold">
-                {currentRankedUser?.display_name || session.username}
-              </p>
-              <p className="text-xs text-brand-text-muted mt-0.5 opacity-70">
-                @{session.username} • {currentRankedUser?.mcoins || 0} MCoins
-              </p>
-            </div>
+            <DropdownMenu.Item asChild>
+              <Link
+                href={`/${session.username}`}
+                className="block px-2 py-2 mb-1 border-b border-[#151b28] cursor-pointer outline-none hover:bg-brand-gold/10 hover:text-brand-gold focus:bg-brand-gold/10 focus:text-brand-gold transition rounded"
+                title="Ir para minha dashboard"
+              >
+                <p className="font-semibold">
+                  {currentRankedUser?.display_name || session.username}
+                </p>
+                <p className="text-xs text-brand-text-muted mt-0.5 opacity-70">
+                  @{session.username} • {currentRankedUser?.mcoins || 0} MCoins
+                </p>
+              </Link>
+            </DropdownMenu.Item>
 
             {/* TODO: componentizar esse menu item pra nao repetir */}
             <DropdownMenu.Item
@@ -147,11 +145,13 @@ export default function UserDropdownMenu({
               <Plus size={16} /> Indicar Filme
             </DropdownMenu.Item>
 
-            <DropdownMenu.Item
-              onSelect={() => setTimeout(() => setLocation("/imports"), 50)}
-              className="flex items-center gap-2 px-2 py-2 outline-none cursor-pointer rounded hover:bg-brand-gold/10 hover:text-brand-gold transition"
-            >
-              <Upload size={16} /> Importar dados
+            <DropdownMenu.Item asChild>
+              <Link
+                href="/imports"
+                className="flex items-center gap-2 px-2 py-2 outline-none cursor-pointer rounded hover:bg-brand-gold/10 hover:text-brand-gold focus:bg-brand-gold/10 focus:text-brand-gold transition"
+              >
+                <Upload size={16} /> Importar dados
+              </Link>
             </DropdownMenu.Item>
 
             {isAdmin && (
@@ -186,7 +186,7 @@ export default function UserDropdownMenu({
           currentDisplayName={currentRankedUser.display_name}
           isSaving={avatarMutationPending}
           onSave={onSaveAvatar}
-          onOpenPreferences={onOpenPreferences}
+          preferencesHref={profileTabPath(session.username, "dashboard")}
           onDeleteProfile={onDeleteProfile}
           isDeleting={deleteProfilePending}
           open={activeModal === "avatar"}

@@ -1,9 +1,9 @@
 import { useState } from "react";
+import { Link } from "wouter";
 import { Film, Loader2, Mail } from "lucide-react";
 
 interface RequestPasswordResetScreenProps {
   onSubmit: (email: string) => Promise<void>;
-  onBackToLogin: () => void;
   error: string | null;
   isPending: boolean;
   success: boolean;
@@ -11,7 +11,6 @@ interface RequestPasswordResetScreenProps {
 
 export default function RequestPasswordResetScreen({
   onSubmit,
-  onBackToLogin,
   error,
   isPending,
   success,
@@ -76,13 +75,9 @@ export default function RequestPasswordResetScreen({
           ) : (
             <>
               <div className="flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-brand-text-muted mb-6">
-                <button
-                  type="button"
-                  onClick={onBackToLogin}
-                  className="hover:text-brand-text"
-                >
+                <Link href="/" className="hover:text-brand-text">
                   Voltar ao login
-                </button>
+                </Link>
               </div>
 
               <form onSubmit={handleSubmit} className="space-y-5">

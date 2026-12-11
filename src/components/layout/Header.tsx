@@ -1,16 +1,18 @@
 import clsx from "clsx";
 import { House } from "lucide-react";
 import { cloneElement, isValidElement, useState } from "react";
+import { Link } from "wouter";
 import type { ReactElement, ReactNode } from "react";
 import { APP_NAVIGATION_TABS, type AppTab } from "../../utils/navigation";
 
 interface HeaderProps {
   activeTab: AppTab;
-  onTabChange: (tab: AppTab) => void;
+  /** URL of each tab, so the tabs are real links. */
+  tabHref: (tab: AppTab) => string;
   canAccessOscars: boolean;
   canAccessHome: boolean;
-  onGoHome: () => void;
   /** Desktop shortcut to the logged user's dashboard (mobile uses the bottom bar). */
+  dashboardHref?: string;
   onGoDashboard?: () => void;
   searchSlot?: ReactNode;
   rightSlot?: ReactNode;
@@ -24,10 +26,10 @@ interface HeaderProps {
 
 const Header = ({
   activeTab,
-  onTabChange,
+  tabHref,
   canAccessOscars,
   canAccessHome,
-  onGoHome,
+  dashboardHref,
   onGoDashboard,
   searchSlot,
   rightSlot,
@@ -52,25 +54,24 @@ const Header = ({
         <div className="mx-auto grid w-full max-w-425 grid-cols-1 items-center gap-3 border-b border-white/5 px-4 py-3 sm:px-6 lg:grid-cols-[auto_1fr_auto] lg:gap-5 lg:px-8">
           {/* text-box trims the font's extra ascent so the caps share the icons' vertical center. */}
           <div className="flex items-center gap-3 justify-self-center lg:justify-self-start">
-            <button
-              type="button"
-              onClick={onGoHome}
+            <Link
+              href="/"
               aria-label="Ir para a página inicial"
               className="text-xl font-semibold tracking-[0.12em] uppercase text-brand-text transition hover:opacity-80 sm:text-2xl lg:[text-box:trim-both_cap_alphabetic]"
             >
               <span className="text-brand-gold">C</span>ine
               <span className="text-brand-gold">R</span>ats
-            </button>
-            {onGoDashboard && (
-              <button
-                type="button"
+            </Link>
+            {dashboardHref && (
+              <Link
+                href={dashboardHref}
                 onClick={onGoDashboard}
                 aria-label="Ir para a minha dashboard"
                 title="Minha dashboard"
                 className="hidden h-11 w-11 items-center justify-center rounded-full text-white transition hover:bg-white/5 hover:text-brand-gold lg:inline-flex"
               >
                 <House size={20} />
-              </button>
+              </Link>
             )}
           </div>
           <div className="flex w-full min-w-0 justify-center">
@@ -124,10 +125,10 @@ const Header = ({
             {tabs
               .filter((tab) => tab.show !== false)
               .map((tab) => (
-                <button
+                <Link
                   key={tab.id}
-                  type="button"
-                  onClick={() => onTabChange(tab.id)}
+                  href={tabHref(tab.id)}
+                  aria-current={activeTab === tab.id ? "page" : undefined}
                   className={clsx(
                     "whitespace-nowrap border-r border-white/10 px-3 py-1.5 text-[10px] uppercase tracking-[0.12em] transition last:border-r-0 sm:px-5 sm:text-xs",
                     activeTab === tab.id
@@ -143,7 +144,7 @@ const Header = ({
                   ) : (
                     tab.label
                   )}
-                </button>
+                </Link>
               ))}
           </nav>
         )}

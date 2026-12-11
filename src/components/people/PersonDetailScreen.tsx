@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import {
   ArrowLeft,
@@ -9,7 +9,8 @@ import {
   Tv,
   UserRound,
 } from "lucide-react";
-import { useLocation } from "wouter";
+import { Link, useLocation } from "wouter";
+import { useRestoredState } from "../../hooks/useRestoredState";
 import {
   getPersonDetailsWithCredits,
   type TMDBCombinedCredit,
@@ -58,12 +59,12 @@ export default function PersonDetailScreen({
   currentUserId = null,
 }: PersonDetailScreenProps) {
   const [, setLocation] = useLocation();
-  const [expandedFilmographyKey, setExpandedFilmographyKey] = useState<
+  const [expandedFilmographyKey, setExpandedFilmographyKey] = useRestoredState<
     string | null
-  >(null);
-  const [expandedBiographyKey, setExpandedBiographyKey] = useState<
+  >("person.filmography", null);
+  const [expandedBiographyKey, setExpandedBiographyKey] = useRestoredState<
     string | null
-  >(null);
+  >("person.biography", null);
   const handleBack = () => {
     if (window.history.length > 1) {
       window.history.back();
@@ -320,16 +321,11 @@ export default function PersonDetailScreen({
                   const year = getCreditDate(credit)?.slice(0, 4);
                   const isMovie = credit.media_type === "movie";
                   return (
-                    <button
-                      key={`${credit.media_type}-${credit.id}`}
-                      type="button"
-                      onClick={() =>
-                        setLocation(
-                          isMovie
-                            ? `/filme/${credit.id}`
-                            : `/serie/${credit.id}`,
-                        )
+                    <Link
+                      href={
+                        isMovie ? `/filme/${credit.id}` : `/serie/${credit.id}`
                       }
+                      key={`${credit.media_type}-${credit.id}`}
                       className="group cursor-pointer overflow-hidden rounded-2xl border border-[#151515] bg-black/20 text-left transition hover:-translate-y-1 hover:border-brand-gold/40"
                     >
                       <div className="aspect-2/3 bg-brand-card">
@@ -364,7 +360,7 @@ export default function PersonDetailScreen({
                           </p>
                         )}
                       </div>
-                    </button>
+                    </Link>
                   );
                 })}
               </div>

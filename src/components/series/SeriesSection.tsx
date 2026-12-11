@@ -1,6 +1,6 @@
-import { useState } from "react";
 import clsx from "clsx";
-import { useLocation } from "wouter";
+import { Link } from "wouter";
+import { useRestoredState } from "../../hooks/useRestoredState";
 import { useSeries } from "../../hooks/useSeries";
 import type { SeriesStatus } from "../../types";
 import AddSeriesDialog from "./AddSeriesDialog";
@@ -12,8 +12,10 @@ interface SeriesSectionProps {
   canEdit: boolean;
   currentUserId?: string;
   publicReadOnly?: boolean;
-  /** Shows only the watchlist, without the status tabs. */
-  watchlistOnly?: boolean;
+  /** Sub-tab shown; the URL owns it. */
+  filter: SeriesStatus;
+  /** URL of each sub-tab, so the tabs are real links. */
+  filterHref: (filter: SeriesStatus) => string;
 }
 
 export default function SeriesSection({
@@ -21,9 +23,9 @@ export default function SeriesSection({
   canEdit,
   currentUserId,
   publicReadOnly = false,
-  watchlistOnly = false,
+  filter,
+  filterHref,
 }: SeriesSectionProps) {
-  const [, setLocation] = useLocation();
   const {
     seriesQuery,
     updateProgressMutation,
@@ -31,10 +33,14 @@ export default function SeriesSection({
     deleteSeriesMutation,
     rateSeriesMutation,
   } = useSeries(userId);
-  const [selectedFilter, setFilter] = useState<SeriesStatus>("watched");
-  const filter = watchlistOnly ? "watchlist" : selectedFilter;
-  const [isExpanded, setIsExpanded] = useState(false);
-  const [mobileVisibleCount, setMobileVisibleCount] = useState(10);
+  const [isExpanded, setIsExpanded] = useRestoredState(
+    "series.expanded",
+    false,
+  );
+  const [mobileVisibleCount, setMobileVisibleCount] = useRestoredState(
+    "series.mobileCount",
+    10,
+  );
 
   const filteredSeries = (seriesQuery.data || []).filter(
     (series) => series.status === filter,
@@ -58,49 +64,43 @@ export default function SeriesSection({
         <h2 className="text-xl md:text-2xl font-light tracking-widest text-brand-gold">
           SERIES
         </h2>
-        {watchlistOnly ? (
-          <span className="text-xs font-light uppercase tracking-widest text-brand-text-muted md:text-sm">
+        <div className="flex items-center gap-4 text-xs md:text-sm tracking-widest font-light mt-1 md:mt-0">
+          <Link
+            href={filterHref("watched")}
+            className={clsx(
+              "transition-colors pb-1",
+              filter === "watched"
+                ? "text-brand-gold border-b border-brand-gold"
+                : "text-brand-text-muted hover:text-brand-text",
+            )}
+          >
+            Vistas
+          </Link>
+          <span className="text-[#333]">|</span>
+          <Link
+            href={filterHref("watching")}
+            className={clsx(
+              "transition-colors pb-1",
+              filter === "watching"
+                ? "text-brand-gold border-b border-brand-gold"
+                : "text-brand-text-muted hover:text-brand-text",
+            )}
+          >
+            Em andamento
+          </Link>
+          <span className="text-[#333]">|</span>
+          <Link
+            href={filterHref("watchlist")}
+            className={clsx(
+              "transition-colors pb-1",
+              filter === "watchlist"
+                ? "text-brand-gold border-b border-brand-gold"
+                : "text-brand-text-muted hover:text-brand-text",
+            )}
+          >
             Watchlist
-          </span>
-        ) : (
-          <div className="flex items-center gap-4 text-xs md:text-sm tracking-widest font-light uppercase mt-1 md:mt-0">
-            <button
-              onClick={() => setFilter("watched")}
-              className={clsx(
-                "transition-colors pb-1",
-                filter === "watched"
-                  ? "text-brand-gold border-b border-brand-gold"
-                  : "text-brand-text-muted hover:text-brand-text",
-              )}
-            >
-              Vistas
-            </button>
-            <span className="text-[#333]">|</span>
-            <button
-              onClick={() => setFilter("watching")}
-              className={clsx(
-                "transition-colors pb-1",
-                filter === "watching"
-                  ? "text-brand-gold border-b border-brand-gold"
-                  : "text-brand-text-muted hover:text-brand-text",
-              )}
-            >
-              Em andamento
-            </button>
-            <span className="text-[#333]">|</span>
-            <button
-              onClick={() => setFilter("watchlist")}
-              className={clsx(
-                "transition-colors pb-1",
-                filter === "watchlist"
-                  ? "text-brand-gold border-b border-brand-gold"
-                  : "text-brand-text-muted hover:text-brand-text",
-              )}
-            >
-              Watchlist
-            </button>
-          </div>
-        )}
+          </Link>
+        </div>
       </div>
 
       {seriesQuery.isLoading ? (
@@ -108,21 +108,13 @@ export default function SeriesSection({
       ) : isPublicLocked ? (
         <div className="rounded-2xl border border-brand-gold/25 bg-brand-gold/4 px-6 py-12 text-center text-sm text-brand-text-muted">
           Para visualização completa,{" "}
-          <button
-            type="button"
-            onClick={() => setLocation("/login")}
-            className="text-brand-gold hover:underline"
-          >
+          <Link href="/login" className="text-brand-gold hover:underline">
             entre
-          </button>{" "}
+          </Link>{" "}
           ou{" "}
-          <button
-            type="button"
-            onClick={() => setLocation("/cadastro")}
-            className="text-brand-gold hover:underline"
-          >
+          <Link href="/cadastro" className="text-brand-gold hover:underline">
             crie sua conta
-          </button>
+          </Link>
           .
         </div>
       ) : (

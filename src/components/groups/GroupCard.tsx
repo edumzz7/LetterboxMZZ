@@ -1,18 +1,19 @@
 import { ChevronRight, Crown, Users } from "lucide-react";
 import clsx from "clsx";
+import { Link } from "wouter";
 import type { GroupSummary, GroupMemberRole } from "../../types";
 
 interface GroupCardProps {
   group: GroupSummary;
   role?: GroupMemberRole;
-  onOpen: () => void;
+  href: string;
 }
 
-export default function GroupCard({ group, role, onOpen }: GroupCardProps) {
+export default function GroupCard({ group, role, href }: GroupCardProps) {
   return (
-    <button
-      type="button"
-      onClick={onOpen}
+    <Link
+      href={href}
+      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       className="group flex w-full min-w-0 items-center gap-4 rounded-2xl border border-[#151b28] bg-brand-card p-4 text-left transition hover:border-brand-gold/40 focus-visible:border-brand-gold focus-visible:outline-none sm:p-5"
     >
       <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-brand-gold/30 bg-brand-gold/10 text-brand-gold">
@@ -52,6 +53,6 @@ export default function GroupCard({ group, role, onOpen }: GroupCardProps) {
         size={16}
         className="shrink-0 text-brand-text-muted transition group-hover:text-brand-gold"
       />
-    </button>
+    </Link>
   );
 }

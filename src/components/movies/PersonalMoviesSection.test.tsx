@@ -27,9 +27,51 @@ vi.mock("./MovieCard", () => ({
   ),
 }));
 
-it("shows only the watchlist, without status tabs, on the watchlist page", () => {
-  render(<PersonalMoviesSection userId="u" canEdit={false} watchlistOnly />);
+const hrefs = (filter: "watched" | "watchlist") =>
+  filter === "watched" ? "/u/filmes" : "/u/filmes/watchlist";
+
+it("lists only the movies of the filter it receives", () => {
+  render(
+    <PersonalMoviesSection
+      userId="u"
+      canEdit={false}
+      filter="watchlist"
+      filterHref={hrefs}
+    />,
+  );
   expect(screen.getAllByText("Na lista").length).toBeGreaterThan(0);
   expect(screen.queryByText("Visto")).toBeNull();
-  expect(screen.queryByRole("button", { name: "Vistos" })).toBeNull();
+});
+
+it("renders the sub-tabs as links to their URLs", () => {
+  render(
+    <PersonalMoviesSection
+      userId="u"
+      canEdit={false}
+      filter="watched"
+      filterHref={hrefs}
+    />,
+  );
+  expect(screen.getByRole("link", { name: "Vistos" })).toHaveAttribute(
+    "href",
+    "/u/filmes",
+  );
+  expect(screen.getByRole("link", { name: "Watchlist" })).toHaveAttribute(
+    "href",
+    "/u/filmes/watchlist",
+  );
+});
+
+it("locks the watchlist for visitors", () => {
+  render(
+    <PersonalMoviesSection
+      userId="u"
+      canEdit={false}
+      publicReadOnly
+      filter="watchlist"
+      filterHref={hrefs}
+    />,
+  );
+  expect(screen.queryByText("Na lista")).toBeNull();
+  expect(screen.getByRole("link", { name: "entre" })).toBeInTheDocument();
 });

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from "react";
 import { Clapperboard, Loader2, Star, Tv } from "lucide-react";
-import { useLocation } from "wouter";
+import { Link } from "wouter";
 import AvatarDisplay from "./AvatarDisplay";
 import ReviewInteractions from "./ReviewInteractions";
 import { normalizeAvatarPath } from "../../service/appData";
@@ -14,7 +14,6 @@ function formatDate(value: string) {
 }
 
 export default function ReviewsScreen() {
-  const [, setLocation] = useLocation();
   const {
     data,
     fetchNextPage,
@@ -96,9 +95,8 @@ export default function ReviewsScreen() {
                   key={review.id}
                   className="min-w-0 rounded-2xl border border-white/10 bg-[#06080d] p-3.5 transition-colors hover:border-brand-gold/30 sm:bg-[#111] sm:p-5"
                 >
-                  <button
-                    type="button"
-                    onClick={() => setLocation(`/${review.username}`)}
+                  <Link
+                    href={`/${review.username}`}
                     className="group flex max-w-full items-center gap-3 text-left"
                   >
                     <AvatarDisplay
@@ -120,15 +118,14 @@ export default function ReviewsScreen() {
                         resenhou em {formatDate(review.createdAt)}
                       </span>
                     </span>
-                  </button>
+                  </Link>
 
                   <p className="mt-4 whitespace-pre-wrap text-[15px] wrap-anywhere font-light leading-relaxed text-brand-text/90">
                     {review.review}
                   </p>
 
-                  <button
-                    type="button"
-                    onClick={() => setLocation(destination)}
+                  <Link
+                    href={destination}
                     className="mt-5 flex w-full overflow-hidden rounded-xl border border-white/10 bg-black/25 text-left transition hover:border-brand-gold/40 hover:bg-brand-gold/4"
                     aria-label={`Abrir ${review.title}`}
                   >
@@ -166,7 +163,7 @@ export default function ReviewsScreen() {
                         </span>
                       )}
                     </span>
-                  </button>
+                  </Link>
 
                   <ReviewInteractions review={review} />
                 </article>

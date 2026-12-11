@@ -12,7 +12,7 @@ import {
   Video,
   Lock,
 } from "lucide-react";
-import { useLocation } from "wouter";
+import { Link, useLocation } from "wouter";
 import { usePersonalMovies } from "../../hooks/usePersonalMovies";
 import { useSocialActions } from "../../hooks/useSocialActions";
 import { useUsers } from "../../hooks/useUsers";
@@ -512,13 +512,12 @@ export default function MovieDetailScreen({
                   Diretor:
                 </span>{" "}
                 {director ? (
-                  <button
-                    type="button"
-                    onClick={() => setLocation(`/director/${director.id}`)}
+                  <Link
+                    href={`/director/${director.id}`}
                     className="cursor-pointer font-light text-brand-text transition hover:text-brand-gold hover:underline"
                   >
                     {director.name}
-                  </button>
+                  </Link>
                 ) : (
                   <span className="font-light text-brand-text">
                     Desconhecido
@@ -539,10 +538,9 @@ export default function MovieDetailScreen({
                         profile_path: string | null;
                         character?: string;
                       }) => (
-                        <button
+                        <Link
+                          href={`/actor/${actor.id}`}
                           key={actor.id}
-                          type="button"
-                          onClick={() => setLocation(`/actor/${actor.id}`)}
                           className="flex min-w-0 cursor-pointer items-center gap-2 text-left transition hover:text-brand-gold"
                         >
                           {actor.profile_path ? (
@@ -564,7 +562,7 @@ export default function MovieDetailScreen({
                               {actor.character}
                             </span>
                           </div>
-                        </button>
+                        </Link>
                       ),
                     )}
                   </div>

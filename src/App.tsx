@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { useRoute, useLocation } from "wouter";
+import { Link, useRoute, useLocation } from "wouter";
 import {
   Award,
   BookOpen,
@@ -44,6 +44,7 @@ import { useAvatarMutation, useUsers } from "./hooks/useUsers";
 import { useFavorites } from "./hooks/useFavorites";
 import { usePersonalMovies } from "./hooks/usePersonalMovies";
 import { useSeries } from "./hooks/useSeries";
+import { useScrollRestoration } from "./hooks/useScrollRestoration";
 import RankingScreen from "./components/layout/RankingScreen";
 import GlobalSearch from "./components/layout/GlobalSearch";
 import ProfileSummary from "./components/layout/ProfileSummary";
@@ -77,7 +78,12 @@ import {
   listPublicRanking,
 } from "./service/appData";
 import type { RankedUser, SessionUser } from "./types";
-import { APP_NAVIGATION_TABS, type AppTab } from "./utils/navigation";
+import {
+  APP_NAVIGATION_TABS,
+  parseProfilePath,
+  profileTabPath,
+  type AppTab,
+} from "./utils/navigation";
 
 const SESSION_KEY = "letterboxmzz_session_v1";
 const ADMIN_USERNAME = import.meta.env.VITE_OSCAR_ADMIN_USERNAME as
@@ -90,7 +96,6 @@ const PROFILE_NAV_ICONS: Record<AppTab, LucideIcon> = {
   reviews: Users,
   oscars: Award,
   dashboard: UserRound,
-  personal: UserRound,
 };
 
 const OTHER_PROFILE_TABS: Array<{ id: AppTab; label: string }> = [
@@ -112,21 +117,11 @@ function readStoredSession(): SessionUser | null {
 }
 
 function App() {
-  const [selectedTab, setActiveTab] = useState<
-    | "home"
-    | "dashboard"
-    | "oscars"
-    | "movies"
-    | "series"
-    | "reviews"
-    | "personal"
-  >("home");
   const storedSession = readStoredSession();
   const [session, setSession] = useState<SessionUser | null>(storedSession);
   const [location, setLocation] = useLocation();
-  const [match, params] = useRoute("/:username");
-  const [matchWatchlist, watchlistParams] = useRoute("/:username/watchlist");
-  const activeTab = matchWatchlist ? "personal" : selectedTab;
+  useScrollRestoration();
+  const profileRoute = parseProfilePath(location);
   const [matchMovie, movieParams] = useRoute("/filme/:id");
   const [matchSerie, serieParams] = useRoute("/serie/:id");
   const [matchActor, actorParams] = useRoute("/actor/:id");
@@ -247,11 +242,7 @@ function App() {
   }, []);
 
   const users: RankedUser[] = usersQuery.data || [];
-  const urlUsername = match
-    ? params.username
-    : matchWatchlist
-      ? watchlistParams.username
-      : null;
+  const urlUsername = profileRoute?.username ?? null;
   const publicRankingQuery = useQuery({
     queryKey: ["public-ranking"],
     queryFn: listPublicRanking,
@@ -301,6 +292,14 @@ function App() {
     session?.id && navigationUser?.id === session.id,
   );
   const canAccessOscars = Boolean(navigationUser);
+  const routeTab = profileRoute?.tab ?? "home";
+  const profileFilter = profileRoute?.filter ?? "watched";
+  // Others' profiles have no Home, and Oscar needs a loaded user: both fall back to Perfil.
+  const activeTab: AppTab =
+    (routeTab === "oscars" && !canAccessOscars) ||
+    (routeTab === "home" && viewedUser && !isOwnDashboard)
+      ? "dashboard"
+      : routeTab;
   const isPersonRoute = Boolean(matchActor || matchDirector);
   const isProfileRoute = Boolean(
     viewedUser &&
@@ -317,24 +316,17 @@ function App() {
     !isAchievementsRoute,
   );
 
+  const legacyRedirect = profileRoute?.redirect;
   useEffect(() => {
     if (urlUsername === "ranking") setLocation("/conquistas");
     if (location === "/watchlist" && session) {
-      setLocation(`/${session.username}/watchlist`, { replace: true });
+      setLocation(profileTabPath(session.username, "movies", "watchlist"), {
+        replace: true,
+      });
+    } else if (legacyRedirect) {
+      setLocation(legacyRedirect, { replace: true });
     }
-  }, [urlUsername, location, session, setLocation]);
-
-  useEffect(() => {
-    if (!canAccessOscars && activeTab === "oscars") {
-      setActiveTab("dashboard");
-    }
-  }, [activeTab, canAccessOscars]);
-
-  useEffect(() => {
-    if (viewedUser && !isOwnDashboard && activeTab === "home") {
-      setActiveTab("dashboard");
-    }
-  }, [activeTab, isOwnDashboard, viewedUser]);
+  }, [urlUsername, location, session, legacyRedirect, setLocation]);
 
   /* Previous title block is no longer part of the persistent header.
   const headerCopy = useMemo(() => {
@@ -408,8 +400,9 @@ function App() {
     setSession(nextSession);
     if (nextSession) {
       localStorage.setItem(SESSION_KEY, JSON.stringify(nextSession));
-      // "/watchlist" redirects to the user's own list once logged in.
-      if (location !== "/watchlist") setLocation(`/${nextSession.username}`);
+      // "/watchlist" redirects to the user's own list once logged in; "/feed" stays.
+      if (location !== "/watchlist" && location !== "/feed")
+        setLocation(`/${nextSession.username}`);
       return;
     }
 
@@ -459,7 +452,6 @@ function App() {
   const handleLogout = () => {
     void logoutUser();
     persistSession(null);
-    setActiveTab("dashboard");
     setAuthError(null);
   };
 
@@ -587,6 +579,8 @@ function App() {
     matchPrivacy ||
     matchTerms ||
     matchRegister ||
+    // The community feed is public (usePublicReviews), so visitors can read it.
+    (!session && routeTab === "reviews") ||
     (!session && isPersonRoute) ||
     (!session && (matchMovie || matchSerie)) ||
     (!session && Boolean(viewedUser));
@@ -606,7 +600,6 @@ function App() {
           onRegister={handleRegister}
           error={authError}
           isPending={authPending}
-          onForgotPassword={() => setLocation("/conta/esqueci-senha")}
           initialMode="register"
         />
       ) : matchMovies || matchMoviesPage ? (
@@ -682,13 +675,27 @@ function App() {
             <FaqScreen />
           </section>
         </main>
+      ) : routeTab === "reviews" ? (
+        <main className="mx-auto w-full max-w-425 px-3 py-8 sm:px-6 lg:py-12">
+          <section className="overflow-hidden rounded-3xl border border-[#151b28] bg-[#06080d] p-4 sm:p-7 lg:p-9">
+            <ReviewsScreen />
+          </section>
+        </main>
       ) : viewedUser ? (
-        <PublicDashboardLite user={viewedUser} watchlist={matchWatchlist} />
+        <PublicDashboardLite
+          user={viewedUser}
+          tab={activeTab}
+          filter={profileFilter}
+        />
       ) : null;
     if (!session && viewedUser) {
       return (
         <div className="min-h-screen bg-brand-bg text-brand-text">
-          <PublicDashboardLite user={viewedUser} watchlist={matchWatchlist} />
+          <PublicDashboardLite
+            user={viewedUser}
+            tab={activeTab}
+            filter={profileFilter}
+          />
           <PublicFooter />
         </div>
       );
@@ -720,7 +727,6 @@ function App() {
       return (
         <RequestPasswordResetScreen
           onSubmit={handleRequestPasswordReset}
-          onBackToLogin={() => setLocation("/")}
           error={passwordResetError}
           isPending={passwordResetPending}
           success={passwordResetSuccess}
@@ -742,7 +748,6 @@ function App() {
       return (
         <EnterCodeScreen
           onSubmit={handleConfirmPasswordReset}
-          onBackToLogin={() => setLocation("/")}
           error={passwordResetError}
           isPending={passwordResetPending}
           initialEmail={emailFromUrl}
@@ -757,7 +762,6 @@ function App() {
         onRegister={handleRegister}
         error={authError}
         isPending={authPending}
-        onForgotPassword={() => setLocation("/conta/esqueci-senha")}
         initialMode={matchRegister ? "register" : "login"}
       />
     );
@@ -781,17 +785,11 @@ function App() {
       <div className="mx-auto flex w-full max-w-425 flex-col gap-6 px-3 pb-24 pt-0 sm:px-6 lg:px-8 lg:pb-6 lg:pt-0">
         <AppHeader
           activeTab={activeTab}
-          onTabChange={setActiveTab}
+          tabHref={(tab) => profileTabPath(authenticatedSession.username, tab)}
           canAccessOscars={canAccessOscars}
           canAccessHome={isOwnDashboard}
-          onGoHome={() => {
-            setLocation("/");
-          }}
-          onGoDashboard={() => {
-            scrollToTop();
-            setActiveTab("home");
-            setLocation(`/${authenticatedSession.username}`);
-          }}
+          dashboardHref={profileTabPath(authenticatedSession.username, "home")}
+          onGoDashboard={scrollToTop}
           searchSlot={<GlobalSearch users={users} onSelectUser={selectUser} />}
           hideTabs
           rightSlot={
@@ -821,10 +819,6 @@ function App() {
                       await refetchUsers();
                     }
                   }}
-                  onOpenPreferences={() => {
-                    setActiveTab("dashboard");
-                    setLocation(`/${authenticatedSession.username}`);
-                  }}
                   onDeleteProfile={handleDeleteProfile}
                   deleteProfilePending={deleteProfilePending}
                 />
@@ -836,17 +830,14 @@ function App() {
                     favorites?.map((favorite) => favorite.favoriteUserId) || []
                   }
                 />
-                <button
-                  type="button"
+                <Link
+                  href="/cinematch"
                   aria-label="Abrir CineMatch"
                   title="CineMatch"
-                  onClick={() => {
-                    setLocation("/cinematch");
-                  }}
                   className="inline-flex h-11 w-11 items-center justify-center rounded-full text-white transition hover:bg-white/5 hover:text-brand-gold"
                 >
                   <Shuffle size={20} />
-                </button>
+                </Link>
               </>
             )
           }
@@ -874,7 +865,7 @@ function App() {
                     <ProfileSummary
                       user={currentRankedUser || viewedUser}
                       currentUserId={authenticatedSession.id}
-                      onSelectUser={selectUser}
+                      ownProfileHref={`/${authenticatedSession.username}`}
                     />
                   </div>
                   <nav
@@ -888,14 +879,13 @@ function App() {
                     }).map((tab) => {
                       const Icon = PROFILE_NAV_ICONS[tab.id];
                       return (
-                        <button
+                        <Link
                           key={tab.id}
-                          type="button"
-                          onClick={() => {
-                            scrollToTop();
-                            setActiveTab(tab.id);
-                            setLocation(`/${authenticatedSession.username}`);
-                          }}
+                          href={profileTabPath(
+                            authenticatedSession.username,
+                            tab.id,
+                          )}
+                          onClick={scrollToTop}
                           aria-current={
                             isOwnDashboard && activeTab === tab.id
                               ? "page"
@@ -905,58 +895,46 @@ function App() {
                         >
                           <Icon size={16} strokeWidth={1.8} />
                           <span>{tab.label}</span>
-                        </button>
+                        </Link>
                       );
                     })}
-                    <button
-                      type="button"
-                      onClick={() => {
-                        scrollToTop();
-                        setLocation("/conquistas");
-                      }}
+                    <Link
+                      href="/conquistas"
+                      onClick={scrollToTop}
                       className="mt-1 flex items-center gap-3 border-t border-white/10 px-3 pt-3 pb-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-text-muted transition hover:bg-white/5 hover:text-brand-text"
                     >
                       <Award size={16} strokeWidth={1.8} />
                       <span>Pontos e Conquistas</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        scrollToTop();
-                        setLocation("/changelogs");
-                      }}
+                    </Link>
+                    <Link
+                      href="/changelogs"
+                      onClick={scrollToTop}
                       className="flex items-center gap-3 px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-text-muted transition hover:bg-white/5 hover:text-brand-text"
                     >
                       <History size={16} strokeWidth={1.8} />
                       <span>Changelogs</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        scrollToTop();
-                        setLocation("/faq");
-                      }}
+                    </Link>
+                    <Link
+                      href="/faq"
+                      onClick={scrollToTop}
                       className="flex items-center gap-3 px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-text-muted transition hover:bg-white/5 hover:text-brand-text"
                     >
                       <CircleHelp size={16} strokeWidth={1.8} />
                       <span>F.A.Q.</span>
-                    </button>
+                    </Link>
                     <div className="mt-1 border-t border-white/10 pt-1">
                       <span className="flex items-center gap-3 px-3 py-2.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-text-muted/70">
                         <BookOpen size={16} strokeWidth={1.8} />
                         <span>Blog CineRats (em breve)</span>
                       </span>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          scrollToTop();
-                          setLocation("/grupos");
-                        }}
+                      <Link
+                        href="/grupos"
+                        onClick={scrollToTop}
                         className="flex w-full items-center gap-3 px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-text-muted transition hover:bg-white/5 hover:text-brand-text"
                       >
                         <Users size={16} strokeWidth={1.8} />
                         <span>Grupos</span>
-                      </button>
+                      </Link>
                     </div>
                   </nav>
                   <div>
@@ -1040,14 +1018,9 @@ function App() {
                   >
                     <div className="flex justify-start overflow-x-auto sm:justify-center">
                       {OTHER_PROFILE_TABS.map((tab) => (
-                        <button
+                        <Link
                           key={tab.id}
-                          type="button"
-                          onClick={() => {
-                            setActiveTab(tab.id);
-                            if (matchWatchlist)
-                              setLocation(`/${viewedUser.username}`);
-                          }}
+                          href={profileTabPath(viewedUser.username, tab.id)}
                           aria-current={
                             activeTab === tab.id ? "page" : undefined
                           }
@@ -1058,7 +1031,7 @@ function App() {
                           }`}
                         >
                           {tab.label}
-                        </button>
+                        </Link>
                       ))}
                     </div>
                   </nav>
@@ -1159,30 +1132,27 @@ function App() {
                         userId={viewedUser.id}
                         canEdit={isOwnDashboard}
                         currentUserId={session.id}
+                        filter={
+                          profileFilter === "watchlist"
+                            ? "watchlist"
+                            : "watched"
+                        }
+                        filterHref={(filter) =>
+                          profileTabPath(viewedUser.username, "movies", filter)
+                        }
                       />
                     ) : activeTab === "series" ? (
                       <SeriesSection
                         userId={viewedUser.id}
                         canEdit={isOwnDashboard}
                         currentUserId={session.id}
+                        filter={profileFilter}
+                        filterHref={(filter) =>
+                          profileTabPath(viewedUser.username, "series", filter)
+                        }
                       />
-                    ) : activeTab === "reviews" ? (
-                      <ReviewsScreen />
                     ) : (
-                      <div className="flex flex-col gap-12">
-                        <PersonalMoviesSection
-                          userId={viewedUser.id}
-                          canEdit={isOwnDashboard}
-                          currentUserId={session.id}
-                          watchlistOnly
-                        />
-                        <SeriesSection
-                          userId={viewedUser.id}
-                          canEdit={isOwnDashboard}
-                          currentUserId={session.id}
-                          watchlistOnly
-                        />
-                      </div>
+                      <ReviewsScreen />
                     )}
                   </div>
                 )
@@ -1260,12 +1230,13 @@ function App() {
               </button>
             </div>
             {currentRankedUser && (
-              <button
-                type="button"
+              <Link
+                href={profileTabPath(
+                  authenticatedSession.username,
+                  "dashboard",
+                )}
                 onClick={() => {
                   scrollToTop();
-                  setActiveTab("dashboard");
-                  setLocation(`/${authenticatedSession.username}`);
                   setIsNavigationDrawerOpen(false);
                 }}
                 className="mb-4 flex items-center gap-3 rounded-2xl border border-[#151b28] bg-white/3 p-3 text-left transition hover:bg-white/6"
@@ -1287,7 +1258,7 @@ function App() {
                     {currentRankedUser.mcoins} MCoins
                   </span>
                 </span>
-              </button>
+              </Link>
             )}
             <nav className="flex flex-col gap-1">
               {APP_NAVIGATION_TABS.filter((tab) => {
@@ -1297,13 +1268,11 @@ function App() {
               }).map((tab) => {
                 const Icon = PROFILE_NAV_ICONS[tab.id];
                 return (
-                  <button
+                  <Link
                     key={tab.id}
-                    type="button"
+                    href={profileTabPath(authenticatedSession.username, tab.id)}
                     onClick={() => {
                       scrollToTop();
-                      setActiveTab(tab.id);
-                      setLocation(`/${authenticatedSession.username}`);
                       setIsNavigationDrawerOpen(false);
                     }}
                     aria-current={activeTab === tab.id ? "page" : undefined}
@@ -1311,55 +1280,51 @@ function App() {
                   >
                     <Icon size={17} strokeWidth={1.8} />
                     <span>{tab.label}</span>
-                  </button>
+                  </Link>
                 );
               })}
-              <button
-                type="button"
+              <Link
+                href="/conquistas"
                 onClick={() => {
                   scrollToTop();
-                  setLocation("/conquistas");
                   setIsNavigationDrawerOpen(false);
                 }}
                 className="mt-2 flex items-center gap-3 border-t border-white/10 px-3 pt-4 pb-3 text-left text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-text-muted transition hover:bg-white/5 hover:text-brand-text"
               >
                 <Award size={17} strokeWidth={1.8} />
                 <span>Pontos e Conquistas</span>
-              </button>
-              <button
-                type="button"
+              </Link>
+              <Link
+                href="/changelogs"
                 onClick={() => {
                   scrollToTop();
-                  setLocation("/changelogs");
                   setIsNavigationDrawerOpen(false);
                 }}
                 className="flex items-center gap-3 rounded-xl px-3 py-3 text-left text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-text-muted transition hover:bg-white/5 hover:text-brand-text"
               >
                 <History size={17} strokeWidth={1.8} />
                 <span>Changelogs</span>
-              </button>
-              <button
-                type="button"
+              </Link>
+              <Link
+                href="/faq"
                 onClick={() => {
                   scrollToTop();
-                  setLocation("/faq");
                   setIsNavigationDrawerOpen(false);
                 }}
                 className="flex items-center gap-3 rounded-xl px-3 py-3 text-left text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-text-muted transition hover:bg-white/5 hover:text-brand-text"
               >
                 <CircleHelp size={17} strokeWidth={1.8} />
                 <span>F.A.Q.</span>
-              </button>
+              </Link>
               <div className="mt-2 border-t border-white/10 pt-2">
                 <span className="flex items-center gap-3 px-3 py-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-text-muted/70">
                   <BookOpen size={17} strokeWidth={1.8} />
                   <span>Blog CineRats (em breve)</span>
                 </span>
-                <button
-                  type="button"
+                <Link
+                  href="/grupos"
                   onClick={() => {
                     scrollToTop();
-                    setLocation("/grupos");
                     setIsNavigationDrawerOpen(false);
                   }}
                   aria-current={matchGroups || matchGroup ? "page" : undefined}
@@ -1367,7 +1332,7 @@ function App() {
                 >
                   <Users size={17} strokeWidth={1.8} />
                   <span>Grupos</span>
-                </button>
+                </Link>
               </div>
             </nav>
           </aside>
@@ -1412,10 +1377,6 @@ function App() {
                   await refetchUsers();
                 }
               }}
-              onOpenPreferences={() => {
-                setActiveTab("dashboard");
-                setLocation(`/${authenticatedSession.username}`);
-              }}
               onDeleteProfile={handleDeleteProfile}
               deleteProfilePending={deleteProfilePending}
             />
@@ -1427,17 +1388,14 @@ function App() {
                 favorites?.map((favorite) => favorite.favoriteUserId) || []
               }
             />
-            <button
-              type="button"
+            <Link
+              href="/cinematch"
               aria-label="Abrir CineMatch"
               title="CineMatch"
-              onClick={() => {
-                setLocation("/cinematch");
-              }}
               className="inline-flex h-11 w-11 items-center justify-center rounded-full text-white transition hover:bg-white/5 hover:text-brand-gold"
             >
               <Shuffle size={20} />
-            </button>
+            </Link>
           </div>
         </nav>
       )}

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Loader2, Search, Film, UserRound } from "lucide-react";
-import { useLocation } from "wouter";
+import { Link } from "wouter";
 import type { RankedUser } from "../../types";
 import {
   searchMulti,
@@ -33,7 +33,6 @@ export default function GlobalSearch({
   const [personResults, setPersonResults] = useState<TMDBPerson[]>([]);
   const [loading, setLoading] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
-  const [, setLocation] = useLocation();
   const isMobileExpanded = mobileOpen || mobileAlwaysExpanded;
 
   useEffect(() => {
@@ -138,11 +137,13 @@ export default function GlobalSearch({
             </p>
           ) : null}
           {userResults.map((user) => (
-            <button
+            <Link
               key={user.id}
-              type="button"
+              href={`/${user.username}`}
               onMouseDown={(event) => event.preventDefault()}
-              onClick={() => {
+              onClick={(event) => {
+                // Plain clicks keep the caller's own navigation (scroll reset); modified clicks open a new tab.
+                event.preventDefault();
                 onSelectUser(user.id);
                 close();
               }}
@@ -159,7 +160,7 @@ export default function GlobalSearch({
               <span className="ml-auto text-[9px] uppercase tracking-wider text-brand-gold-alt">
                 usuário
               </span>
-            </button>
+            </Link>
           ))}
           {results.map((item) => {
             const movie = item.media_type === "movie";
@@ -177,16 +178,11 @@ export default function GlobalSearch({
               .filter(Boolean)
               .join(" · ");
             return (
-              <button
+              <Link
                 key={`${item.media_type}-${item.id}`}
-                type="button"
+                href={movie ? `/filme/${item.id}` : `/serie/${item.id}`}
                 onMouseDown={(event) => event.preventDefault()}
-                onClick={() => {
-                  setLocation(
-                    movie ? `/filme/${item.id}` : `/serie/${item.id}`,
-                  );
-                  close();
-                }}
+                onClick={close}
                 className="flex w-full items-center gap-3 border-t border-white/5 px-3.5 py-2.5 text-left hover:bg-white/5"
               >
                 {item.poster_path ? (
@@ -213,24 +209,19 @@ export default function GlobalSearch({
                 <span className="text-[9px] uppercase tracking-wider text-brand-gold-alt">
                   {movie ? "filme" : "série"}
                 </span>
-              </button>
+              </Link>
             );
           })}
           {personResults.map((person) => {
             const isDirector = person.known_for_department === "Directing";
             return (
-              <button
+              <Link
                 key={`person-${person.id}`}
-                type="button"
+                href={
+                  isDirector ? `/director/${person.id}` : `/actor/${person.id}`
+                }
                 onMouseDown={(event) => event.preventDefault()}
-                onClick={() => {
-                  setLocation(
-                    isDirector
-                      ? `/director/${person.id}`
-                      : `/actor/${person.id}`,
-                  );
-                  close();
-                }}
+                onClick={close}
                 className="flex w-full items-center gap-3 border-t border-white/5 px-3.5 py-2.5 text-left hover:bg-white/5"
               >
                 {person.profile_path ? (
@@ -250,7 +241,7 @@ export default function GlobalSearch({
                 <span className="text-[9px] uppercase tracking-wider text-brand-gold-alt">
                   {isDirector ? "direção" : "pessoa"}
                 </span>
-              </button>
+              </Link>
             );
           })}
         </div>

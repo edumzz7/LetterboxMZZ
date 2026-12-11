@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useLocation } from "wouter";
+import { Link, useLocation } from "wouter";
 import {
   ArrowLeft,
   Crown,
@@ -169,10 +169,7 @@ export default function GroupPage({ groupId, currentUserId }: GroupPageProps) {
   } | null>(null);
 
   const goToGroups = () => setLocation("/grupos");
-  const goToUser = (username: string) => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    setLocation(`/${username}`);
-  };
+  const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
 
   if (groupQuery.isLoading) {
     return (
@@ -186,13 +183,12 @@ export default function GroupPage({ groupId, currentUserId }: GroupPageProps) {
     return (
       <div className="py-20 text-center">
         <p className="text-sm text-brand-text-muted">Grupo não encontrado.</p>
-        <button
-          type="button"
-          onClick={goToGroups}
-          className="mt-3 text-xs font-semibold uppercase tracking-[0.14em] text-brand-gold hover:underline"
+        <Link
+          href="/grupos"
+          className="mt-3 inline-block text-xs font-semibold uppercase tracking-[0.14em] text-brand-gold hover:underline"
         >
           Ver grupos
-        </button>
+        </Link>
       </div>
     );
   }
@@ -201,13 +197,12 @@ export default function GroupPage({ groupId, currentUserId }: GroupPageProps) {
 
   return (
     <div className="animate-in fade-in duration-300">
-      <button
-        type="button"
-        onClick={goToGroups}
+      <Link
+        href="/grupos"
         className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-text-muted transition hover:text-brand-gold"
       >
         <ArrowLeft size={14} /> Grupos
-      </button>
+      </Link>
 
       <header className="mt-5 flex flex-col gap-5 border-b border-white/10 pb-6 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0">
@@ -298,7 +293,6 @@ export default function GroupPage({ groupId, currentUserId }: GroupPageProps) {
                 <GroupRankingList
                   items={rankingQuery.data?.items ?? []}
                   currentUserId={currentUserId}
-                  onSelectUser={goToUser}
                 />
               )}
             </div>
@@ -333,9 +327,9 @@ export default function GroupPage({ groupId, currentUserId }: GroupPageProps) {
                     key={member.id}
                     className="flex min-w-0 items-center gap-3"
                   >
-                    <button
-                      type="button"
-                      onClick={() => goToUser(member.username)}
+                    <Link
+                      href={`/${member.username}`}
+                      onClick={scrollToTop}
                       className="flex min-w-0 flex-1 items-center gap-3 rounded-xl px-1 py-1 text-left transition hover:bg-white/5"
                     >
                       <AvatarDisplay
@@ -360,7 +354,7 @@ export default function GroupPage({ groupId, currentUserId }: GroupPageProps) {
                           @{member.username}
                         </span>
                       </span>
-                    </button>
+                    </Link>
                     {isAdmin && member.id !== currentUserId && (
                       <button
                         type="button"

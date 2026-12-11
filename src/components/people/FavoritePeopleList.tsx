@@ -1,6 +1,6 @@
 import { Loader2, UserRound } from "lucide-react";
 import clsx from "clsx";
-import { useLocation } from "wouter";
+import { Link } from "wouter";
 import TmdbImage from "../ui/TmdbImage";
 import { useUserFavoritePeople } from "../../hooks/useFavoritePeople";
 import type { UserFavoritePerson } from "../../types";
@@ -23,7 +23,6 @@ export default function FavoritePeopleList({
   variant = "grid",
   emptyMessage,
 }: FavoritePeopleListProps) {
-  const [, setLocation] = useLocation();
   const {
     data: people = [],
     isLoading,
@@ -69,9 +68,8 @@ export default function FavoritePeopleList({
     >
       {people.map((person) => (
         <li key={person.id} className="min-w-0">
-          <button
-            type="button"
-            onClick={() => setLocation(getPersonPath(person))}
+          <Link
+            href={getPersonPath(person)}
             className={clsx(
               "group flex w-full min-w-0 cursor-pointer items-center gap-3 text-left transition-colors",
               isCompact
@@ -99,7 +97,7 @@ export default function FavoritePeopleList({
                 {person.department === "Directing" ? "Direção" : "Atuação"}
               </span>
             </span>
-          </button>
+          </Link>
         </li>
       ))}
     </ul>

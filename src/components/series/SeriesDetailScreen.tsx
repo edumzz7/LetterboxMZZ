@@ -13,7 +13,7 @@ import {
   Lock,
   ChevronDown,
 } from "lucide-react";
-import { useLocation } from "wouter";
+import { Link, useLocation } from "wouter";
 import { useSeries } from "../../hooks/useSeries";
 import { useUsers } from "../../hooks/useUsers";
 import {
@@ -720,13 +720,12 @@ export default function SeriesDetailScreen({
                   creators.map((creator, index) => (
                     <span key={creator.id}>
                       {index > 0 && ", "}
-                      <button
-                        type="button"
-                        onClick={() => setLocation(`/director/${creator.id}`)}
+                      <Link
+                        href={`/director/${creator.id}`}
                         className="cursor-pointer font-light text-brand-text transition hover:text-brand-gold hover:underline"
                       >
                         {creator.name}
-                      </button>
+                      </Link>
                     </span>
                   ))
                 ) : (
@@ -749,10 +748,9 @@ export default function SeriesDetailScreen({
                         profile_path: string | null;
                         character?: string;
                       }) => (
-                        <button
+                        <Link
+                          href={`/actor/${actor.id}`}
                           key={actor.id}
-                          type="button"
-                          onClick={() => setLocation(`/actor/${actor.id}`)}
                           className="flex min-w-0 cursor-pointer items-center gap-2 text-left transition hover:text-brand-gold"
                         >
                           {actor.profile_path ? (
@@ -774,7 +772,7 @@ export default function SeriesDetailScreen({
                               {actor.character}
                             </span>
                           </div>
-                        </button>
+                        </Link>
                       ),
                     )}
                   </div>

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Check, Film, Tv } from "lucide-react";
-import { useLocation } from "wouter";
+import { Link } from "wouter";
 import type { RankedUser, WatchParty } from "../../types";
 import {
   completeWatchParty,
@@ -22,7 +22,6 @@ export default function WatchPartyHistory({
   users,
   compact = false,
 }: Props) {
-  const [, setLocation] = useLocation();
   const queryClient = useQueryClient();
   const parties = useQuery({
     queryKey: ["watchparties", currentUserId],
@@ -70,13 +69,12 @@ export default function WatchPartyHistory({
           <h2 className="mt-1 text-xl font-light">Minhas watchparties</h2>
         </div>
         {compact && (
-          <button
-            type="button"
-            onClick={() => setLocation("/cinematch")}
+          <Link
+            href={"/cinematch"}
             className="cursor-pointer text-xs text-brand-gold hover:underline"
           >
             Ver todas
-          </button>
+          </Link>
         )}
       </div>
       {parties.isLoading && (
@@ -143,17 +141,12 @@ export default function WatchPartyHistory({
                 </div>
               )}
               <div className="min-w-0 flex-1">
-                <button
-                  type="button"
-                  onClick={() =>
-                    setLocation(
-                      `/${party.mediaType === "movie" ? "filme" : "serie"}/${party.providerExternalId}`,
-                    )
-                  }
+                <Link
+                  href={`/${party.mediaType === "movie" ? "filme" : "serie"}/${party.providerExternalId}`}
                   className="cursor-pointer text-left text-sm font-semibold hover:text-brand-gold"
                 >
                   {party.title}
-                </button>
+                </Link>
                 <p className="mt-1 text-xs text-brand-text-muted">
                   com @{partner?.username || "usuário"} ·{" "}
                   {party.status === "completed" ? "Concluída" : "Em andamento"}

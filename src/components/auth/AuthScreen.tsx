@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "wouter";
 import { Film, Loader2, Lock, Mail, UserRound } from "lucide-react";
 
 type Mode = "login" | "register";
@@ -12,7 +13,6 @@ interface AuthScreenProps {
   ) => Promise<void>;
   error: string | null;
   isPending: boolean;
-  onForgotPassword?: () => void;
   initialMode?: Mode;
 }
 
@@ -21,7 +21,6 @@ export default function AuthScreen({
   onRegister,
   error,
   isPending,
-  onForgotPassword,
   initialMode = "login",
 }: AuthScreenProps) {
   const [mode, setMode] = useState<Mode>(initialMode);
@@ -203,14 +202,13 @@ export default function AuthScreen({
               )}
             </button>
 
-            {mode === "login" && onForgotPassword && (
-              <button
-                type="button"
-                onClick={onForgotPassword}
-                className="w-full text-center text-xs uppercase tracking-[0.25em] text-brand-text-muted hover:text-brand-gold transition-colors"
+            {mode === "login" && (
+              <Link
+                href="/conta/esqueci-senha"
+                className="block w-full text-center text-xs uppercase tracking-[0.25em] text-brand-text-muted hover:text-brand-gold transition-colors"
               >
                 Esqueci minha senha
-              </button>
+              </Link>
             )}
           </form>
         </section>

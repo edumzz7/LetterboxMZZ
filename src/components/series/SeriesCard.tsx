@@ -13,11 +13,12 @@ import {
   MoreVertical,
   BookOpen,
 } from "lucide-react";
-import { useLocation } from "wouter";
+import { Link } from "wouter";
 import ReviewModal from "../ui/ReviewModal";
 import SynopsisModal from "../ui/SynopsisModal";
 import clsx from "clsx";
 import { generateImagePath } from "../../utils/image";
+import CardLink from "../ui/CardLink";
 import TmdbImage from "../ui/TmdbImage";
 import type { Series } from "../../hooks/useSeries";
 import {
@@ -58,20 +59,10 @@ export default function SeriesCard({
   onDelete,
   onRate,
 }: SeriesCardProps) {
-  const [, setLocation] = useLocation();
-
   // Never look the id up by title: homonyms resolve to another series.
   const tmdbSeriesId = Number(series.source_movie_id) || null;
 
-  const handleCardClick = (event?: React.MouseEvent) => {
-    if (event) {
-      event.preventDefault();
-      event.stopPropagation();
-    }
-    if (tmdbSeriesId) {
-      setLocation(`/serie/${tmdbSeriesId}`);
-    }
-  };
+  const detailHref = tmdbSeriesId ? `/serie/${tmdbSeriesId}` : null;
 
   const [open, setOpen] = useState(false);
   const [localEps, setLocalEps] = useState(series.episodios_vistos.toString());
@@ -363,7 +354,6 @@ export default function SeriesCard({
       >
         <div className="group relative flex min-w-0 w-full flex-row gap-3 rounded-2xl border border-[#151b28] bg-[#06080d] p-2 md:flex-col md:gap-3 md:rounded-none md:border-0 md:bg-transparent md:p-0">
           <div
-            onClick={handleCardClick}
             className={clsx(
               "static h-32 w-20 shrink-0 overflow-hidden rounded-md border border-[#222] bg-brand-card transition-all md:relative md:h-auto md:w-full md:aspect-2/3",
               canEdit &&
@@ -371,24 +361,26 @@ export default function SeriesCard({
               isFriendCard && "cursor-pointer",
             )}
           >
-            <TmdbImage
-              src={imageSrc}
-              alt={series.titulo}
-              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-              loading="lazy"
-              sizes="(max-width: 767px) 80px, 20vw"
-              onError={(event) => {
-                event.currentTarget.parentElement?.nextElementSibling?.classList.remove(
-                  "hidden",
-                );
-              }}
-            />
-            <div className="hidden absolute inset-0 w-full h-full flex flex-col items-center justify-center p-4 text-center bg-brand-card">
-              <Tv size={24} className="text-[#333] mb-2" />
-              <span className="text-xs text-brand-text-muted">
-                {series.titulo}
-              </span>
-            </div>
+            <CardLink href={detailHref}>
+              <TmdbImage
+                src={imageSrc}
+                alt={series.titulo}
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                loading="lazy"
+                sizes="(max-width: 767px) 80px, 20vw"
+                onError={(event) => {
+                  event.currentTarget.parentElement?.nextElementSibling?.classList.remove(
+                    "hidden",
+                  );
+                }}
+              />
+              <div className="hidden absolute inset-0 w-full h-full flex flex-col items-center justify-center p-4 text-center bg-brand-card">
+                <Tv size={24} className="text-[#333] mb-2" />
+                <span className="text-xs text-brand-text-muted">
+                  {series.titulo}
+                </span>
+              </div>
+            </CardLink>
 
             <div className="absolute top-2 right-2 z-10">
               <DropdownMenu.Root>
@@ -496,11 +488,14 @@ export default function SeriesCard({
 
           <div className="flex min-w-0 flex-1 flex-col gap-2 pr-6 md:px-0 md:pr-0">
             <h3
-              onClick={handleCardClick}
-              className="max-md:order-1 text-sm font-medium text-brand-text line-clamp-1 hover:text-brand-gold cursor-pointer transition-colors"
+              className="max-md:order-1 text-sm font-medium text-brand-text line-clamp-1 hover:text-brand-gold transition-colors"
               title={series.titulo}
             >
-              {series.titulo}
+              {detailHref ? (
+                <Link href={detailHref}>{series.titulo}</Link>
+              ) : (
+                series.titulo
+              )}
             </h3>
 
             <div className="max-md:order-2 flex items-center justify-between mt-1 text-[10px] tracking-wider font-light uppercase">

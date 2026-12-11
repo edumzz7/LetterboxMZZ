@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import clsx from "clsx";
-import { useLocation } from "wouter";
+import { Link } from "wouter";
 import type { SpecialNotification } from "../../types";
 import { formatTimestamp } from "../../utils/datetime";
 
@@ -42,7 +42,6 @@ export default function SpecialNotificationsList({
   onNavigate,
   variant = "popover",
 }: SpecialNotificationsListProps) {
-  const [, setLocation] = useLocation();
   const visible = useMemo(
     () => visibleNotifications(notifications),
     [notifications],
@@ -82,44 +81,57 @@ export default function SpecialNotificationsList({
       >
         {visible.map((notification) => {
           const isUnread = !notification.readAt;
+          const rowClass = clsx(
+            "flex w-full items-start gap-3 text-left transition hover:bg-white/5",
+            variant === "popover" ? "px-4 py-3" : "rounded-xl px-1 py-4",
+          );
+          const row = (
+            <>
+              <span
+                aria-hidden
+                className={clsx(
+                  "mt-1.5 h-2 w-2 shrink-0 rounded-full",
+                  isUnread ? "bg-brand-gold" : "bg-transparent",
+                )}
+              />
+              <span className="min-w-0 flex-1">
+                <span
+                  className={clsx(
+                    "block text-sm leading-relaxed",
+                    isUnread ? "text-brand-text" : "text-brand-text-muted",
+                  )}
+                >
+                  {notification.message}
+                  {isUnread && <span className="sr-only"> (não lida)</span>}
+                </span>
+                <span className="mt-1 block text-[10px] uppercase tracking-[0.12em] text-brand-text-muted">
+                  {formatTimestamp(notification.createdAt)}
+                </span>
+              </span>
+            </>
+          );
           return (
             <li key={notification.id}>
-              <button
-                type="button"
-                onClick={() => {
-                  if (isUnread) onMarkRead(notification.id);
-                  if (notification.link) {
-                    setLocation(notification.link);
+              {notification.link ? (
+                <Link
+                  href={notification.link}
+                  onClick={() => {
+                    if (isUnread) onMarkRead(notification.id);
                     onNavigate?.();
-                  }
-                }}
-                className={clsx(
-                  "flex w-full items-start gap-3 text-left transition hover:bg-white/5",
-                  variant === "popover" ? "px-4 py-3" : "rounded-xl px-1 py-4",
-                )}
-              >
-                <span
-                  aria-hidden
-                  className={clsx(
-                    "mt-1.5 h-2 w-2 shrink-0 rounded-full",
-                    isUnread ? "bg-brand-gold" : "bg-transparent",
-                  )}
-                />
-                <span className="min-w-0 flex-1">
-                  <span
-                    className={clsx(
-                      "block text-sm leading-relaxed",
-                      isUnread ? "text-brand-text" : "text-brand-text-muted",
-                    )}
-                  >
-                    {notification.message}
-                    {isUnread && <span className="sr-only"> (não lida)</span>}
-                  </span>
-                  <span className="mt-1 block text-[10px] uppercase tracking-[0.12em] text-brand-text-muted">
-                    {formatTimestamp(notification.createdAt)}
-                  </span>
-                </span>
-              </button>
+                  }}
+                  className={rowClass}
+                >
+                  {row}
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => isUnread && onMarkRead(notification.id)}
+                  className={rowClass}
+                >
+                  {row}
+                </button>
+              )}
             </li>
           );
         })}

@@ -2,6 +2,7 @@ import { useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import clsx from "clsx";
 import { ChevronDown, ChevronUp, ImageUp, UserRound, X } from "lucide-react";
+import { Link } from "wouter";
 import { uploadAvatarImage } from "../../service/appData";
 import AvatarDisplay from "./AvatarDisplay";
 import { AVATAR_OPTIONS, isCustomAvatar } from "../../utils/avatar";
@@ -11,7 +12,7 @@ interface ProfileAvatarModalProps {
   currentDisplayName?: string;
   isSaving: boolean;
   onSave: (avatarId: string, displayName: string) => Promise<unknown>;
-  onOpenPreferences: () => void;
+  preferencesHref: string;
   onDeleteProfile: (currentPassword: string) => Promise<unknown>;
   isDeleting?: boolean;
   open?: boolean;
@@ -23,7 +24,7 @@ export default function ProfileAvatarModal({
   currentDisplayName,
   isSaving,
   onSave,
-  onOpenPreferences,
+  preferencesHref,
   onDeleteProfile,
   isDeleting = false,
   open: controlledOpen,
@@ -246,16 +247,13 @@ export default function ProfileAvatarModal({
               />
             </div>
 
-            <button
-              type="button"
-              onClick={() => {
-                handleOpenChange(false);
-                onOpenPreferences();
-              }}
+            <Link
+              href={preferencesHref}
+              onClick={() => handleOpenChange(false)}
               className="self-start text-xs uppercase tracking-[0.14em] text-brand-gold-alt transition hover:text-brand-gold hover:underline"
             >
               Editar preferências
-            </button>
+            </Link>
 
             {error && <p className="text-xs text-red-300">{error}</p>}
 

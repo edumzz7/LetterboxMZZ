@@ -1,7 +1,6 @@
-import type { ActivityEntry } from "../../types";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Bell, Loader2 } from "lucide-react";
-import { useLocation } from "wouter";
+import { Link } from "wouter";
 import clsx from "clsx";
 import { useUserActivity } from "../../hooks/useUserActivity";
 import { useSpecialNotifications } from "../../hooks/useSpecialNotifications";
@@ -50,15 +49,6 @@ export default function UserEventBell({
   const activityQuery = useUserActivity(activityUserIds);
   const special = useSpecialNotifications();
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const [, setLocation] = useLocation();
-
-  const handleNotificationClick = (activity: ActivityEntry) => {
-    const destination = activityDestination(activity);
-    if (destination) {
-      setLocation(destination);
-      setOpen(false);
-    }
-  };
 
   useEffect(() => {
     setSeenTimestamp(readSeenTimestamp(currentUserId));
@@ -124,23 +114,42 @@ export default function UserEventBell({
   const title = "Atividade";
   const buttonLabel = "Atividade";
   const emptyLabel = "Nenhuma atividade recente por enquanto.";
+  const bellClass =
+    "relative inline-flex h-11 w-11 items-center justify-center rounded-full text-white transition hover:bg-white/5 hover:text-brand-gold";
+  const bellIcon = (
+    <>
+      <Bell size={20} />
+      {badgeCount > 0 ? (
+        <span className="absolute -top-2 -right-2 min-w-5 h-5 px-1 rounded-full bg-brand-gold text-[#0f172a] text-[10px] font-semibold flex items-center justify-center">
+          +{badgeCount}
+        </span>
+      ) : null}
+    </>
+  );
 
   return (
     <div ref={containerRef} className={clsx("relative", open && "z-100")}>
+      {/* Mobile opens the activities page (a link); desktop opens the popover. */}
+      <Link
+        href="/atividades"
+        onClick={() => {
+          if (isOwnDashboard && items.length > 0) {
+            const latest = items[0]?.created_at;
+            if (latest) {
+              writeSeenTimestamp(currentUserId, latest);
+              setSeenTimestamp(latest);
+            }
+          }
+        }}
+        aria-label={buttonLabel}
+        title={buttonLabel}
+        className={clsx(bellClass, "lg:hidden")}
+      >
+        {bellIcon}
+      </Link>
       <button
         type="button"
         onClick={() => {
-          if (window.matchMedia("(max-width: 1023px)").matches) {
-            if (isOwnDashboard && items.length > 0) {
-              const latest = items[0]?.created_at;
-              if (latest) {
-                writeSeenTimestamp(currentUserId, latest);
-                setSeenTimestamp(latest);
-              }
-            }
-            setLocation("/atividades");
-            return;
-          }
           if (!open) notifyHeaderMenuOpen("activity");
           setOpen((current) => {
             const next = !current;
@@ -156,14 +165,9 @@ export default function UserEventBell({
         }}
         aria-label={buttonLabel}
         title={buttonLabel}
-        className="relative inline-flex h-11 w-11 items-center justify-center rounded-full text-white transition hover:bg-white/5 hover:text-brand-gold"
+        className={clsx(bellClass, "max-lg:hidden")}
       >
-        <Bell size={20} />
-        {badgeCount > 0 ? (
-          <span className="absolute -top-2 -right-2 min-w-5 h-5 px-1 rounded-full bg-brand-gold text-[#0f172a] text-[10px] font-semibold flex items-center justify-center">
-            +{badgeCount}
-          </span>
-        ) : null}
+        {bellIcon}
       </button>
 
       {open ? (
@@ -196,24 +200,34 @@ export default function UserEventBell({
               <ul>
                 {items.map((item) => {
                   const destination = activityDestination(item);
+                  const rowClass =
+                    "block w-full px-4 py-3 text-left transition-colors";
+                  const row = (
+                    <>
+                      <p className="text-sm leading-relaxed text-brand-text">
+                        {item.message}
+                      </p>
+                      <p className="mt-1 text-[10px] uppercase tracking-[0.12em] text-brand-text-muted">
+                        {formatTimestamp(item.created_at)}
+                      </p>
+                    </>
+                  );
                   return (
                     <li
                       key={item.id}
                       className="border-b border-[#121212] last:border-b-0"
                     >
-                      <button
-                        type="button"
-                        disabled={!destination}
-                        onClick={() => handleNotificationClick(item)}
-                        className="w-full px-4 py-3 text-left transition-colors enabled:hover:bg-white/5"
-                      >
-                        <p className="text-sm leading-relaxed text-brand-text">
-                          {item.message}
-                        </p>
-                        <p className="mt-1 text-[10px] uppercase tracking-[0.12em] text-brand-text-muted">
-                          {formatTimestamp(item.created_at)}
-                        </p>
-                      </button>
+                      {destination ? (
+                        <Link
+                          href={destination}
+                          onClick={() => setOpen(false)}
+                          className={`${rowClass} hover:bg-white/5`}
+                        >
+                          {row}
+                        </Link>
+                      ) : (
+                        <div className={rowClass}>{row}</div>
+                      )}
                     </li>
                   );
                 })}

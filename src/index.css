@@ -43,6 +43,11 @@
     cursor: not-allowed;
   }
 
+  /* Mobile stacks the sidebar under the list; with anchoring, a list that changes height drags the scroll along. */
+  html {
+    overflow-anchor: none;
+  }
+
   body {
     background-color: var(--color-brand-bg);
     color: var(--color-brand-text);

@@ -13,8 +13,9 @@ import {
   Plus,
 } from "lucide-react";
 import clsx from "clsx";
-import { useLocation } from "wouter";
+import { Link, useLocation } from "wouter";
 import { generateImagePath } from "../../utils/image";
+import CardLink from "../ui/CardLink";
 import TmdbImage from "../ui/TmdbImage";
 import {
   findMovieIdByTitle,
@@ -86,15 +87,14 @@ export default function MovieCard({
   onRate,
 }: MovieCardProps) {
   const [, setLocation] = useLocation();
+  const sourceTmdbId = parseTmdbFromSource(movie.source_movie_id);
+  const detailHref = sourceTmdbId ? `/filme/${sourceTmdbId}` : null;
 
-  const handleCardClick = async () => {
-    let id = parseTmdbFromSource(movie.source_movie_id);
-    if (!id) {
-      id = await findMovieIdByTitle(movie.titulo, movie.ano_lancamento);
-    }
-    if (id) {
-      setLocation(`/filme/${id}`);
-    }
+  // Legacy cards without a TMDB id keep the lookup-on-click (no link, to avoid a search per card).
+  const handleLegacyCardClick = async () => {
+    if (detailHref) return;
+    const id = await findMovieIdByTitle(movie.titulo, movie.ano_lancamento);
+    if (id) setLocation(`/filme/${id}`);
   };
 
   const imageSrc = generateImagePath(movie.titulo, movie.capa_url);
@@ -245,25 +245,29 @@ export default function MovieCard({
       )}
     >
       <div
-        onClick={handleCardClick}
+        onClick={handleLegacyCardClick}
         className="static h-32 w-20 shrink-0 overflow-hidden rounded-md border border-[#222] bg-brand-card transition-all hover:border-brand-gold-alt hover:shadow-[0_0_15px_rgba(212,175,55,0.15)] group cursor-pointer md:relative md:h-auto md:w-full md:aspect-2/3"
       >
-        <TmdbImage
-          src={imageSrc}
-          alt={movie.titulo}
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-          loading="lazy"
-          sizes="(max-width: 767px) 80px, 20vw"
-          onError={(event) => {
-            event.currentTarget.parentElement?.nextElementSibling?.classList.remove(
-              "hidden",
-            );
-          }}
-        />
-        <div className="hidden absolute inset-0 w-full h-full flex-col items-center justify-center p-4 text-center bg-brand-card">
-          <Film size={24} className="text-[#333] mb-2" />
-          <span className="text-xs text-brand-text-muted">{movie.titulo}</span>
-        </div>
+        <CardLink href={detailHref}>
+          <TmdbImage
+            src={imageSrc}
+            alt={movie.titulo}
+            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            loading="lazy"
+            sizes="(max-width: 767px) 80px, 20vw"
+            onError={(event) => {
+              event.currentTarget.parentElement?.nextElementSibling?.classList.remove(
+                "hidden",
+              );
+            }}
+          />
+          <div className="hidden absolute inset-0 w-full h-full flex-col items-center justify-center p-4 text-center bg-brand-card">
+            <Film size={24} className="text-[#333] mb-2" />
+            <span className="text-xs text-brand-text-muted">
+              {movie.titulo}
+            </span>
+          </div>
+        </CardLink>
 
         <div className="absolute top-2 right-2 z-10">
           <DropdownMenu.Root>
@@ -359,11 +363,15 @@ export default function MovieCard({
 
       <div className="flex min-w-0 flex-1 flex-col gap-2 pr-6 md:px-0 md:pr-0">
         <h3
-          onClick={handleCardClick}
-          className="max-md:order-1 text-sm font-medium text-brand-text line-clamp-1 hover:text-brand-gold cursor-pointer transition-colors"
+          onClick={handleLegacyCardClick}
+          className="max-md:order-1 text-sm font-medium text-brand-text line-clamp-1 hover:text-brand-gold transition-colors"
           title={movie.titulo}
         >
-          {movie.titulo}
+          {detailHref ? (
+            <Link href={detailHref}>{movie.titulo}</Link>
+          ) : (
+            movie.titulo
+          )}
         </h3>
 
         {showPlatformSelector ? (

@@ -8,7 +8,7 @@ import {
   RefreshCw,
   X,
 } from "lucide-react";
-import { useLocation } from "wouter";
+import { Link } from "wouter";
 import { useUserReviews } from "../../hooks/useReviews";
 import { useQueryClient } from "@tanstack/react-query";
 import { getReviewReaction } from "../../service/reviewReactions";
@@ -44,7 +44,6 @@ export default function DashboardTab({
   user,
   isOwnDashboard,
 }: DashboardTabProps) {
-  const [, setLocation] = useLocation();
   const reviewsQuery = useUserReviews(user.id);
   const usersQuery = useUsers(Boolean(isOwnDashboard));
   const queryClient = useQueryClient();
@@ -475,21 +474,23 @@ export default function DashboardTab({
                   {/* Balão de fala */}
                   <div className="flex-1 bg-[#111] border border-[#222] rounded-2xl p-5 relative min-w-0 before:content-[''] before:absolute before:top-6 before:-left-2.25 before:w-4 before:h-4 before:rotate-45 before:bg-[#111] before:border-l before:border-b before:border-[#222] transition-colors hover:border-brand-gold/20 duration-300">
                     <div className="flex justify-between items-start gap-2 mb-1">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setLocation(
+                      {item.providerExternalId ? (
+                        <Link
+                          href={
                             item.type === "movie"
                               ? `/filme/${item.providerExternalId}`
-                              : `/serie/${item.providerExternalId}`,
-                          )
-                        }
-                        disabled={!item.providerExternalId}
-                        className="block max-w-full cursor-pointer truncate pr-2 text-left text-sm font-semibold text-brand-text transition hover:text-brand-gold disabled:cursor-default disabled:hover:text-brand-text sm:text-base"
-                        title={`Abrir ${item.title}`}
-                      >
-                        {item.title}
-                      </button>
+                              : `/serie/${item.providerExternalId}`
+                          }
+                          className="block max-w-full truncate pr-2 text-left text-sm font-semibold text-brand-text transition hover:text-brand-gold sm:text-base"
+                          title={`Abrir ${item.title}`}
+                        >
+                          {item.title}
+                        </Link>
+                      ) : (
+                        <span className="block max-w-full truncate pr-2 text-left text-sm font-semibold text-brand-text sm:text-base">
+                          {item.title}
+                        </span>
+                      )}
                       <span className="text-[10px] text-brand-text-muted tracking-wide shrink-0">
                         {formatDate(item.date)}
                       </span>

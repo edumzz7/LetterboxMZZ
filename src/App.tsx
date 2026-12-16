@@ -316,6 +316,10 @@ function App() {
     !isAchievementsRoute,
   );
 
+  // The side menu belongs to the logged user and stays mounted on every page.
+  const menuUser = currentRankedUser || viewedUser;
+  const ownActiveTab = isProfileRoute && isOwnDashboard ? activeTab : null;
+
   const legacyRedirect = profileRoute?.redirect;
   useEffect(() => {
     if (urlUsername === "ranking") setLocation("/conquistas");
@@ -575,7 +579,7 @@ function App() {
     matchSeriesPage ||
     matchProposal ||
     matchContact ||
-    matchFaq ||
+    (!session && matchFaq) ||
     matchPrivacy ||
     matchTerms ||
     matchRegister ||
@@ -850,11 +854,19 @@ function App() {
             className={
               isProfileRoute
                 ? "grid grid-cols-1 gap-6 lg:grid-cols-[260px_minmax(0,1fr)_260px]"
-                : "min-w-0"
+                : menuUser
+                  ? "grid grid-cols-1 gap-6 xl:grid-cols-[260px_minmax(0,1fr)]"
+                  : "min-w-0"
             }
           >
-            {isProfileRoute && viewedUser && (
-              <aside className="contents lg:block lg:self-stretch">
+            {menuUser && (
+              <aside
+                className={
+                  isProfileRoute
+                    ? "contents lg:block lg:self-stretch"
+                    : "hidden xl:block xl:self-stretch"
+                }
+              >
                 <SmartStickySidebar
                   topGap={92}
                   bottomGap={16}
@@ -863,7 +875,7 @@ function App() {
                 >
                   <div className="hidden lg:block">
                     <ProfileSummary
-                      user={currentRankedUser || viewedUser}
+                      user={menuUser}
                       currentUserId={authenticatedSession.id}
                       ownProfileHref={`/${authenticatedSession.username}`}
                     />
@@ -887,11 +899,9 @@ function App() {
                           )}
                           onClick={scrollToTop}
                           aria-current={
-                            isOwnDashboard && activeTab === tab.id
-                              ? "page"
-                              : undefined
+                            ownActiveTab === tab.id ? "page" : undefined
                           }
-                          className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.14em] transition ${isOwnDashboard && activeTab === tab.id ? "bg-brand-gold/12 text-brand-gold" : "text-brand-text-muted hover:bg-white/5 hover:text-brand-text"}`}
+                          className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.14em] transition ${ownActiveTab === tab.id ? "bg-brand-gold/12 text-brand-gold" : "text-brand-text-muted hover:bg-white/5 hover:text-brand-text"}`}
                         >
                           <Icon size={16} strokeWidth={1.8} />
                           <span>{tab.label}</span>
@@ -901,7 +911,8 @@ function App() {
                     <Link
                       href="/conquistas"
                       onClick={scrollToTop}
-                      className="mt-1 flex items-center gap-3 border-t border-white/10 px-3 pt-3 pb-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-text-muted transition hover:bg-white/5 hover:text-brand-text"
+                      aria-current={isAchievementsRoute ? "page" : undefined}
+                      className={`mt-1 flex items-center gap-3 border-t border-white/10 px-3 pt-3 pb-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.14em] transition ${isAchievementsRoute ? "bg-brand-gold/12 text-brand-gold" : "text-brand-text-muted hover:bg-white/5 hover:text-brand-text"}`}
                     >
                       <Award size={16} strokeWidth={1.8} />
                       <span>Pontos e Conquistas</span>
@@ -909,7 +920,8 @@ function App() {
                     <Link
                       href="/changelogs"
                       onClick={scrollToTop}
-                      className="flex items-center gap-3 px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-text-muted transition hover:bg-white/5 hover:text-brand-text"
+                      aria-current={matchChangelogs ? "page" : undefined}
+                      className={`flex items-center gap-3 px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.14em] transition ${matchChangelogs ? "bg-brand-gold/12 text-brand-gold" : "text-brand-text-muted hover:bg-white/5 hover:text-brand-text"}`}
                     >
                       <History size={16} strokeWidth={1.8} />
                       <span>Changelogs</span>
@@ -917,7 +929,8 @@ function App() {
                     <Link
                       href="/faq"
                       onClick={scrollToTop}
-                      className="flex items-center gap-3 px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-text-muted transition hover:bg-white/5 hover:text-brand-text"
+                      aria-current={matchFaq ? "page" : undefined}
+                      className={`flex items-center gap-3 px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.14em] transition ${matchFaq ? "bg-brand-gold/12 text-brand-gold" : "text-brand-text-muted hover:bg-white/5 hover:text-brand-text"}`}
                     >
                       <CircleHelp size={16} strokeWidth={1.8} />
                       <span>F.A.Q.</span>
@@ -930,7 +943,10 @@ function App() {
                       <Link
                         href="/grupos"
                         onClick={scrollToTop}
-                        className="flex w-full items-center gap-3 px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-text-muted transition hover:bg-white/5 hover:text-brand-text"
+                        aria-current={
+                          matchGroups || matchGroup ? "page" : undefined
+                        }
+                        className={`flex w-full items-center gap-3 px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.14em] transition ${matchGroups || matchGroup ? "bg-brand-gold/12 text-brand-gold" : "text-brand-text-muted hover:bg-white/5 hover:text-brand-text"}`}
                       >
                         <Users size={16} strokeWidth={1.8} />
                         <span>Grupos</span>
@@ -1275,8 +1291,8 @@ function App() {
                       scrollToTop();
                       setIsNavigationDrawerOpen(false);
                     }}
-                    aria-current={activeTab === tab.id ? "page" : undefined}
-                    className={`flex items-center gap-3 rounded-xl px-3 py-3 text-left text-[11px] font-semibold uppercase tracking-[0.14em] transition ${activeTab === tab.id ? "bg-brand-gold/12 text-brand-gold" : "text-brand-text-muted hover:bg-white/5 hover:text-brand-text"}`}
+                    aria-current={ownActiveTab === tab.id ? "page" : undefined}
+                    className={`flex items-center gap-3 rounded-xl px-3 py-3 text-left text-[11px] font-semibold uppercase tracking-[0.14em] transition ${ownActiveTab === tab.id ? "bg-brand-gold/12 text-brand-gold" : "text-brand-text-muted hover:bg-white/5 hover:text-brand-text"}`}
                   >
                     <Icon size={17} strokeWidth={1.8} />
                     <span>{tab.label}</span>

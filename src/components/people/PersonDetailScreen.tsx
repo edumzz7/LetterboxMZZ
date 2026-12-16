@@ -126,7 +126,7 @@ export default function PersonDetailScreen({
           onClick={handleBack}
           className="mt-5 cursor-pointer text-xs uppercase tracking-widest text-brand-gold hover:underline"
         >
-          Voltar ao painel
+          Voltar
         </button>
       </div>
     );
@@ -182,7 +182,7 @@ export default function PersonDetailScreen({
           onClick={handleBack}
           className="absolute left-6 top-6 z-10 flex cursor-pointer items-center gap-2 rounded-xl border border-white/10 bg-black/60 px-4 py-2 text-xs uppercase tracking-widest text-brand-text backdrop-blur-md transition-all hover:border-brand-gold/30 hover:text-brand-gold"
         >
-          <ArrowLeft size={14} /> Perfil
+          <ArrowLeft size={14} /> Voltar
         </button>
       </div>
 

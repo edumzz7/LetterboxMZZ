@@ -16,7 +16,7 @@ export function useSpecialNotifications(enabled = true) {
     queryFn: () => listSpecialNotifications(20),
     enabled,
     staleTime: 30_000,
-    refetchInterval: 60_000,
+    refetchInterval: 10 * 60_000, // Each poll spends the hosting request quota.
   });
 
   const invalidate = () => void queryClient.invalidateQueries({ queryKey });

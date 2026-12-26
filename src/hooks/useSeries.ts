@@ -240,7 +240,6 @@ export function useSeriesQuery(userId: string | null) {
     enabled: Boolean(userId),
     staleTime: 1000 * 60 * 2, // 2 minutos - reduz requisições mantendo dados frescos
     refetchOnWindowFocus: true, // Atualiza ao voltar para a aba
-    refetchInterval: 30000,
   });
 }
 

@@ -26,6 +26,8 @@ export interface TMDBSeries {
 export interface TMDBTvSeasonMeta {
   season_number: number;
   episode_count: number;
+  /** 0 to 10, 0 when nobody voted yet. */
+  vote_average?: number;
 }
 
 export interface TMDBTvDetails {
@@ -45,6 +47,8 @@ export interface TMDBSeasonEpisode {
   episode_number: number;
   name: string;
   overview: string;
+  /** 0 to 10, 0 when nobody voted yet. */
+  vote_average: number;
 }
 
 export interface TMDBWatchProvider {
@@ -992,6 +996,7 @@ export async function getMediaDetailsMatchingTitle(
 }
 
 type RawSeasonEpisode = {
+  vote_average?: number;
   episode_number?: number;
   name?: string;
   overview?: string;
@@ -1052,6 +1057,7 @@ export async function getTvSeasonEpisodes(
         episode_number: episodeNumber,
         name: name ?? `Episódio ${episode.episode_number ?? "?"}`,
         overview: episode.overview?.trim() || fallback?.overview?.trim() || "",
+        vote_average: episode.vote_average ?? 0,
       };
     });
   } catch (error) {

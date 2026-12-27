@@ -1457,6 +1457,8 @@ export async function getSeriesCineratsStats(title: string) {
       userId: s.user_id,
       review: s.review!,
       rating: Number(s.rating ?? s.avaliacao) || null,
+      season: null,
+      episode: null,
       createdAt: s.created_at,
     }));
   return {

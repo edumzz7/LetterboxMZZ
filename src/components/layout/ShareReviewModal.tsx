@@ -4,6 +4,8 @@ import { Download, Instagram, Star, X } from "lucide-react";
 import html2canvas from "html2canvas";
 import { usePersonalMovies } from "../../hooks/usePersonalMovies";
 import { useSeries } from "../../hooks/useSeries";
+import { useUserReviews } from "../../hooks/useReviews";
+import { reviewLabel } from "../../utils/seriesReviews";
 import { generateImagePath } from "../../utils/image";
 
 interface ShareReviewModalProps {
@@ -13,9 +15,12 @@ interface ShareReviewModalProps {
   onOpenChange: (open: boolean) => void;
 }
 
+type SeriesScope = "series" | "season" | "episode";
+
 interface SharedItem {
   id: string;
   type: "movie" | "series";
+  scope?: SeriesScope;
   titulo: string;
   capa_url: string | null;
   rating: number | null;
@@ -24,6 +29,18 @@ interface SharedItem {
 }
 
 const CAPTURE_TIMEOUT_MS = 20_000;
+
+const SERIES_SCOPE_TAGS: Record<SeriesScope, string> = {
+  series: "Série",
+  season: "Temporada",
+  episode: "Episódio",
+};
+
+const itemTag = (item: SharedItem) =>
+  item.type === "movie" ? "Filme" : SERIES_SCOPE_TAGS[item.scope ?? "series"];
+
+const filterButtonClass = (active: boolean) =>
+  `rounded-xl border px-2 py-2.5 text-[10px] font-semibold uppercase tracking-[0.14em] transition ${active ? "border-brand-gold/60 bg-brand-gold/10 text-brand-gold" : "border-[#222] bg-[#151515] text-brand-text-muted hover:border-brand-gold/40 hover:text-brand-text"}`;
 
 function waitForRenderedImages(element: HTMLElement) {
   const images = Array.from(element.querySelectorAll("img"));
@@ -74,6 +91,7 @@ export default function ShareReviewModal({
 }: ShareReviewModalProps) {
   const { moviesQuery } = usePersonalMovies(currentUserId);
   const { seriesQuery } = useSeries(currentUserId);
+  const reviewsQuery = useUserReviews(currentUserId);
 
   const movies = moviesQuery.data || [];
   const series = seriesQuery.data || [];
@@ -97,6 +115,7 @@ export default function ShareReviewModal({
     .map((s) => ({
       id: s.id,
       type: "series",
+      scope: "series",
       titulo: s.titulo,
       capa_url: s.capa_url,
       rating: s.rating ?? s.avaliacao ?? null,
@@ -104,7 +123,24 @@ export default function ShareReviewModal({
       created_at: s.created_at,
     }));
 
-  const combinedItems = [...watchedMovies, ...watchedSeries].sort(
+  const seasonAndEpisodeReviews: SharedItem[] = (reviewsQuery.data || [])
+    .filter((r) => r.season != null)
+    .map((r) => ({
+      id: r.id,
+      type: "series",
+      scope: r.episode ? "episode" : "season",
+      titulo: reviewLabel(r),
+      capa_url: r.posterPath,
+      rating: r.rating,
+      review: r.review,
+      created_at: r.createdAt,
+    }));
+
+  const combinedItems = [
+    ...watchedMovies,
+    ...watchedSeries,
+    ...seasonAndEpisodeReviews,
+  ].sort(
     (a, b) =>
       new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
   );
@@ -117,6 +153,7 @@ export default function ShareReviewModal({
   const [mediaFilter, setMediaFilter] = useState<"all" | "movie" | "series">(
     "all",
   );
+  const [seriesScope, setSeriesScope] = useState<SeriesScope>("series");
   const [titleFilter, setTitleFilter] = useState("");
   const [isGenerating, setIsGenerating] = useState(false);
   const [isGeneratingAlternate, setIsGeneratingAlternate] = useState(false);
@@ -128,7 +165,10 @@ export default function ShareReviewModal({
   const previewTouchStartX = useRef<number | null>(null);
 
   const filteredItems = ratedItems.filter((item) => {
-    const matchesType = mediaFilter === "all" || item.type === mediaFilter;
+    const matchesType =
+      mediaFilter === "all" ||
+      (item.type === mediaFilter &&
+        (item.type === "movie" || item.scope === seriesScope));
     const matchesTitle = item.titulo
       .toLocaleLowerCase()
       .includes(titleFilter.trim().toLocaleLowerCase());
@@ -159,6 +199,7 @@ export default function ShareReviewModal({
       setTimeout(() => {
         setSelectedKey("");
         setMediaFilter("all");
+        setSeriesScope("series");
         setTitleFilter("");
         setGeneratedImages([]);
         setCurrentImageIndex(0);
@@ -380,14 +421,45 @@ export default function ShareReviewModal({
                     <button
                       key={value}
                       type="button"
-                      onClick={() => setMediaFilter(value)}
+                      onClick={() => {
+                        setMediaFilter(value);
+                        setSelectedKey("");
+                      }}
                       aria-pressed={mediaFilter === value}
-                      className={`rounded-xl border px-3 py-2.5 text-[10px] font-semibold uppercase tracking-[0.14em] transition ${mediaFilter === value ? "border-brand-gold/60 bg-brand-gold/10 text-brand-gold" : "border-[#222] bg-[#151515] text-brand-text-muted hover:border-brand-gold/40 hover:text-brand-text"}`}
+                      className={filterButtonClass(mediaFilter === value)}
                     >
                       {label}
                     </button>
                   ))}
                 </div>
+                {mediaFilter === "series" && (
+                  <div
+                    className="mt-2 grid grid-cols-3 gap-2"
+                    role="group"
+                    aria-label="Filtrar resenhas de séries"
+                  >
+                    {(
+                      [
+                        ["series", "Série inteira"],
+                        ["season", "Temporadas"],
+                        ["episode", "Episódios"],
+                      ] as const
+                    ).map(([value, label]) => (
+                      <button
+                        key={value}
+                        type="button"
+                        onClick={() => {
+                          setSeriesScope(value);
+                          setSelectedKey("");
+                        }}
+                        aria-pressed={seriesScope === value}
+                        className={filterButtonClass(seriesScope === value)}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
 
               <div>
@@ -421,7 +493,6 @@ export default function ShareReviewModal({
                   {filteredItems.map((item) => {
                     const itemKey = `${item.type}-${item.id}`;
                     const isSelected = selectedKey === itemKey;
-                    const tag = item.type === "movie" ? "Filme" : "Série";
                     return (
                       <button
                         key={itemKey}
@@ -444,7 +515,7 @@ export default function ShareReviewModal({
                             {item.titulo}
                           </span>
                           <span className="mt-1 block text-[10px] uppercase tracking-[0.12em] text-brand-text-muted">
-                            {tag} · {item.rating} / 5
+                            {itemTag(item)} · {item.rating} / 5
                           </span>
                         </span>
                         <span
@@ -693,8 +764,7 @@ export default function ShareReviewModal({
                       className="text-2xl uppercase tracking-[0.2em] mb-2"
                       style={{ color: "rgba(212, 175, 55, 0.7)" }}
                     >
-                      {selectedItem.type === "movie" ? "Filme" : "Série"} •
-                      Resenha por
+                      {itemTag(selectedItem)} • Resenha por
                     </span>
                     <span
                       className="text-4xl font-medium tracking-wide"
@@ -797,8 +867,7 @@ export default function ShareReviewModal({
                       className="text-2xl uppercase tracking-[0.2em] mb-2"
                       style={{ color: "rgba(212, 175, 55, 0.7)" }}
                     >
-                      {selectedItem.type === "movie" ? "Filme" : "Série"} •
-                      Resenha por
+                      {itemTag(selectedItem)} • Resenha por
                     </span>
                     <span
                       className="text-4xl font-medium tracking-wide"

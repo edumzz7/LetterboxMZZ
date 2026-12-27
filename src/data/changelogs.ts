@@ -14,6 +14,20 @@ export interface ChangelogLinkItem {
 
 export const CHANGELOGS: ChangelogEntry[] = [
   {
+    date: "2026-12-27",
+    title: "Resenhas de episódios e temporadas",
+    summaryItems: [
+      "Agora você pode dar nota e escrever resenhas de episódios e temporadas, não só da série inteira.",
+    ],
+    items: [
+      "Na página da série, abra um episódio que você já viu para dar nota e escrever sua resenha.",
+      "Terminou a temporada? Avalie ela inteira. As médias do CineRats e do TMDB aparecem em “Episódios por Temporada”.",
+      "Cada episódio mostra a nota média do TMDB ao lado do nome.",
+      "Compartilhe no Instagram a resenha da série inteira, de uma temporada ou de um episódio.",
+      "Valem as mesmas regras de pontuação e o prazo de 72 horas, com limite de 80 MCoins por dia em avaliações de episódios.",
+    ],
+  },
+  {
     date: "2026-10-22",
     title: "Grupos: dispute o ranking só com seus amigos",
     summaryItems: [

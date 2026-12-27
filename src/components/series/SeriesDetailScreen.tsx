@@ -17,6 +17,15 @@ import { Link, useLocation } from "wouter";
 import { useSeries } from "../../hooks/useSeries";
 import { useUsers } from "../../hooks/useUsers";
 import {
+  useSaveSeriesReviewMutation,
+  useWatchedEpisodes,
+} from "../../queries/reviews";
+import {
+  getLatestWatch,
+  isSeasonFinished,
+  reviewLabel,
+} from "../../utils/seriesReviews";
+import {
   getTvDetailsRawWithFallback,
   getTvCredits,
   getTvSimilarWithFallback,
@@ -39,6 +48,12 @@ import TmdbImage from "../ui/TmdbImage";
 import { DetailPageSkeleton } from "../ui/LoadingSkeleton";
 import { Skeleton } from "../ui/LoadingSkeleton";
 
+const formatRating = (rating: number) =>
+  `${rating.toLocaleString("pt-BR", { maximumFractionDigits: 1 })}/5`;
+
+const reviewButtonClass =
+  "inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-brand-gold/40 px-3 py-1.5 text-xs font-semibold text-brand-gold transition hover:bg-brand-gold/10";
+
 interface SeriesDetailScreenProps {
   id: string;
   currentUserId: string | null;
@@ -57,6 +72,10 @@ export default function SeriesDetailScreen({
     setLocation("/");
   };
   const [isReviewOpen, setIsReviewOpen] = useState(false);
+  const [reviewTarget, setReviewTarget] = useState<{
+    season: number;
+    episode: number | null;
+  } | null>(null);
   const [selectedSeason, setSelectedSeason] = useState(1);
   const [isUpdatingProgress, setIsUpdatingProgress] = useState(false);
   const [isWatchedTimingOpen, setIsWatchedTimingOpen] = useState(false);
@@ -134,6 +153,11 @@ export default function SeriesDetailScreen({
     enabled: !!seriesQuery.data,
   });
 
+  const watchedEpisodesQuery = useWatchedEpisodes(id, currentUserId);
+  const saveSeriesReviewMutation = useSaveSeriesReviewMutation();
+  const refetchStats = () =>
+    Promise.all([cineratsQuery.refetch(), watchedEpisodesQuery.refetch()]);
+
   // 5. Fetch episodes of selected season
   const episodesQuery = useQuery({
     queryKey: ["tmdb-tv-episodes", id, selectedSeason],
@@ -161,6 +185,36 @@ export default function SeriesDetailScreen({
     [userSeriesQuery.data],
   );
   const users = usersQuery.data || [];
+
+  const watchedEpisodes = watchedEpisodesQuery.data || [];
+  const findOwnReview = (season: number, episode: number | null) =>
+    cineratsStats?.reviews.find(
+      (review) =>
+        review.userId === currentUserId &&
+        review.season === season &&
+        review.episode === episode,
+    );
+  const seasonRatings = (cineratsStats?.reviews || [])
+    .filter((r) => r.season === selectedSeason && r.episode === null)
+    .map((r) => Number(r.rating))
+    .filter((rating) => rating > 0);
+  const seasonAverage =
+    seasonRatings.reduce((sum, rating) => sum + rating, 0) /
+    seasonRatings.length;
+  const canReviewSeason = isSeasonFinished(
+    watchedEpisodes,
+    selectedSeason,
+    episodesQuery.data || [],
+  );
+  const targetReview =
+    reviewTarget && findOwnReview(reviewTarget.season, reviewTarget.episode);
+  const targetWatch =
+    reviewTarget &&
+    getLatestWatch(watchedEpisodes, reviewTarget.season, reviewTarget.episode);
+  // Rating-only entries of seasons and episodes would be empty cards.
+  const listedReviews = (cineratsStats?.reviews || []).filter(
+    (r) => r.season == null || r.review,
+  );
 
   // Match current user's local series document
   const userSeriesDoc = useMemo(() => {
@@ -248,7 +302,7 @@ export default function SeriesDetailScreen({
         is_retroactive: false,
       });
       setSelectedSeason(firstSeasonNumber);
-      await cineratsQuery.refetch();
+      await refetchStats();
     } catch (error) {
       console.error("Falha ao acompanhar série", error);
     }
@@ -284,7 +338,7 @@ export default function SeriesDetailScreen({
       streaming_data: JSON.stringify(providers),
       is_retroactive: status === "watched" ? isRetroactive : false,
     });
-    await cineratsQuery.refetch();
+    await refetchStats();
   };
 
   const saveSeriesProgress = async (
@@ -302,7 +356,7 @@ export default function SeriesDetailScreen({
       ...progress,
       is_retroactive: isRetroactive,
     });
-    await cineratsQuery.refetch();
+    await refetchStats();
   };
 
   const handleUpdateEpisodeProgress = async (episodeNumber: number) => {
@@ -397,7 +451,7 @@ export default function SeriesDetailScreen({
           episodios_vistos: 0,
         });
       }
-      cineratsQuery.refetch();
+      refetchStats();
     } else {
       await handleAddSeries("watchlist");
     }
@@ -411,7 +465,18 @@ export default function SeriesDetailScreen({
       stars,
       review,
     });
-    cineratsQuery.refetch();
+    refetchStats();
+  };
+
+  const handleSaveTargetReview = async (rating: number, review: string) => {
+    if (!reviewTarget) return;
+    if (rating <= 0) throw new Error("Escolha uma nota para salvar.");
+    await saveSeriesReviewMutation.mutateAsync({
+      providerExternalId: id,
+      ...reviewTarget,
+      rating,
+      review,
+    });
   };
 
   if (seriesQuery.isLoading || creditsQuery.isLoading) {
@@ -850,6 +915,63 @@ export default function SeriesDetailScreen({
                 </select>
               </div>
 
+              <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#151515] bg-black/20 p-4">
+                <div className="grid w-full grid-cols-2 text-center sm:w-auto">
+                  {[
+                    ["Média CineRats", seasonAverage],
+                    [
+                      "Média TMDB",
+                      Number(activeSeasonMeta?.vote_average ?? 0) / 2,
+                    ],
+                  ].map(([label, average], index) => (
+                    <div
+                      key={label}
+                      className={clsx(
+                        "px-4",
+                        index > 0 && "border-l border-[#151515]",
+                      )}
+                    >
+                      <span className="block text-[10px] uppercase tracking-widest text-brand-text-muted">
+                        {label}
+                      </span>
+                      <span className="mt-1 flex items-center justify-center gap-1.5 text-2xl font-bold text-brand-gold">
+                        <Star
+                          size={18}
+                          className="shrink-0 fill-brand-gold text-brand-gold"
+                        />
+                        {Number(average) > 0 ? Number(average).toFixed(1) : "-"}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+                {canReviewSeason ? (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setReviewTarget({
+                        season: selectedSeason,
+                        episode: null,
+                      })
+                    }
+                    className={clsx(
+                      reviewButtonClass,
+                      "w-full justify-center sm:w-auto",
+                    )}
+                  >
+                    <Edit3 size={12} />
+                    {findOwnReview(selectedSeason, null)
+                      ? "Editar avaliação da temporada"
+                      : "Avaliar temporada"}
+                  </button>
+                ) : (
+                  userSeriesDoc && (
+                    <span className="w-full text-center text-xs text-brand-text-muted sm:w-auto">
+                      Veja todos os episódios para avaliar
+                    </span>
+                  )
+                )}
+              </div>
+
               {/* Episodes List */}
               <div className="bg-black/15 border border-[#151515] rounded-2xl p-4">
                 {episodesQuery.isLoading ? (
@@ -886,6 +1008,10 @@ export default function SeriesDetailScreen({
                       const episodeLabel = isGenericEpisodeName(ep.name)
                         ? `Ep. ${ep.episode_number}`
                         : `Ep. ${ep.episode_number} - ${ep.name}`;
+                      const ownReview = findOwnReview(
+                        selectedSeason,
+                        ep.episode_number,
+                      );
                       const overviewId = `episode-overview-${selectedSeason}-${ep.episode_number}`;
 
                       return (
@@ -915,6 +1041,17 @@ export default function SeriesDetailScreen({
                             </button>
 
                             <div className="flex items-center gap-1.5 shrink-0">
+                              {ep.vote_average > 0 && (
+                                <span
+                                  title="Nota média no TMDB"
+                                  className="text-[11px] font-semibold text-brand-gold"
+                                >
+                                  <span className="sr-only">
+                                    Nota média no TMDB:{" "}
+                                  </span>
+                                  {formatRating(ep.vote_average / 2)}
+                                </span>
+                              )}
                               {userSeriesDoc && (
                                 <button
                                   type="button"
@@ -970,13 +1107,36 @@ export default function SeriesDetailScreen({
                           </div>
 
                           {isExpanded && (
-                            <p
+                            <div
                               id={overviewId}
-                              className="border-t border-white/5 px-3 pb-3 pt-2 text-xs font-light leading-relaxed text-brand-text-muted whitespace-pre-line"
+                              className="space-y-3 border-t border-white/5 px-3 pb-3 pt-2 text-xs font-light leading-relaxed text-brand-text-muted"
                             >
-                              {ep.overview ||
-                                "Resumo não disponível para este episódio."}
-                            </p>
+                              <p className="whitespace-pre-line">
+                                {ep.overview ||
+                                  "Resumo não disponível para este episódio."}
+                              </p>
+                              {getLatestWatch(
+                                watchedEpisodes,
+                                selectedSeason,
+                                ep.episode_number,
+                              ) && (
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setReviewTarget({
+                                      season: selectedSeason,
+                                      episode: ep.episode_number,
+                                    })
+                                  }
+                                  className={reviewButtonClass}
+                                >
+                                  <Edit3 size={12} />
+                                  {ownReview
+                                    ? `Sua nota: ${formatRating(Number(ownReview.rating))} · Editar`
+                                    : "Adicionar resenha"}
+                                </button>
+                              )}
+                            </div>
                           )}
                         </div>
                       );
@@ -998,9 +1158,9 @@ export default function SeriesDetailScreen({
             Resenhas CineRats
           </h3>
 
-          {cineratsStats?.reviews && cineratsStats.reviews.length > 0 ? (
+          {listedReviews.length > 0 ? (
             <div className="space-y-4 max-h-[70vh] overflow-y-auto pr-2">
-              {cineratsStats.reviews.map((rev, idx) => {
+              {listedReviews.map((rev, idx) => {
                 const author = users.find((u) => u.id === rev.userId);
                 if (!author) return null;
                 const formattedDate = new Date(
@@ -1029,6 +1189,14 @@ export default function SeriesDetailScreen({
                         {formattedDate}
                       </span>
                     </div>
+
+                    {rev.season != null && (
+                      <p className="text-[10px] font-semibold uppercase tracking-wider text-brand-gold-alt">
+                        {rev.episode
+                          ? `T${rev.season}E${rev.episode}`
+                          : `Temporada ${rev.season}`}
+                      </p>
+                    )}
 
                     {rev.rating !== null && rev.rating > 0 && (
                       <div className="flex items-center gap-1">
@@ -1090,6 +1258,25 @@ export default function SeriesDetailScreen({
             userSeriesDoc.status === "watched" ? userSeriesDoc.created_at : null
           }
           isRetroactive={Boolean(userSeriesDoc.is_retroactive)}
+        />
+      )}
+
+      {reviewTarget && (
+        <ReviewModal
+          isOpen
+          onOpenChange={(open) => !open && setReviewTarget(null)}
+          title={reviewLabel({ title: series.name, ...reviewTarget })}
+          coverUrl={
+            series.poster_path
+              ? `https://image.tmdb.org/t/p/w500${series.poster_path}`
+              : null
+          }
+          initialRating={Number(targetReview?.rating ?? 0)}
+          initialReview={targetReview?.review || ""}
+          isReadOnly={false}
+          onSave={handleSaveTargetReview}
+          watchedAt={targetWatch?.watchedAt}
+          isRetroactive={targetWatch?.isRetroactive}
         />
       )}
 

@@ -5,6 +5,7 @@ import AvatarDisplay from "./AvatarDisplay";
 import ReviewInteractions from "./ReviewInteractions";
 import { normalizeAvatarPath } from "../../service/appData";
 import { usePublicReviews } from "../../hooks/useReviews";
+import { reviewLabel } from "../../utils/seriesReviews";
 import { ListSkeleton, Skeleton } from "../ui/LoadingSkeleton";
 import TmdbImage from "../ui/TmdbImage";
 
@@ -127,7 +128,7 @@ export default function ReviewsScreen() {
                   <Link
                     href={destination}
                     className="mt-5 flex w-full overflow-hidden rounded-xl border border-white/10 bg-black/25 text-left transition hover:border-brand-gold/40 hover:bg-brand-gold/4"
-                    aria-label={`Abrir ${review.title}`}
+                    aria-label={`Abrir ${reviewLabel(review)}`}
                   >
                     <div className="h-24 w-17 shrink-0 bg-[#151515] text-brand-text-muted sm:h-28 sm:w-20">
                       {review.posterPath ? (
@@ -154,7 +155,7 @@ export default function ReviewsScreen() {
                         {isMovie ? "Filme" : "Série"}
                       </span>
                       <span className="mt-1 line-clamp-2 text-sm font-semibold text-brand-text sm:text-base">
-                        {review.title}
+                        {reviewLabel(review)}
                       </span>
                       {Number.isFinite(rating) && rating > 0 && (
                         <span className="mt-2 flex items-center gap-1.5 text-xs text-brand-gold-alt">

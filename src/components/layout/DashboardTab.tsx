@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { Link } from "wouter";
 import { useUserReviews } from "../../hooks/useReviews";
+import { reviewLabel } from "../../utils/seriesReviews";
 import { useQueryClient } from "@tanstack/react-query";
 import { getReviewReaction } from "../../service/reviewReactions";
 import { searchMovies, searchSeries } from "../../service/tmdb";
@@ -140,7 +141,8 @@ export default function DashboardTab({
     const reviews = reviewsQuery.data || [];
     const validReviews = reviews.filter((r) => {
       const rating = Number(r.rating);
-      return !isNaN(rating) && rating > 0;
+      // Only movies and whole series count in the profile average.
+      return r.season == null && !isNaN(rating) && rating > 0;
     });
 
     if (validReviews.length === 0) return null;
@@ -160,7 +162,7 @@ export default function DashboardTab({
       .map((r) => ({
         id: r.id,
         providerExternalId: r.providerExternalId,
-        title: r.title,
+        title: reviewLabel(r),
         type: r.type,
         rating: Number(r.rating) || 0,
         review: r.review!,

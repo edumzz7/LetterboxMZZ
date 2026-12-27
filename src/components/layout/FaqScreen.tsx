@@ -122,6 +122,12 @@ const FAQ_SECTIONS: FaqSection[] = [
           "Não. As resenhas e avaliações geram pontuação uma única vez. Qualquer alteração de nota ou texto fica a critério do usuário, para fins de catálogo pessoal.",
         keywords: "nota resenha avaliação editar pontuação",
       },
+      {
+        question: "Posso avaliar episódios e temporadas?",
+        answer:
+          "Sim. Na página da série, abra um episódio que você já viu para dar nota e escrever uma resenha. A temporada inteira pode ser avaliada depois que você assistir a todos os episódios. Valem as mesmas regras: +10 MCoins pela nota e +10 pela resenha, em até 72 horas. As avaliações de episódios rendem no máximo 80 MCoins por dia, separados do limite diário de consumo.",
+        keywords: "episódio temporada nota resenha limite 80 mcoins",
+      },
     ],
   },
   {

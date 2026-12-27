@@ -17,6 +17,7 @@ import {
   listPublicRanking,
   listRecentPublicReviews,
 } from "../../service/appData";
+import { reviewLabel } from "../../utils/seriesReviews";
 import { getReviewReaction } from "../../service/reviewReactions";
 import {
   getTopRatedMovies,
@@ -341,9 +342,9 @@ export default function PublicHome({
                           : `/serie/${item.providerExternalId}`
                       }
                       className="min-w-0 truncate text-left text-sm font-semibold text-brand-text transition hover:text-brand-gold"
-                      title={`Abrir ${item.title}`}
+                      title={`Abrir ${reviewLabel(item)}`}
                     >
-                      {item.title}
+                      {reviewLabel(item)}
                     </Link>
                     <span className="shrink-0 text-[10px] text-brand-text-muted">
                       {new Date(item.createdAt).toLocaleDateString("pt-BR")}

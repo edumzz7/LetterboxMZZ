@@ -1179,6 +1179,7 @@ export async function listSeries(userId: string) {
             type: "movie" | "series";
             rating: number;
             review: string | null;
+            season: number | null;
             createdAt: string;
             title: string;
             posterPath: string | null;
@@ -1196,7 +1197,8 @@ export async function listSeries(userId: string) {
       // Create a map of reviews by providerExternalId for series
       const reviewsMap = new Map(
         reviewsRes.data
-          .filter((r) => r.type === "series")
+          // Season and episode reviews must not replace the series review.
+          .filter((r) => r.type === "series" && r.season == null)
           .map((r) => [r.providerExternalId, r]),
       );
 
@@ -1995,6 +1997,8 @@ export async function listMediaReviews(
           username: string;
           rating: number;
           review: string | null;
+          season: number | null;
+          episode: number | null;
           createdAt: string;
         }[];
       }>("/reviews", {
@@ -2026,6 +2030,8 @@ export interface RecentPublicReview {
   title: string;
   rating: number;
   review: string;
+  season: number | null;
+  episode: number | null;
   createdAt: string;
   username: string;
   displayName: string | null;
@@ -2048,6 +2054,8 @@ export async function listUserReviews(userId: string) {
           type: "movie" | "series";
           rating: number;
           review: string | null;
+          season: number | null;
+          episode: number | null;
           createdAt: string;
           title: string;
           posterPath: string | null;
@@ -2238,7 +2246,10 @@ export async function getSeriesCineratsStats(
       const reviews = mediaStats.reviews;
 
       // Calculate stats
-      const ratings = reviews.map((r) => Number(r.rating)).filter((r) => r > 0);
+      const ratings = reviews
+        .filter((r) => r.season == null)
+        .map((r) => Number(r.rating))
+        .filter((r) => r > 0);
       const averageRating =
         ratings.length > 0
           ? Number(
@@ -2256,6 +2267,8 @@ export async function getSeriesCineratsStats(
           username: r.username,
           review: r.review,
           rating: r.rating,
+          season: r.season,
+          episode: r.episode,
           createdAt: r.createdAt,
         })),
       };

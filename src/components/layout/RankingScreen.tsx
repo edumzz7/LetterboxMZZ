@@ -81,6 +81,7 @@ const MCOIN_RULES = [
   ["Indicar um filme ou série", "+5 MCoins"],
   ["Avaliar uma mídia dentro de 72h", "+10 MCoins"],
   ["Escrever uma resenha dentro de 72h", "+10 MCoins"],
+  ["Limite diário em avaliações de episódios", "80 MCoins"],
   ["Adicionar à watchlist ou reagir", "0 MCoins"],
 ];
 
@@ -661,7 +662,9 @@ export default function RankingScreen({
         <p className="mt-4 text-[11px] leading-relaxed text-brand-text-muted">
           Ações retroativas não geram MCoins. Resenhas precisam ter pelo menos
           25 caracteres e ser feitas em até 72 horas após o consumo. Alterar uma
-          avaliação ou resenha já pontuada não gera pontos novamente.
+          avaliação ou resenha já pontuada não gera pontos novamente. Uma
+          temporada só pode ser avaliada depois de concluída, e o prazo conta a
+          partir do último episódio visto.
         </p>
       </section>
     </div>

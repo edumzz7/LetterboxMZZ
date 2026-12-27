@@ -7,3 +7,4 @@ Disallow: /
 User-agent: *
 Disallow: /actor/
 Disallow: /director/
+Disallow: /api/

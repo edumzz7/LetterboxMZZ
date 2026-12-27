@@ -26,7 +26,7 @@ export default function WatchPartyHistory({
   const parties = useQuery({
     queryKey: ["watchparties", currentUserId],
     queryFn: listWatchParties,
-    refetchInterval: 15000,
+    refetchInterval: 60_000,
   });
   const [editingId, setEditingId] = useState<string | null>(null);
   const [season, setSeason] = useState(1);

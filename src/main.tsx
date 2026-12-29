@@ -8,6 +8,16 @@ import App from "./App.tsx";
 import { ErrorBoundary } from "./ErrorBoundary.tsx";
 import Toaster from "./components/ui/Toaster";
 
+// Depois de uma publicação, uma aba antiga pede telas que não existem mais:
+// recarregar busca a versão nova (no máximo uma vez por minuto).
+window.addEventListener("vite:preloadError", (event) => {
+  const last = Number(sessionStorage.getItem("chunk-reload"));
+  if (Date.now() - last < 60_000) return;
+  sessionStorage.setItem("chunk-reload", String(Date.now()));
+  event.preventDefault();
+  window.location.reload();
+});
+
 const clarityProjectId = import.meta.env.VITE_CLARITY_PROJECT_ID;
 
 if (clarityProjectId) {

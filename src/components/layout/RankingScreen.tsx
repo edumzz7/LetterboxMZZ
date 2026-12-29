@@ -79,6 +79,7 @@ const MCOIN_RULES = [
   ["Assistir a uma mídia indicada", "+1 MCoin de bônus"],
   ["Bônus para quem indicou após a mídia ser assistida", "+3 MCoins"],
   ["Indicar um filme ou série", "+5 MCoins"],
+  ["Indicações que pontuam por dia", "5 (25 MCoins)"],
   ["Avaliar uma mídia dentro de 72h", "+10 MCoins"],
   ["Escrever uma resenha dentro de 72h", "+10 MCoins"],
   ["Limite diário em avaliações de episódios", "80 MCoins"],

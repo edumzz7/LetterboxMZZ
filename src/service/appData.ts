@@ -1882,16 +1882,29 @@ export async function suggestMovieToUser(
   movie: Omit<PersonalMovie, "id" | "user_id" | "created_at">,
   mediaType: "movie" | "tv" = "movie",
 ) {
+  /** `false` quando a indicação foi enviada sem pontuar. */
   return withFallback(
     async () => {
       const type = mediaType === "tv" ? "series" : "movie";
-      await apiClient.post("/recommendations", {
-        toUserId,
-        type,
-        providerExternalId: movie.source_movie_id ?? "",
-      });
+      const response = await apiClient.post<{ points: number }>(
+        "/recommendations",
+        {
+          toUserId,
+          type,
+          providerExternalId: movie.source_movie_id ?? "",
+        },
+      );
+      return response.data.points > 0;
     },
-    () => localData.suggestMovieToUser(fromUserId, toUserId, movie, mediaType),
+    async () => {
+      await localData.suggestMovieToUser(
+        fromUserId,
+        toUserId,
+        movie,
+        mediaType,
+      );
+      return true;
+    },
   );
 }
 
@@ -2371,18 +2384,6 @@ export async function getTrendingMovies(): Promise<TrendingMovie[]> {
   );
 }
 
-const categoryToApi: Record<string, string> = {
-  melhor_filme: "best_picture",
-  melhor_ator: "best_actor",
-  melhor_atriz: "best_actress",
-  melhor_internacional: "best_international_film",
-  melhor_roteiro: "best_screenplay",
-};
-
-const categoryFromApi: Record<string, string> = Object.fromEntries(
-  Object.entries(categoryToApi).map(([k, v]) => [v, k]),
-);
-
 export async function getOscarPredictionsForUser(
   userId: string,
 ): Promise<UserOscarPrediction[]> {
@@ -2401,7 +2402,7 @@ export async function getOscarPredictionsForUser(
       return res.data.map((p) => ({
         id: p.id,
         user_id: userId,
-        category: categoryFromApi[p.category] ?? p.category,
+        category: p.category,
         tmdb_id: p.providerExternalId,
         title: p.name,
         poster_path: p.imagePath ?? "",
@@ -2429,7 +2430,7 @@ export async function saveOscarPrediction(
         imagePath: string | null;
         createdAt: string;
       }>("/oscar-predictions", {
-        category: categoryToApi[category] ?? category,
+        category,
         providerExternalId: tmdbId,
         name: title,
         imagePath: posterPath,
@@ -2437,7 +2438,7 @@ export async function saveOscarPrediction(
       return {
         id: res.data.id,
         user_id: userId,
-        category: categoryFromApi[res.data.category] ?? res.data.category,
+        category: res.data.category,
         tmdb_id: res.data.providerExternalId,
         title: res.data.name,
         poster_path: res.data.imagePath ?? "",

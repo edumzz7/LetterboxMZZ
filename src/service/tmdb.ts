@@ -1,7 +1,10 @@
 import type { FavoriteGenreOption } from "../types";
 
-const TMDB_API_KEY = import.meta.env.VITE_TMDB_API_KEY;
-const TMDB_BASE_URL = "https://api.themoviedb.org/3";
+// A chave do TMDB fica só na API, que repassa as consultas. Em produção vamos
+// direto ao Railway para não gastar a cota da Vercel.
+const TMDB_BASE_URL = import.meta.env.PROD
+  ? "https://api-production-947fd850.up.railway.app/api/v1/tmdb"
+  : `${import.meta.env.VITE_API_BASE_URL || "/api/v1"}/tmdb`;
 
 export interface TMDBMovie {
   id: number;
@@ -147,11 +150,9 @@ async function getRecommendationList(
   path: string,
   language = "pt-BR",
 ): Promise<TMDBRecommendationItem[]> {
-  if (!TMDB_API_KEY) return [];
-
   try {
     const response = await fetch(
-      `${TMDB_BASE_URL}/${path}?api_key=${TMDB_API_KEY}&language=${language}&page=1`,
+      `${TMDB_BASE_URL}/${path}?language=${language}&page=1`,
     );
     if (!response.ok) return [];
     const data = await response.json();
@@ -184,11 +185,8 @@ async function getDiscoverByGenres(
   excludeId: number,
   page: number,
 ): Promise<TMDBRecommendationItem[]> {
-  if (!TMDB_API_KEY) return [];
-
   try {
     const params = new URLSearchParams({
-      api_key: TMDB_API_KEY,
       language: "pt-BR",
       sort_by: "popularity.desc",
       include_adult: "false",
@@ -351,12 +349,8 @@ async function getHomeCatalog(
   path: string,
   forcedMediaType?: "movie" | "tv",
 ): Promise<TMDBHomeMedia[]> {
-  if (!TMDB_API_KEY) return [];
-
   try {
-    const response = await fetch(
-      `${TMDB_BASE_URL}/${path}&api_key=${TMDB_API_KEY}`,
-    );
+    const response = await fetch(`${TMDB_BASE_URL}/${path}`);
     if (!response.ok) return [];
     const results = ((await response.json())?.results || []) as Array<
       TMDBRecommendationItem & { media_type?: "movie" | "tv" }
@@ -410,10 +404,7 @@ async function getUpcomingCatalog(
   startDate: string,
   endDate: string,
 ): Promise<TMDBHomeMedia[]> {
-  if (!TMDB_API_KEY) return [];
-
   const params = new URLSearchParams({
-    api_key: TMDB_API_KEY,
     language: "pt-BR",
     include_adult: "false",
     sort_by: "popularity.desc",
@@ -576,11 +567,9 @@ export function getTopRatedSeries() {
 export async function getCatalogGenres(
   type: "movie" | "tv",
 ): Promise<TMDBGenre[]> {
-  if (!TMDB_API_KEY) return [];
-
   try {
     const response = await fetch(
-      `${TMDB_BASE_URL}/genre/${type}/list?api_key=${TMDB_API_KEY}&language=pt-BR`,
+      `${TMDB_BASE_URL}/genre/${type}/list?language=pt-BR`,
     );
     if (!response.ok) return [];
     const data = await response.json();
@@ -597,11 +586,8 @@ export async function getCatalogPage(
   page: number,
   filters: CatalogFilters = {},
 ): Promise<TMDBCatalogPage> {
-  if (!TMDB_API_KEY) return { page, totalPages: 0, results: [] };
-
   try {
     const params = new URLSearchParams({
-      api_key: TMDB_API_KEY,
       language: "pt-BR",
       include_adult: "false",
       include_video: "false",
@@ -672,14 +658,9 @@ export function exactTitleFirst<
 export async function searchMovies(query: string): Promise<TMDBMovie[]> {
   if (!query || !query.trim()) return [];
 
-  if (!TMDB_API_KEY) {
-    console.error("TMDB API Key missing. Check .env.local");
-    return [];
-  }
-
   try {
     const response = await fetch(
-      `${TMDB_BASE_URL}/search/movie?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(query)}&language=pt-BR&page=1`,
+      `${TMDB_BASE_URL}/search/movie?query=${encodeURIComponent(query)}&language=pt-BR&page=1`,
     );
 
     if (!response.ok) throw new Error("TMDB Fetch Error");
@@ -695,14 +676,9 @@ export async function searchMovies(query: string): Promise<TMDBMovie[]> {
 export async function searchSeries(query: string): Promise<TMDBSeries[]> {
   if (!query || !query.trim()) return [];
 
-  if (!TMDB_API_KEY) {
-    console.error("TMDB API Key missing. Check .env.local");
-    return [];
-  }
-
   try {
     const response = await fetch(
-      `${TMDB_BASE_URL}/search/tv?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(query)}&language=pt-BR&page=1`,
+      `${TMDB_BASE_URL}/search/tv?query=${encodeURIComponent(query)}&language=pt-BR&page=1`,
     );
 
     if (!response.ok) throw new Error("TMDB Fetch Error");
@@ -736,11 +712,11 @@ export async function getMovieWatchProviders(
   movieId: number,
   region = "BR",
 ): Promise<TMDBWatchProvider[]> {
-  if (!TMDB_API_KEY || !movieId) return [];
+  if (!movieId) return [];
 
   try {
     const response = await fetch(
-      `${TMDB_BASE_URL}/movie/${movieId}/watch/providers?api_key=${TMDB_API_KEY}`,
+      `${TMDB_BASE_URL}/movie/${movieId}/watch/providers`,
     );
     if (!response.ok) throw new Error("TMDB Providers Fetch Error");
 
@@ -767,10 +743,10 @@ export async function getMovieWatchProviders(
 }
 
 export async function getMovieDetails(movieId: string | number) {
-  if (!TMDB_API_KEY || !movieId) return null;
+  if (!movieId) return null;
   try {
     const response = await fetch(
-      `${TMDB_BASE_URL}/movie/${movieId}?api_key=${TMDB_API_KEY}&language=pt-BR`,
+      `${TMDB_BASE_URL}/movie/${movieId}?language=pt-BR`,
     );
     if (!response.ok) return null;
     return await response.json();
@@ -784,7 +760,7 @@ async function getDetailsWithOverviewFallback(
   path: string,
   appendToResponse?: string,
 ) {
-  if (!TMDB_API_KEY || !path) return null;
+  if (!path) return null;
 
   for (const language of ["pt-BR", "en-US"]) {
     try {
@@ -792,7 +768,7 @@ async function getDetailsWithOverviewFallback(
         ? `&append_to_response=${encodeURIComponent(appendToResponse)}`
         : "";
       const response = await fetch(
-        `${TMDB_BASE_URL}/${path}?api_key=${TMDB_API_KEY}&language=${language}${appendParam}`,
+        `${TMDB_BASE_URL}/${path}?language=${language}${appendParam}`,
       );
       if (!response.ok) continue;
 
@@ -831,13 +807,13 @@ function selectYouTubeTrailer(videos: TMDBVideoResult[]): TMDBTrailer | null {
 }
 
 async function getYouTubeTrailer(path: string): Promise<TMDBTrailer | null> {
-  if (!TMDB_API_KEY || !path) return null;
+  if (!path) return null;
 
   let fallback: TMDBTrailer | null = null;
   for (const language of ["pt-BR", "en-US"]) {
     try {
       const response = await fetch(
-        `${TMDB_BASE_URL}/${path}/videos?api_key=${TMDB_API_KEY}&language=${language}`,
+        `${TMDB_BASE_URL}/${path}/videos?language=${language}`,
       );
       if (!response.ok) continue;
 
@@ -864,12 +840,10 @@ export async function getTvWatchProviders(
   tvId: number,
   region = "BR",
 ): Promise<TMDBWatchProvider[]> {
-  if (!TMDB_API_KEY || !tvId) return [];
+  if (!tvId) return [];
 
   try {
-    const response = await fetch(
-      `${TMDB_BASE_URL}/tv/${tvId}/watch/providers?api_key=${TMDB_API_KEY}`,
-    );
+    const response = await fetch(`${TMDB_BASE_URL}/tv/${tvId}/watch/providers`);
     if (!response.ok) throw new Error("TMDB TV Providers Fetch Error");
     const data = await response.json();
     const byRegion = data?.results?.[region];
@@ -896,10 +870,10 @@ export async function getTvWatchProviders(
 export async function getTvDetails(
   tvId: number,
 ): Promise<TMDBTvDetails | null> {
-  if (!TMDB_API_KEY || !tvId) return null;
+  if (!tvId) return null;
   try {
     const response = await fetch(
-      `${TMDB_BASE_URL}/tv/${tvId}?api_key=${TMDB_API_KEY}&language=pt-BR&append_to_response=content_ratings`,
+      `${TMDB_BASE_URL}/tv/${tvId}?language=pt-BR&append_to_response=content_ratings`,
     );
     if (!response.ok) throw new Error("TMDB TV Details Fetch Error");
     const data = await response.json();
@@ -925,11 +899,9 @@ export async function getTvDetails(
 }
 
 export async function getTvDetailsRaw(tvId: number) {
-  if (!TMDB_API_KEY || !tvId) return null;
+  if (!tvId) return null;
   try {
-    const response = await fetch(
-      `${TMDB_BASE_URL}/tv/${tvId}?api_key=${TMDB_API_KEY}&language=pt-BR`,
-    );
+    const response = await fetch(`${TMDB_BASE_URL}/tv/${tvId}?language=pt-BR`);
     if (!response.ok) return null;
     return await response.json();
   } catch (error) {
@@ -1013,7 +985,7 @@ async function fetchSeasonEpisodes(
   language: string,
 ): Promise<RawSeasonEpisode[]> {
   const response = await fetch(
-    `${TMDB_BASE_URL}/tv/${tvId}/season/${seasonNumber}?api_key=${TMDB_API_KEY}&language=${language}`,
+    `${TMDB_BASE_URL}/tv/${tvId}/season/${seasonNumber}?language=${language}`,
   );
   if (!response.ok) throw new Error("TMDB TV Season Fetch Error");
   return (await response.json())?.episodes || [];
@@ -1023,7 +995,7 @@ export async function getTvSeasonEpisodes(
   tvId: number,
   seasonNumber: number,
 ): Promise<TMDBSeasonEpisode[]> {
-  if (!TMDB_API_KEY || !tvId || seasonNumber <= 0) return [];
+  if (!tvId || seasonNumber <= 0) return [];
   try {
     const episodes = await fetchSeasonEpisodes(tvId, seasonNumber, "pt-BR");
 
@@ -1071,11 +1043,9 @@ export async function searchMulti(
   signal?: AbortSignal,
 ): Promise<TMDBMultiResult[]> {
   if (!query || !query.trim()) return [];
-  if (!TMDB_API_KEY) return [];
-
   try {
     const response = await fetch(
-      `${TMDB_BASE_URL}/search/multi?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(query)}&language=pt-BR&page=1`,
+      `${TMDB_BASE_URL}/search/multi?query=${encodeURIComponent(query)}&language=pt-BR&page=1`,
       { signal },
     );
     if (!response.ok) throw new Error("TMDB Multi Fetch Error");
@@ -1130,14 +1100,9 @@ export async function searchPeople(
 ): Promise<TMDBPerson[]> {
   if (!query || !query.trim()) return [];
 
-  if (!TMDB_API_KEY) {
-    console.error("TMDB API Key missing. Check .env.local");
-    return [];
-  }
-
   try {
     const response = await fetch(
-      `${TMDB_BASE_URL}/search/person?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(query)}&language=pt-BR&page=1`,
+      `${TMDB_BASE_URL}/search/person?query=${encodeURIComponent(query)}&language=pt-BR&page=1`,
       { signal },
     );
 
@@ -1155,11 +1120,11 @@ export async function searchPeople(
 export async function getPersonDetailsWithCredits(
   personId: string | number,
 ): Promise<TMDBPersonDetails | null> {
-  if (!TMDB_API_KEY || !personId) return null;
+  if (!personId) return null;
 
   try {
     const primaryResponse = await fetch(
-      `${TMDB_BASE_URL}/person/${personId}?api_key=${TMDB_API_KEY}&language=pt-BR&append_to_response=combined_credits`,
+      `${TMDB_BASE_URL}/person/${personId}?language=pt-BR&append_to_response=combined_credits`,
     );
     if (!primaryResponse.ok) return null;
 
@@ -1167,7 +1132,7 @@ export async function getPersonDetailsWithCredits(
     if (primaryDetails.biography?.trim()) return primaryDetails;
 
     const fallbackResponse = await fetch(
-      `${TMDB_BASE_URL}/person/${personId}?api_key=${TMDB_API_KEY}&language=en-US`,
+      `${TMDB_BASE_URL}/person/${personId}?language=en-US`,
     );
     if (!fallbackResponse.ok) return primaryDetails;
 
@@ -1183,10 +1148,10 @@ export async function getPersonDetailsWithCredits(
 }
 
 export async function getMovieCredits(movieId: string | number) {
-  if (!TMDB_API_KEY || !movieId) return null;
+  if (!movieId) return null;
   try {
     const response = await fetch(
-      `${TMDB_BASE_URL}/movie/${movieId}/credits?api_key=${TMDB_API_KEY}&language=pt-BR`,
+      `${TMDB_BASE_URL}/movie/${movieId}/credits?language=pt-BR`,
     );
     if (!response.ok) return null;
     return await response.json();
@@ -1197,10 +1162,10 @@ export async function getMovieCredits(movieId: string | number) {
 }
 
 export async function getTvCredits(tvId: string | number) {
-  if (!TMDB_API_KEY || !tvId) return null;
+  if (!tvId) return null;
   try {
     const response = await fetch(
-      `${TMDB_BASE_URL}/tv/${tvId}/credits?api_key=${TMDB_API_KEY}&language=pt-BR`,
+      `${TMDB_BASE_URL}/tv/${tvId}/credits?language=pt-BR`,
     );
     if (!response.ok) return null;
     return await response.json();

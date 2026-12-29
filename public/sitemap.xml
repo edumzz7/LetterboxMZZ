@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Só páginas fixas: listar filmes e atores atrairia robôs que gastam a cota de hospedagem. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://cinerats.com/</loc></url>
+  <url><loc>https://cinerats.com/ranking</loc></url>
+  <url><loc>https://cinerats.com/oscar</loc></url>
+  <url><loc>https://cinerats.com/faq</loc></url>
+  <url><loc>https://cinerats.com/cadastro</loc></url>
+</urlset>

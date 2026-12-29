@@ -8,6 +8,21 @@
     <meta name="theme-color" content="#000000" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Cinerats</title>
+    <!-- A imagem de destaque é pedida já, sem esperar o JavaScript. -->
+    <link
+      rel="preload"
+      as="image"
+      href="/src/assets/public/cinerats-home-hero-mobile.webp"
+      media="(max-width: 639px)"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="/src/assets/public/cinerats-home-hero.webp"
+      media="(min-width: 640px)"
+      fetchpriority="high"
+    />
     <!-- Avoids a white flash before the stylesheet loads. -->
     <style>
       html {

@@ -1,6 +1,14 @@
 import { useState } from "react";
 import { Link } from "wouter";
-import { Film, Loader2, Lock, Mail, UserRound } from "lucide-react";
+import {
+  Eye,
+  EyeOff,
+  Film,
+  Loader2,
+  Lock,
+  Mail,
+  UserRound,
+} from "lucide-react";
 
 type Mode = "login" | "register";
 
@@ -16,6 +24,64 @@ interface AuthScreenProps {
   initialMode?: Mode;
 }
 
+function PasswordField({
+  id,
+  label,
+  value,
+  onChange,
+  placeholder,
+  autoComplete,
+  canReveal,
+  required,
+}: {
+  id: string;
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  placeholder: string;
+  autoComplete: string;
+  canReveal: boolean;
+  required?: boolean;
+}) {
+  const [visible, setVisible] = useState(false);
+  const shown = canReveal && visible;
+  const Icon = shown ? Eye : EyeOff;
+
+  return (
+    <div className="space-y-2">
+      <label
+        htmlFor={id}
+        className="text-xs uppercase tracking-[0.25em] text-brand-text-muted"
+      >
+        {label}
+      </label>
+      <div className="flex items-center gap-3 border border-[#222] rounded-2xl px-4 py-3 bg-[#090d18]">
+        <Lock size={16} className="text-brand-gold-alt shrink-0" />
+        <input
+          id={id}
+          type={shown ? "text" : "password"}
+          value={value}
+          onChange={(event) => onChange(event.target.value)}
+          className="w-full min-w-0 bg-transparent outline-none"
+          placeholder={placeholder}
+          autoComplete={autoComplete}
+          required={required}
+        />
+        {canReveal && (
+          <button
+            type="button"
+            onClick={() => setVisible(!visible)}
+            aria-label={`${shown ? "Ocultar" : "Mostrar"} ${label.toLowerCase()}`}
+            className="flex size-6 shrink-0 items-center justify-center rounded-sm text-brand-text-muted hover:text-brand-text focus-visible:outline-2 focus-visible:outline-brand-gold"
+          >
+            <Icon size={16} aria-hidden />
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export default function AuthScreen({
   onLogin,
   onRegister,
@@ -27,6 +93,11 @@ export default function AuthScreen({
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const mismatch =
+    mode === "register" &&
+    Boolean(confirmPassword) &&
+    password !== confirmPassword;
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -39,7 +110,9 @@ export default function AuthScreen({
       return;
     }
 
-    await onRegister(username, email, password);
+    if (password !== confirmPassword) return;
+
+    await onRegister(username.trim(), email, password);
   };
 
   return (
@@ -156,28 +229,39 @@ export default function AuthScreen({
               </div>
             )}
 
-            <div className="space-y-2">
-              <label
-                htmlFor="password"
-                className="text-xs uppercase tracking-[0.25em] text-brand-text-muted"
+            <PasswordField
+              id="password"
+              label="Senha"
+              value={password}
+              onChange={setPassword}
+              placeholder="Sua senha"
+              autoComplete={
+                mode === "login" ? "current-password" : "new-password"
+              }
+              canReveal={mode === "register"}
+            />
+
+            {mode === "register" && (
+              <PasswordField
+                id="confirmPassword"
+                label="Confirmar senha"
+                value={confirmPassword}
+                onChange={setConfirmPassword}
+                placeholder="Repita a senha"
+                autoComplete="new-password"
+                canReveal
+                required
+              />
+            )}
+
+            {mismatch && (
+              <div
+                role="alert"
+                className="border border-red-500/30 bg-red-500/10 rounded-2xl px-4 py-3 text-sm text-red-200"
               >
-                Senha
-              </label>
-              <div className="flex items-center gap-3 border border-[#222] rounded-2xl px-4 py-3 bg-[#090d18]">
-                <Lock size={16} className="text-brand-gold-alt shrink-0" />
-                <input
-                  id="password"
-                  type="password"
-                  value={password}
-                  onChange={(event) => setPassword(event.target.value)}
-                  className="w-full bg-transparent outline-none"
-                  placeholder="Sua senha"
-                  autoComplete={
-                    mode === "login" ? "current-password" : "new-password"
-                  }
-                />
+                As senhas não coincidem
               </div>
-            </div>
+            )}
 
             {error ? (
               <div className="border border-red-500/30 bg-red-500/10 rounded-2xl px-4 py-3 text-sm text-red-200">
@@ -187,7 +271,7 @@ export default function AuthScreen({
 
             <button
               type="submit"
-              disabled={isPending}
+              disabled={isPending || mismatch}
               className="w-full rounded-2xl px-5 py-3 uppercase tracking-[0.25em] text-sm bg-brand-gold text-black font-medium hover:opacity-90 disabled:opacity-60 disabled:pointer-events-none transition"
             >
               {isPending ? (

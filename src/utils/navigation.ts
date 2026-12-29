@@ -12,7 +12,7 @@ export const APP_NAVIGATION_TABS: Array<{
   { id: "movies", label: "Filmes" },
   { id: "series", label: "Séries" },
   { id: "reviews", label: "Comunidade" },
-  { id: "oscars", label: "Oscar 2027" },
+  { id: "oscars", label: "Oscar" },
   { id: "dashboard", label: "Perfil" },
 ];
 
@@ -22,6 +22,8 @@ export interface ProfileRoute {
   tab: AppTab;
   /** Sub-tab of Filmes (watched/watchlist) and Séries (all three). */
   filter: SeriesStatus;
+  /** Sub-tab "Meus Palpites" of Oscar (`/:username/oscar/palpites`). */
+  picks?: boolean;
   /** Canonical URL when the path is a legacy alias. */
   redirect?: string;
 }
@@ -46,6 +48,17 @@ export function isSameProfileSection(a: string, b: string) {
   );
 }
 
+/** Aceita qualquer grafia no endereço; a exata vence se houver duas contas parecidas. */
+export function findByUsername<User extends { username: string }>(
+  users: User[],
+  username: string,
+): User | undefined {
+  return (
+    users.find((user) => user.username === username) ??
+    users.find((user) => user.username.toLowerCase() === username.toLowerCase())
+  );
+}
+
 export function profileTabPath(
   username: string,
   tab: AppTab,
@@ -65,6 +78,10 @@ export function profileTabPath(
     case "dashboard":
       return `/${username}/perfil`;
   }
+}
+
+export function oscarPicksPath(username: string) {
+  return `${profileTabPath(username, "oscars")}/palpites`;
 }
 
 /** Maps a pathname to a profile tab; null when it is not a profile URL. */
@@ -87,6 +104,9 @@ export function parseProfilePath(path: string): ProfileRoute | null {
   const tab = SECTION_TABS.get(section);
   if (!tab) return null;
   if (!sub) return { username, tab, filter: "watched" };
+  if (tab === "oscars" && sub === "palpites") {
+    return { username, tab, filter: "watched", picks: true };
+  }
   const filter =
     tab === "movies"
       ? sub === "watchlist"

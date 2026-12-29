@@ -1,13 +1,14 @@
 import { Link } from "wouter";
 import { CHANGELOGS } from "../../data/changelogs";
 
+// Novidades a menos de uma semana da mais recente aparecem junto com ela.
+const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
+const recentUpdates = CHANGELOGS.filter(
+  (entry) => Date.parse(CHANGELOGS[0].date) - Date.parse(entry.date) < WEEK_MS,
+);
+
 export default function LatestUpdatesSection() {
-  const latestUpdate = CHANGELOGS[0];
-
-  if (!latestUpdate) return null;
-
-  const [, month, day] = latestUpdate.date.split("-");
-  const formattedDate = `${day}/${month}`;
+  if (recentUpdates.length === 0) return null;
 
   return (
     <section className="rounded-3xl border border-[#151b28] bg-[#06080d] p-5">
@@ -15,13 +16,13 @@ export default function LatestUpdatesSection() {
         Últimas atualizações
       </h2>
       <div className="mt-4 space-y-4 text-xs leading-relaxed text-brand-text-muted">
-        <div>
-          <p className="mb-2 font-semibold text-brand-text">
-            {formattedDate} - NEW
-          </p>
-          <ul className="list-inside list-disc space-y-1.5 pl-1 text-brand-text-muted/90">
-            {(latestUpdate.summaryItems ?? latestUpdate.items.slice(0, 3)).map(
-              (item) => (
+        {recentUpdates.map((update) => (
+          <div key={update.date}>
+            <p className="mb-2 font-semibold text-brand-text">
+              {update.date.slice(8)}/{update.date.slice(5, 7)} - NEW
+            </p>
+            <ul className="list-inside list-disc space-y-1.5 pl-1 text-brand-text-muted/90">
+              {(update.summaryItems ?? update.items.slice(0, 3)).map((item) => (
                 <li
                   key={
                     typeof item === "string"
@@ -44,10 +45,10 @@ export default function LatestUpdatesSection() {
                     </>
                   )}
                 </li>
-              ),
-            )}
-          </ul>
-        </div>
+              ))}
+            </ul>
+          </div>
+        ))}
         <p>
           Bugs notáveis devem ser encaminhados ao nosso e-mail,{" "}
           <a

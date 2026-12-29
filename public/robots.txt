@@ -8,3 +8,5 @@ User-agent: *
 Disallow: /actor/
 Disallow: /director/
 Disallow: /api/
+
+Sitemap: https://cinerats.com/sitemap.xml

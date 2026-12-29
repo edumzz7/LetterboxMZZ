@@ -5,6 +5,7 @@ import { ChevronDown, ChevronUp, ImageUp, UserRound, X } from "lucide-react";
 import { Link } from "wouter";
 import { uploadAvatarImage } from "../../service/appData";
 import AvatarDisplay from "./AvatarDisplay";
+import { useAccount, useChangeEmail } from "../../queries/auth";
 import { AVATAR_OPTIONS, isCustomAvatar } from "../../utils/avatar";
 
 interface ProfileAvatarModalProps {
@@ -40,12 +41,23 @@ export default function ProfileAvatarModal({
   const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
   const [isProcessingUpload, setIsProcessingUpload] = useState(false);
 
+  // `null` enquanto a pessoa não mexe no campo.
+  const [email, setEmail] = useState<string | null>(null);
+  const [emailPassword, setEmailPassword] = useState("");
+
   const isControlled = controlledOpen !== undefined;
   const open = isControlled ? controlledOpen : uncontrolledOpen;
+  const { data: account } = useAccount(open);
+  const changeEmail = useChangeEmail();
+  const savedEmail = account?.email ?? "";
+  const newEmail = email?.trim();
+  const emailChanged = Boolean(newEmail) && newEmail !== savedEmail;
 
   const handleOpenChange = (nextOpen: boolean) => {
     if (!isControlled) setUncontrolledOpen(nextOpen);
     controlledOnOpenChange?.(nextOpen);
+    setEmail(null);
+    setEmailPassword("");
     if (nextOpen) {
       setSelected(currentAvatarId);
       setDisplayName(currentDisplayName || "");
@@ -65,6 +77,13 @@ export default function ProfileAvatarModal({
     event.preventDefault();
     setError(null);
     try {
+      // O e-mail vai primeiro: se a senha falhar, a janela continua aberta.
+      if (emailChanged) {
+        await changeEmail.mutateAsync({
+          email: newEmail!,
+          currentPassword: emailPassword,
+        });
+      }
       await onSave(selected, displayName.trim());
       handleOpenChange(false);
     } catch (saveError) {
@@ -151,7 +170,7 @@ export default function ProfileAvatarModal({
             Editar Perfil
           </Dialog.Title>
           <Dialog.Description className="mt-2 text-sm text-brand-text-muted">
-            Personalize sua imagem e seu nome de exibição.
+            Personalize sua imagem, seu nome de exibição e seu e-mail.
           </Dialog.Description>
 
           <form onSubmit={submit} className="mt-5 flex flex-col gap-5">
@@ -247,6 +266,41 @@ export default function ProfileAvatarModal({
               />
             </div>
 
+            <div>
+              <label
+                htmlFor="profile-email"
+                className="mb-1 block text-xs uppercase tracking-[0.14em] text-brand-text-muted"
+              >
+                E-mail
+              </label>
+              <input
+                id="profile-email"
+                type="email"
+                autoComplete="email"
+                maxLength={77}
+                value={email ?? savedEmail}
+                onChange={(event) => setEmail(event.target.value)}
+                required={Boolean(savedEmail)}
+                placeholder="Adicione seu e-mail"
+                className="w-full rounded-lg border border-[#222] bg-[#151515] px-3 py-2 text-sm text-brand-text placeholder-brand-text-muted/50 transition focus:border-brand-gold/40 focus:outline-none"
+              />
+              <p className="mt-1 text-xs text-brand-text-muted">
+                Usado para recuperar sua senha.
+              </p>
+              {emailChanged && (
+                <input
+                  type="password"
+                  aria-label="Senha atual"
+                  autoComplete="current-password"
+                  value={emailPassword}
+                  onChange={(event) => setEmailPassword(event.target.value)}
+                  required
+                  placeholder="Senha atual, para salvar o e-mail"
+                  className="mt-3 w-full rounded-lg border border-[#222] bg-[#151515] px-3 py-2 text-sm text-brand-text placeholder-brand-text-muted/50 transition focus:border-brand-gold/40 focus:outline-none"
+                />
+              )}
+            </div>
+
             <Link
               href={preferencesHref}
               onClick={() => handleOpenChange(false)}
@@ -271,10 +325,14 @@ export default function ProfileAvatarModal({
               </button>
               <button
                 type="submit"
-                disabled={isSaving || isProcessingUpload}
+                disabled={
+                  isSaving || isProcessingUpload || changeEmail.isPending
+                }
                 className="rounded bg-brand-gold px-4 py-2 text-xs uppercase tracking-[0.14em] text-brand-bg transition hover:bg-brand-gold/90 disabled:opacity-50"
               >
-                {isSaving ? "Salvando..." : "Salvar perfil"}
+                {isSaving || changeEmail.isPending
+                  ? "Salvando..."
+                  : "Salvar perfil"}
               </button>
             </div>
           </form>

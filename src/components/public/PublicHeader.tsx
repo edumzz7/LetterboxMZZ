@@ -93,6 +93,7 @@ export default function PublicHeader({
   const nav = [
     ["Filmes", "/movies"],
     ["Séries", "/series"],
+    ["Oscar", "/oscar"],
     ["Qual é a proposta?", "/proposta"],
     ["FAQ", "/faq"],
   ] as const;

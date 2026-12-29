@@ -518,7 +518,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   {
     id: "oscar_tigrinho",
     name: "Tigrinho",
-    description: "Palpitou em todas as 5 categorias do Oscar.",
+    description: "Palpitou em 5 categorias do Oscar.",
     icon: GiTigerHead,
     secret: false,
     level: 2,

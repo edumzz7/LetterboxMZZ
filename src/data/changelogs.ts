@@ -14,6 +14,22 @@ export interface ChangelogLinkItem {
 
 export const CHANGELOGS: ChangelogEntry[] = [
   {
+    date: "2026-12-28",
+    title: "Oscar: indicações e palpites",
+    summaryItems: [
+      "Chegou a página do Oscar! Veja os indicados e registre seus palpites em 16 categorias.",
+    ],
+    items: [
+      "Nova página do Oscar, com as abas “Indicações” e “Meus Palpites”.",
+      "Vote pela seta ao lado de cada indicado. Para desmarcar, é só clicar nela de novo.",
+      "Cada indicação para um amigo vale 5 MCoins, até 5 por dia. Depois disso você continua indicando, sem ganhar os 5 MCoins.",
+      "No cadastro, agora você confirma a senha e pode vê-la antes de enviar.",
+      "Em Editar Perfil, adicione ou troque seu e-mail, usado para recuperar a senha.",
+      "Os limites diários e o ranking do mês agora viram às 23h30, no horário de Brasília.",
+      "A primeira abertura do site está mais leve, principalmente no celular.",
+    ],
+  },
+  {
     date: "2026-12-27",
     title: "Resenhas de episódios e temporadas",
     summaryItems: [

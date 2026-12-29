@@ -1,8 +1,10 @@
 import { expect, it } from "vitest";
 import {
+  findByUsername,
   isSameProfileSection,
   parseProfilePath,
   profileTabPath,
+  oscarPicksPath,
 } from "./navigation";
 
 const route = (
@@ -73,6 +75,16 @@ it("builds the URL that parses back to the same tab and sub-tab", () => {
   expect(profileTabPath("ana", "reviews")).toBe("/feed");
 });
 
+it("reads the Oscar picks sub-tab", () => {
+  expect(parseProfilePath(oscarPicksPath("ana"))).toMatchObject({
+    username: "ana",
+    tab: "oscars",
+    picks: true,
+  });
+  expect(parseProfilePath("/ana/oscar")?.picks).toBeUndefined();
+  expect(parseProfilePath("/ana/oscar/outra")).toBeNull();
+});
+
 it("tells a sub-tab switch from a change of section", () => {
   expect(isSameProfileSection("/ana/filmes", "/ana/filmes/watchlist")).toBe(
     true,
@@ -83,4 +95,12 @@ it("tells a sub-tab switch from a change of section", () => {
   expect(isSameProfileSection("/ana/filmes", "/ana/series")).toBe(false);
   expect(isSameProfileSection("/ana/filmes", "/bia/filmes")).toBe(false);
   expect(isSameProfileSection("/movies/page/2", "/movies/page/3")).toBe(false);
+});
+
+it("finds a profile in any letter case, preferring the exact one", () => {
+  const users = [{ username: "DougMinuzzo" }, { username: "dougminuzzo" }];
+  expect(findByUsername(users, "dougminuzzo")).toBe(users[1]);
+  expect(findByUsername(users, "DOUGMINUZZO")).toBe(users[0]);
+  expect(findByUsername([users[0]], "dougminuzzo")).toBe(users[0]);
+  expect(findByUsername(users, "ana")).toBeUndefined();
 });

@@ -136,14 +136,7 @@ const Header = ({
                       : "text-brand-text-muted hover:text-brand-text",
                   )}
                 >
-                  {tab.id === "oscars" ? (
-                    <>
-                      <span className="sm:hidden">Oscar</span>
-                      <span className="hidden sm:inline">Oscar 2027</span>
-                    </>
-                  ) : (
-                    tab.label
-                  )}
+                  {tab.label}
                 </Link>
               ))}
           </nav>
@@ -153,11 +146,7 @@ const Header = ({
         aria-hidden="true"
         className={clsx(
           "shrink-0",
-          hideTabs
-            ? "h-17"
-            : hideTabsOnDesktop
-              ? "h-31 lg:h-17"
-              : "h-31",
+          hideTabs ? "h-17" : hideTabsOnDesktop ? "h-31 lg:h-17" : "h-31",
         )}
       />
     </>

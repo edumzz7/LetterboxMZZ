@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Link, useRoute, useLocation } from "wouter";
+import { Link, Redirect, useRoute, useLocation } from "wouter";
 import {
   Award,
   BookOpen,
@@ -19,51 +19,29 @@ import {
   X,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import DashboardTab from "./components/layout/DashboardTab";
+import { lazyScreen } from "./utils/lazyScreen";
 import UserSidebar, {
   RECOMMENDATIONS_STORAGE_KEY_PREFIX,
 } from "./components/layout/UserSidebar";
-import AuthScreen from "./components/auth/AuthScreen";
-import RequestPasswordResetScreen from "./components/auth/RequestPasswordResetScreen";
-import EnterCodeScreen from "./components/auth/EnterCodeScreen";
-import OscarPredictionsSection from "./components/movies/OscarPredictionsSection";
-import PersonalMoviesSection from "./components/movies/PersonalMoviesSection";
-import SeriesSection from "./components/series/SeriesSection";
-import MovieDetailScreen from "./components/movies/MovieDetailScreen";
-import SeriesDetailScreen from "./components/series/SeriesDetailScreen";
-import PersonDetailScreen from "./components/people/PersonDetailScreen";
 import HomeScreen from "./components/home/HomeScreen";
 import UserDropdownMenu from "./components/layout/UserDropdownMenu";
 import UserEventBell from "./components/layout/UserEventBell";
-import CineMatchPage from "./components/layout/CineMatchPage";
-import ActivitiesScreen from "./components/layout/ActivitiesScreen";
-import ImportTvTimePage from "./components/layout/ImportTvTimePage";
-import GroupsPage from "./components/groups/GroupsPage";
-import GroupPage from "./components/groups/GroupPage";
 import { useAvatarMutation, useUsers } from "./hooks/useUsers";
 import { useFavorites } from "./hooks/useFavorites";
 import { usePersonalMovies } from "./hooks/usePersonalMovies";
 import { useSeries } from "./hooks/useSeries";
 import { useScrollRestoration } from "./hooks/useScrollRestoration";
-import RankingScreen from "./components/layout/RankingScreen";
 import GlobalSearch from "./components/layout/GlobalSearch";
 import ProfileSummary from "./components/layout/ProfileSummary";
 import AvatarDisplay from "./components/layout/AvatarDisplay";
 import ProfilePageSkeleton from "./components/layout/ProfilePageSkeleton";
-import ChangelogsScreen from "./components/layout/ChangelogsScreen";
-import FaqScreen from "./components/layout/FaqScreen";
 import LatestUpdatesSection from "./components/layout/LatestUpdatesSection";
 import SmartStickySidebar from "./components/layout/SmartStickySidebar";
-import ReviewsScreen from "./components/layout/ReviewsScreen";
 import PublicHeader from "./components/public/PublicHeader";
 import PublicFooter from "./components/public/PublicFooter";
 import PublicHome from "./components/public/PublicHome";
-import CatalogPage from "./components/public/CatalogPage";
-import ProposalPage from "./components/public/ProposalPage";
 import AppHeader from "./components/layout/Header";
-import LegalPage from "./components/public/LegalPage";
 import { PRIVACY_POLICY, TERMS_OF_USE } from "./data/legalDocuments";
-import PublicDashboardLite from "./components/public/PublicDashboardLite";
 import {
   changePassword,
   adminResetPassword,
@@ -81,9 +59,70 @@ import type { RankedUser, SessionUser } from "./types";
 import {
   APP_NAVIGATION_TABS,
   parseProfilePath,
+  findByUsername,
+  oscarPicksPath,
   profileTabPath,
   type AppTab,
 } from "./utils/navigation";
+
+const DashboardTab = lazyScreen(
+  () => import("./components/layout/DashboardTab"),
+);
+const AuthScreen = lazyScreen(() => import("./components/auth/AuthScreen"));
+const RequestPasswordResetScreen = lazyScreen(
+  () => import("./components/auth/RequestPasswordResetScreen"),
+);
+const EnterCodeScreen = lazyScreen(
+  () => import("./components/auth/EnterCodeScreen"),
+);
+const OscarPredictionsSection = lazyScreen(
+  () => import("./components/movies/OscarPredictionsSection"),
+);
+const PersonalMoviesSection = lazyScreen(
+  () => import("./components/movies/PersonalMoviesSection"),
+);
+const SeriesSection = lazyScreen(
+  () => import("./components/series/SeriesSection"),
+);
+const MovieDetailScreen = lazyScreen(
+  () => import("./components/movies/MovieDetailScreen"),
+);
+const SeriesDetailScreen = lazyScreen(
+  () => import("./components/series/SeriesDetailScreen"),
+);
+const PersonDetailScreen = lazyScreen(
+  () => import("./components/people/PersonDetailScreen"),
+);
+const CineMatchPage = lazyScreen(
+  () => import("./components/layout/CineMatchPage"),
+);
+const ActivitiesScreen = lazyScreen(
+  () => import("./components/layout/ActivitiesScreen"),
+);
+const ImportTvTimePage = lazyScreen(
+  () => import("./components/layout/ImportTvTimePage"),
+);
+const GroupsPage = lazyScreen(() => import("./components/groups/GroupsPage"));
+const GroupPage = lazyScreen(() => import("./components/groups/GroupPage"));
+const RankingScreen = lazyScreen(
+  () => import("./components/layout/RankingScreen"),
+);
+const ChangelogsScreen = lazyScreen(
+  () => import("./components/layout/ChangelogsScreen"),
+);
+const FaqScreen = lazyScreen(() => import("./components/layout/FaqScreen"));
+const OscarScreen = lazyScreen(() => import("./components/movies/OscarScreen"));
+const ReviewsScreen = lazyScreen(
+  () => import("./components/layout/ReviewsScreen"),
+);
+const CatalogPage = lazyScreen(() => import("./components/public/CatalogPage"));
+const ProposalPage = lazyScreen(
+  () => import("./components/public/ProposalPage"),
+);
+const LegalPage = lazyScreen(() => import("./components/public/LegalPage"));
+const PublicDashboardLite = lazyScreen(
+  () => import("./components/public/PublicDashboardLite"),
+);
 
 const SESSION_KEY = "letterboxmzz_session_v1";
 const ADMIN_USERNAME = import.meta.env.VITE_OSCAR_ADMIN_USERNAME as
@@ -131,6 +170,8 @@ function App() {
   const matchImportTvTime = matchLegacyImport || matchImports;
   const [matchChangelogs] = useRoute("/changelogs");
   const [matchFaq] = useRoute("/faq");
+  // Rota nova de primeiro nível: reservar o nome em sign-up.usecase.ts da API.
+  const [matchOscar] = useRoute("/oscar");
   const [matchActivities] = useRoute("/atividades");
   const [matchCineMatch] = useRoute("/cinematch");
   const [matchGroups] = useRoute("/grupos");
@@ -266,6 +307,7 @@ function App() {
   const viewedUser =
     matchChangelogs ||
     matchFaq ||
+    matchOscar ||
     matchActivities ||
     matchCineMatch ||
     matchGroups ||
@@ -274,8 +316,8 @@ function App() {
     isAchievementsRoute
       ? null
       : urlUsername
-        ? users.find((user) => user.username === urlUsername) ||
-          publicRankingUsers.find((user) => user.username === urlUsername) ||
+        ? findByUsername(users, urlUsername) ||
+          findByUsername(publicRankingUsers, urlUsername) ||
           null
         : users.find((user) => user.id === session?.id) || null;
 
@@ -309,6 +351,7 @@ function App() {
     !matchImportTvTime &&
     !matchChangelogs &&
     !matchFaq &&
+    !matchOscar &&
     !matchActivities &&
     !matchCineMatch &&
     !matchGroups &&
@@ -331,6 +374,16 @@ function App() {
       setLocation(legacyRedirect, { replace: true });
     }
   }, [urlUsername, location, session, legacyRedirect, setLocation]);
+
+  // /dougminuzzo e /DougMinuzzo levam ao mesmo endereço, o da grafia cadastrada.
+  const canonicalUsername = urlUsername ? viewedUser?.username : undefined;
+  useEffect(() => {
+    if (canonicalUsername && canonicalUsername !== urlUsername) {
+      setLocation(location.replace(/^\/[^/]+/, `/${canonicalUsername}`), {
+        replace: true,
+      });
+    }
+  }, [canonicalUsername, urlUsername, location, setLocation]);
 
   /* Previous title block is no longer part of the persistent header.
   const headerCopy = useMemo(() => {
@@ -580,6 +633,7 @@ function App() {
     matchProposal ||
     matchContact ||
     (!session && matchFaq) ||
+    (!session && matchOscar) ||
     matchPrivacy ||
     matchTerms ||
     matchRegister ||
@@ -673,6 +727,12 @@ function App() {
         <LegalPage document={PRIVACY_POLICY} />
       ) : matchTerms ? (
         <LegalPage document={TERMS_OF_USE} />
+      ) : matchOscar ? (
+        <main className="mx-auto w-full max-w-425 px-3 py-8 sm:px-6">
+          <section className="rounded-3xl border border-[#151b28] bg-[#06080d] p-4 sm:p-7">
+            <OscarScreen />
+          </section>
+        </main>
       ) : matchFaq ? (
         <main className="mx-auto w-full max-w-425 px-3 py-8 sm:px-6">
           <section className="rounded-3xl border border-[#151b28] bg-[#06080d] p-4 sm:p-7">
@@ -1075,6 +1135,11 @@ function App() {
                     favorites?.map((favorite) => favorite.favoriteUserId) || []
                   }
                 />
+              ) : matchOscar ? (
+                <Redirect
+                  to={profileTabPath(authenticatedSession.username, "oscars")}
+                  replace
+                />
               ) : matchFaq ? (
                 <FaqScreen />
               ) : matchChangelogs ? (
@@ -1139,10 +1204,38 @@ function App() {
                         isOwnDashboard={isOwnDashboard}
                       />
                     ) : activeTab === "oscars" ? (
-                      <OscarPredictionsSection
-                        userId={viewedUser.id}
-                        canEdit={isOwnDashboard}
-                      />
+                      isOwnDashboard ? (
+                        <OscarScreen
+                          userId={session.id}
+                          tabs={{
+                            showPicks: Boolean(profileRoute?.picks),
+                            nomineesHref: profileTabPath(
+                              viewedUser.username,
+                              "oscars",
+                            ),
+                            picksHref: oscarPicksPath(viewedUser.username),
+                          }}
+                          picks={
+                            <OscarPredictionsSection
+                              userId={viewedUser.id}
+                              canEdit
+                              nomineesHref={profileTabPath(
+                                viewedUser.username,
+                                "oscars",
+                              )}
+                            />
+                          }
+                        />
+                      ) : (
+                        <OscarScreen
+                          picks={
+                            <OscarPredictionsSection
+                              userId={viewedUser.id}
+                              canEdit={false}
+                            />
+                          }
+                        />
+                      )
                     ) : activeTab === "movies" ? (
                       <PersonalMoviesSection
                         userId={viewedUser.id}

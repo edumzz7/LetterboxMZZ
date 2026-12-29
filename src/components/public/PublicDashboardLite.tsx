@@ -1,12 +1,16 @@
 import * as Icons from "lucide-react";
 import { Link } from "wouter";
 import type { RankedUser, SeriesStatus } from "../../types";
-import { profileTabPath, type AppTab } from "../../utils/navigation";
+import {
+  profileTabPath,
+  type AppTab,
+} from "../../utils/navigation";
 import AppHeader from "../layout/Header";
 import AvatarDisplay from "../layout/AvatarDisplay";
 import { StoredAchievementBadges } from "../ui/UserAchievements";
 import PersonalMoviesSection from "../movies/PersonalMoviesSection";
 import SeriesSection from "../series/SeriesSection";
+import OscarScreen from "../movies/OscarScreen";
 
 function LockedPanel({ title }: { title: string }) {
   return (
@@ -119,7 +123,9 @@ export default function PublicDashboardLite({
             ) : activeTab === "dashboard" ? (
               <LockedPanel title="Perfil completo" />
             ) : (
-              <LockedPanel title="Predições do Oscar" />
+              <OscarScreen
+                picks={<LockedPanel title="Predições do Oscar" />}
+              />
             )}
           </div>
         </section>

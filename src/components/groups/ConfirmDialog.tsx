@@ -50,7 +50,7 @@ export default function ConfirmDialog({
     >
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-40 bg-black/80 backdrop-blur-sm" />
-        <Dialog.Content className="fixed left-[50%] top-[50%] z-50 w-[92vw] max-w-sm translate-x-[-50%] translate-y-[-50%] rounded-2xl border border-[#151b28] bg-[#06080d] p-6 shadow-[0_18px_60px_rgba(0,0,0,0.55)]">
+        <Dialog.Content className="fixed left-[50%] top-[50%] z-50 w-[92vw] max-w-sm translate-x-[-50%] translate-y-[-50%] rounded-2xl border border-brand-line-navy bg-brand-panel p-6 shadow-[0_18px_60px_rgb(var(--brand-shade)/0.55)]">
           <Dialog.Title className="text-sm font-semibold uppercase tracking-[0.18em] text-brand-text">
             {title}
           </Dialog.Title>

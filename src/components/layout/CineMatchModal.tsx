@@ -60,7 +60,7 @@ export default function CineMatchModal({
 
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 bg-black/80 backdrop-blur-sm z-40" />
-        <Dialog.Content className="fixed left-[50%] top-[50%] z-50 w-[92vw] max-w-lg translate-x-[-50%] translate-y-[-50%] border border-[#222] bg-brand-bg p-6 shadow-lg rounded-xl">
+        <Dialog.Content className="fixed left-[50%] top-[50%] z-50 w-[92vw] max-w-lg translate-x-[-50%] translate-y-[-50%] border border-brand-line bg-brand-bg p-6 shadow-lg rounded-xl">
           <Dialog.Title className="text-lg text-brand-gold tracking-widest uppercase">
             Cine-Match
           </Dialog.Title>
@@ -72,7 +72,7 @@ export default function CineMatchModal({
             <select
               value={friendId}
               onChange={(event) => setFriendId(event.target.value)}
-              className="w-full bg-brand-card border border-[#222] text-brand-text p-2.5 rounded focus:outline-none focus:border-brand-gold font-light"
+              className="w-full bg-brand-card border border-brand-line text-brand-text p-2.5 rounded focus:outline-none focus:border-brand-gold font-light"
             >
               <option value="">Selecione um amigo</option>
               {options.map((user) => (
@@ -89,7 +89,7 @@ export default function CineMatchModal({
                   "px-3 py-2 rounded border text-xs uppercase tracking-[0.12em] transition",
                   mode === "geral"
                     ? "border-brand-gold text-brand-gold bg-brand-gold/10"
-                    : "border-[#222] text-brand-text-muted",
+                    : "border-brand-line text-brand-text-muted",
                 )}
               >
                 Modo Geral
@@ -100,7 +100,7 @@ export default function CineMatchModal({
                   "px-3 py-2 rounded border text-xs uppercase tracking-[0.12em] transition",
                   mode === "oscar"
                     ? "border-brand-gold text-brand-gold bg-brand-gold/10"
-                    : "border-[#222] text-brand-text-muted",
+                    : "border-brand-line text-brand-text-muted",
                 )}
               >
                 Especial Oscar

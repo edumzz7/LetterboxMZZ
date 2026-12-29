@@ -352,12 +352,12 @@ export default function SeriesCard({
           setOpen(nextOpen);
         }}
       >
-        <div className="group relative flex min-w-0 w-full flex-row gap-3 rounded-2xl border border-[#151b28] bg-[#06080d] p-2 md:flex-col md:gap-3 md:rounded-none md:border-0 md:bg-transparent md:p-0">
+        <div className="group relative flex min-w-0 w-full flex-row gap-3 rounded-2xl border border-brand-line-navy bg-brand-panel p-2 md:flex-col md:gap-3 md:rounded-none md:border-0 md:bg-transparent md:p-0">
           <div
             className={clsx(
-              "static h-32 w-20 shrink-0 overflow-hidden rounded-md border border-[#222] bg-brand-card transition-all md:relative md:h-auto md:w-full md:aspect-2/3",
+              "static h-32 w-20 shrink-0 overflow-hidden rounded-md border border-brand-line bg-brand-card transition-all md:relative md:h-auto md:w-full md:aspect-2/3",
               canEdit &&
-                "hover:border-brand-gold-alt hover:shadow-[0_0_15px_rgba(212,175,55,0.15)] cursor-pointer",
+                "hover:border-brand-gold-alt hover:shadow-[0_0_15px_rgb(var(--brand-glow)/0.15)] cursor-pointer",
               isFriendCard && "cursor-pointer",
             )}
           >
@@ -375,7 +375,7 @@ export default function SeriesCard({
                 }}
               />
               <div className="hidden absolute inset-0 w-full h-full flex flex-col items-center justify-center p-4 text-center bg-brand-card">
-                <Tv size={24} className="text-[#333] mb-2" />
+                <Tv size={24} className="text-brand-faint mb-2" />
                 <span className="text-xs text-brand-text-muted">
                   {series.titulo}
                 </span>
@@ -387,7 +387,8 @@ export default function SeriesCard({
                 <DropdownMenu.Trigger asChild>
                   <button
                     type="button"
-                    className="p-1.5 rounded-full bg-brand-bg/80 backdrop-blur-sm border border-[#333]/50 text-brand-text-muted hover:text-brand-text hover:bg-brand-bg hover:border-brand-gold/50 transition-all outline-none"
+                    aria-label={`Opções de ${series.titulo}`}
+                    className="p-1.5 rounded-full bg-brand-bg/80 backdrop-blur-sm border border-brand-line-strong/50 text-brand-text-muted hover:text-brand-text hover:bg-brand-bg hover:border-brand-gold/50 transition-all outline-none"
                     onClick={(e) => e.stopPropagation()}
                   >
                     <MoreVertical size={14} />
@@ -399,7 +400,7 @@ export default function SeriesCard({
                     align="end"
                     onClick={(e) => e.stopPropagation()}
                     onPointerDown={(e) => e.stopPropagation()}
-                    className="min-w-45 bg-brand-card/95 backdrop-blur-md border border-[#222] rounded-xl p-1.5 shadow-xl shadow-black/50 z-20 animate-in fade-in zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=closed]:zoom-out-95"
+                    className="min-w-45 bg-brand-card/95 backdrop-blur-md border border-brand-line rounded-xl p-1.5 shadow-xl shadow-black/50 z-20 animate-in fade-in zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=closed]:zoom-out-95"
                   >
                     {isFriendCard && (
                       <>
@@ -417,7 +418,7 @@ export default function SeriesCard({
                             </DropdownMenu.Item>
                           ))}
                         </div>
-                        <DropdownMenu.Separator className="h-px bg-[#222] my-1" />
+                        <DropdownMenu.Separator className="h-px bg-brand-line my-1" />
                       </>
                     )}
 
@@ -467,7 +468,7 @@ export default function SeriesCard({
 
                     {canEdit && (
                       <>
-                        <DropdownMenu.Separator className="h-px bg-[#222] my-1" />
+                        <DropdownMenu.Separator className="h-px bg-brand-line my-1" />
                         <DropdownMenu.Item
                           onSelect={(e) => {
                             e.preventDefault();
@@ -505,7 +506,7 @@ export default function SeriesCard({
               </span>
               <span className="text-brand-gold">{progressPercent}%</span>
             </div>
-            <div className="max-md:order-3 w-full h-1 bg-brand-card overflow-hidden rounded-full border border-[#222] mt-0.5">
+            <div className="max-md:order-3 w-full h-1 bg-brand-card overflow-hidden rounded-full border border-brand-line mt-0.5">
               <div
                 className="h-full bg-linear-to-r from-brand-gold-alt to-brand-gold rounded-full transition-all duration-500"
                 style={{ width: `${progressPercent}%` }}
@@ -590,7 +591,7 @@ export default function SeriesCard({
                 Onde assistir?
               </button>
               {showProviders ? (
-                <div className="absolute left-0 top-[110%] z-20 min-w-45 border border-[#222] rounded-md bg-brand-card p-2">
+                <div className="absolute left-0 top-[110%] z-20 min-w-45 border border-brand-line rounded-md bg-brand-card p-2">
                   {providersLoading ? (
                     <div className="flex items-center gap-2 text-xs text-brand-text-muted">
                       <Loader2 size={12} className="animate-spin" />{" "}
@@ -628,7 +629,7 @@ export default function SeriesCard({
         {canEdit ? (
           <Dialog.Portal>
             <Dialog.Overlay className="fixed inset-0 bg-black/80 backdrop-blur-sm z-40" />
-            <Dialog.Content className="fixed left-[50%] top-[50%] z-50 grid w-[92vw] max-w-xs translate-x-[-50%] translate-y-[-50%] gap-4 border border-[#222] bg-brand-bg p-6 shadow-lg rounded-xl">
+            <Dialog.Content className="fixed left-[50%] top-[50%] z-50 grid w-[92vw] max-w-xs translate-x-[-50%] translate-y-[-50%] gap-4 border border-brand-line bg-brand-bg p-6 shadow-lg rounded-xl">
               <div className="flex flex-col space-y-1.5 text-center sm:text-left">
                 <Dialog.Title className="text-lg font-light text-brand-gold tracking-wider">
                   EDITAR PROGRESSO
@@ -680,7 +681,7 @@ export default function SeriesCard({
                         void hydrateSeriesContext(seasonNumber);
                       }
                     }}
-                    className="w-full bg-brand-card border border-[#222] text-brand-text p-2 rounded focus:outline-none focus:border-brand-gold text-right"
+                    className="w-full bg-brand-card border border-brand-line text-brand-text p-2 rounded focus:outline-none focus:border-brand-gold text-right"
                   />
                 </div>
 
@@ -697,7 +698,7 @@ export default function SeriesCard({
                     min="1"
                     value={localTotalEps}
                     readOnly
-                    className="w-full bg-brand-card border border-[#222] text-brand-text p-2 rounded text-right cursor-not-allowed opacity-80"
+                    className="w-full bg-brand-card border border-brand-line text-brand-text p-2 rounded text-right cursor-not-allowed opacity-80"
                   />
                 </div>
 
@@ -712,7 +713,7 @@ export default function SeriesCard({
                     id="ep-select"
                     value={localEps}
                     onChange={(event) => setLocalEps(event.target.value)}
-                    className="w-full bg-brand-card border border-[#222] text-brand-text p-2 rounded focus:outline-none focus:border-brand-gold"
+                    className="w-full bg-brand-card border border-brand-line text-brand-text p-2 rounded focus:outline-none focus:border-brand-gold"
                   >
                     <option value="0">Nenhum</option>
                     {seasonEpisodes.map((episode) => (

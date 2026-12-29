@@ -32,6 +32,7 @@ import { usePersonalMovies } from "./hooks/usePersonalMovies";
 import { useSeries } from "./hooks/useSeries";
 import { useScrollRestoration } from "./hooks/useScrollRestoration";
 import GlobalSearch from "./components/layout/GlobalSearch";
+import ThemeSelect from "./components/ui/ThemeSelect";
 import ProfileSummary from "./components/layout/ProfileSummary";
 import AvatarDisplay from "./components/layout/AvatarDisplay";
 import ProfilePageSkeleton from "./components/layout/ProfilePageSkeleton";
@@ -436,13 +437,13 @@ function App() {
               e.stopPropagation();
               toggleFavorite(viewedUser.id);
             }}
-            className="p-1 hover:bg-white/5 rounded-full transition-colors shrink-0"
+            className="p-1 hover:bg-brand-ink/5 rounded-full transition-colors shrink-0"
             title={isFavorited ? "Remover dos amigos" : "Adicionar aos amigos"}
           >
             <Star
               size={32}
               className={clsx(
-                isFavorited ? 'fill-brand-gold text-brand-gold' : 'text-[#444] hover:text-white transition-colors'
+                isFavorited ? 'fill-brand-gold text-brand-gold' : 'text-brand-idle hover:text-brand-ink transition-colors'
               )}
             />
           </button>
@@ -672,7 +673,7 @@ function App() {
         />
       ) : matchMovie ? (
         <main className="mx-auto w-full max-w-425 px-3 py-8 sm:px-6 lg:py-12">
-          <section className="overflow-hidden rounded-3xl border border-[#151b28] bg-[#06080d] p-4 sm:p-7 lg:p-9">
+          <section className="overflow-hidden rounded-3xl border border-brand-line-navy bg-brand-panel p-4 sm:p-7 lg:p-9">
             <MovieDetailScreen
               id={movieParams.id}
               currentUserId={session?.id ?? null}
@@ -681,7 +682,7 @@ function App() {
         </main>
       ) : matchSerie ? (
         <main className="mx-auto w-full max-w-425 px-3 py-8 sm:px-6 lg:py-12">
-          <section className="overflow-hidden rounded-3xl border border-[#151b28] bg-[#06080d] p-4 sm:p-7 lg:p-9">
+          <section className="overflow-hidden rounded-3xl border border-brand-line-navy bg-brand-panel p-4 sm:p-7 lg:p-9">
             <SeriesDetailScreen
               id={serieParams.id}
               currentUserId={session?.id ?? null}
@@ -690,13 +691,13 @@ function App() {
         </main>
       ) : matchActor ? (
         <main className="mx-auto w-full max-w-425 px-3 py-8 sm:px-6 lg:py-12">
-          <section className="overflow-hidden rounded-3xl border border-[#151b28] bg-[#06080d] p-4 sm:p-7 lg:p-9">
+          <section className="overflow-hidden rounded-3xl border border-brand-line-navy bg-brand-panel p-4 sm:p-7 lg:p-9">
             <PersonDetailScreen id={actorParams.id} mode="actor" />
           </section>
         </main>
       ) : matchDirector ? (
         <main className="mx-auto w-full max-w-425 px-3 py-8 sm:px-6 lg:py-12">
-          <section className="overflow-hidden rounded-3xl border border-[#151b28] bg-[#06080d] p-4 sm:p-7 lg:p-9">
+          <section className="overflow-hidden rounded-3xl border border-brand-line-navy bg-brand-panel p-4 sm:p-7 lg:p-9">
             <PersonDetailScreen id={directorParams.id} mode="director" />
           </section>
         </main>
@@ -704,7 +705,7 @@ function App() {
         <ProposalPage />
       ) : matchContact ? (
         <main className="mx-auto w-full max-w-4xl px-3 py-8 sm:px-6 lg:py-12">
-          <section className="rounded-3xl border border-[#151b28] bg-[#06080d] p-7 sm:p-10">
+          <section className="rounded-3xl border border-brand-line-navy bg-brand-panel p-7 sm:p-10">
             <p className="text-xs uppercase tracking-[0.25em] text-brand-gold-alt">
               Contato
             </p>
@@ -729,19 +730,19 @@ function App() {
         <LegalPage document={TERMS_OF_USE} />
       ) : matchOscar ? (
         <main className="mx-auto w-full max-w-425 px-3 py-8 sm:px-6">
-          <section className="rounded-3xl border border-[#151b28] bg-[#06080d] p-4 sm:p-7">
+          <section className="rounded-3xl border border-brand-line-navy bg-brand-panel p-4 sm:p-7">
             <OscarScreen />
           </section>
         </main>
       ) : matchFaq ? (
         <main className="mx-auto w-full max-w-425 px-3 py-8 sm:px-6">
-          <section className="rounded-3xl border border-[#151b28] bg-[#06080d] p-4 sm:p-7">
+          <section className="rounded-3xl border border-brand-line-navy bg-brand-panel p-4 sm:p-7">
             <FaqScreen />
           </section>
         </main>
       ) : routeTab === "reviews" ? (
         <main className="mx-auto w-full max-w-425 px-3 py-8 sm:px-6 lg:py-12">
-          <section className="overflow-hidden rounded-3xl border border-[#151b28] bg-[#06080d] p-4 sm:p-7 lg:p-9">
+          <section className="overflow-hidden rounded-3xl border border-brand-line-navy bg-brand-panel p-4 sm:p-7 lg:p-9">
             <ReviewsScreen />
           </section>
         </main>
@@ -898,7 +899,7 @@ function App() {
                   href="/cinematch"
                   aria-label="Abrir CineMatch"
                   title="CineMatch"
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-full text-white transition hover:bg-white/5 hover:text-brand-gold"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full text-brand-ink transition hover:bg-brand-ink/5 hover:text-brand-gold"
                 >
                   <Shuffle size={20} />
                 </Link>
@@ -942,7 +943,7 @@ function App() {
                   </div>
                   <nav
                     aria-label="Navegação do perfil"
-                    className="hidden flex-col rounded-2xl border border-[#151b28] bg-[#06080d] p-2 lg:flex"
+                    className="hidden flex-col rounded-2xl border border-brand-line-navy bg-brand-panel p-2 lg:flex"
                   >
                     {APP_NAVIGATION_TABS.filter((tab) => {
                       if (tab.id === "home") return true;
@@ -961,7 +962,7 @@ function App() {
                           aria-current={
                             ownActiveTab === tab.id ? "page" : undefined
                           }
-                          className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.14em] transition ${ownActiveTab === tab.id ? "bg-brand-gold/12 text-brand-gold" : "text-brand-text-muted hover:bg-white/5 hover:text-brand-text"}`}
+                          className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.14em] transition ${ownActiveTab === tab.id ? "bg-brand-gold/12 text-brand-gold" : "text-brand-text-muted hover:bg-brand-ink/5 hover:text-brand-text"}`}
                         >
                           <Icon size={16} strokeWidth={1.8} />
                           <span>{tab.label}</span>
@@ -972,7 +973,7 @@ function App() {
                       href="/conquistas"
                       onClick={scrollToTop}
                       aria-current={isAchievementsRoute ? "page" : undefined}
-                      className={`mt-1 flex items-center gap-3 border-t border-white/10 px-3 pt-3 pb-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.14em] transition ${isAchievementsRoute ? "bg-brand-gold/12 text-brand-gold" : "text-brand-text-muted hover:bg-white/5 hover:text-brand-text"}`}
+                      className={`mt-1 flex items-center gap-3 border-t border-brand-ink/10 px-3 pt-3 pb-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.14em] transition ${isAchievementsRoute ? "bg-brand-gold/12 text-brand-gold" : "text-brand-text-muted hover:bg-brand-ink/5 hover:text-brand-text"}`}
                     >
                       <Award size={16} strokeWidth={1.8} />
                       <span>Pontos e Conquistas</span>
@@ -981,7 +982,7 @@ function App() {
                       href="/changelogs"
                       onClick={scrollToTop}
                       aria-current={matchChangelogs ? "page" : undefined}
-                      className={`flex items-center gap-3 px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.14em] transition ${matchChangelogs ? "bg-brand-gold/12 text-brand-gold" : "text-brand-text-muted hover:bg-white/5 hover:text-brand-text"}`}
+                      className={`flex items-center gap-3 px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.14em] transition ${matchChangelogs ? "bg-brand-gold/12 text-brand-gold" : "text-brand-text-muted hover:bg-brand-ink/5 hover:text-brand-text"}`}
                     >
                       <History size={16} strokeWidth={1.8} />
                       <span>Changelogs</span>
@@ -990,12 +991,12 @@ function App() {
                       href="/faq"
                       onClick={scrollToTop}
                       aria-current={matchFaq ? "page" : undefined}
-                      className={`flex items-center gap-3 px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.14em] transition ${matchFaq ? "bg-brand-gold/12 text-brand-gold" : "text-brand-text-muted hover:bg-white/5 hover:text-brand-text"}`}
+                      className={`flex items-center gap-3 px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.14em] transition ${matchFaq ? "bg-brand-gold/12 text-brand-gold" : "text-brand-text-muted hover:bg-brand-ink/5 hover:text-brand-text"}`}
                     >
                       <CircleHelp size={16} strokeWidth={1.8} />
                       <span>F.A.Q.</span>
                     </Link>
-                    <div className="mt-1 border-t border-white/10 pt-1">
+                    <div className="mt-1 border-t border-brand-ink/10 pt-1">
                       <span className="flex items-center gap-3 px-3 py-2.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-text-muted/70">
                         <BookOpen size={16} strokeWidth={1.8} />
                         <span>Blog CineRats (em breve)</span>
@@ -1006,7 +1007,7 @@ function App() {
                         aria-current={
                           matchGroups || matchGroup ? "page" : undefined
                         }
-                        className={`flex w-full items-center gap-3 px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.14em] transition ${matchGroups || matchGroup ? "bg-brand-gold/12 text-brand-gold" : "text-brand-text-muted hover:bg-white/5 hover:text-brand-text"}`}
+                        className={`flex w-full items-center gap-3 px-3 py-2.5 text-left text-[10px] font-semibold uppercase tracking-[0.14em] transition ${matchGroups || matchGroup ? "bg-brand-gold/12 text-brand-gold" : "text-brand-text-muted hover:bg-brand-ink/5 hover:text-brand-text"}`}
                       >
                         <Users size={16} strokeWidth={1.8} />
                         <span>Grupos</span>
@@ -1028,7 +1029,7 @@ function App() {
                       section="discover"
                     />
                   </div>
-                  <div className="hidden rounded-2xl border border-[#151b28] bg-[#06080d] px-4 py-4 text-xs text-brand-text-muted lg:block">
+                  <div className="hidden rounded-2xl border border-brand-line-navy bg-brand-panel px-4 py-4 text-xs text-brand-text-muted lg:block">
                     <p className="flex items-center gap-2">
                       <Film size={14} className="text-brand-gold-alt" />
                       CineRats • edumzz
@@ -1045,13 +1046,13 @@ function App() {
             )}
 
             <main
-              className={`order-2 min-w-0 rounded-3xl border border-[#151b28] bg-[#06080d] p-4 lg:order-0 sm:p-7 lg:p-9 ${matchMovie || matchSerie || isPersonRoute ? "overflow-hidden" : ""}`}
+              className={`order-2 min-w-0 rounded-3xl border border-brand-line-navy bg-brand-panel p-4 lg:order-0 sm:p-7 lg:p-9 ${matchMovie || matchSerie || isPersonRoute ? "overflow-hidden" : ""}`}
             >
               {isProfileRoute && viewedUser && !isOwnDashboard && (
                 <section className="mb-7 text-center sm:mb-9">
                   <AvatarDisplay
                     avatarId={viewedUser.avatar_id}
-                    className="mx-auto h-20 w-20 border-[3px] border-brand-gold shadow-[0_0_32px_rgba(212,175,55,0.18)] sm:h-28 sm:w-28"
+                    className="mx-auto h-20 w-20 border-[3px] border-brand-gold shadow-[0_0_32px_rgb(var(--brand-glow)/0.18)] sm:h-28 sm:w-28"
                     emojiClassName="text-4xl sm:text-5xl"
                   />
                   <div className="mt-3 flex items-center justify-center gap-3 sm:mt-4">
@@ -1090,7 +1091,7 @@ function App() {
 
                   <nav
                     aria-label="Seções do perfil"
-                    className="mt-6 border-y border-white/10 sm:mt-8"
+                    className="mt-6 border-y border-brand-ink/10 sm:mt-8"
                   >
                     <div className="flex justify-start overflow-x-auto sm:justify-center">
                       {OTHER_PROFILE_TABS.map((tab) => (
@@ -1293,7 +1294,7 @@ function App() {
           </div>
         )}
 
-        <footer className="rounded-2xl border border-[#151b28] bg-[#06080d] px-4 py-4 text-center text-xs text-brand-text-muted lg:hidden">
+        <footer className="rounded-2xl border border-brand-line-navy bg-brand-panel px-4 py-4 text-center text-xs text-brand-text-muted lg:hidden">
           <p className="flex items-center justify-center gap-2">
             <Film size={14} className="text-brand-gold-alt" />
             CineRats • edumzz
@@ -1323,7 +1324,7 @@ function App() {
             aria-label="Navegação principal"
             role="dialog"
             aria-modal="false"
-            className="relative flex h-full w-[min(26rem,calc(100vw-1rem))] flex-col overflow-y-auto overscroll-contain border-r border-[#151b28] bg-[#06080d] px-3 py-4 shadow-[20px_0_60px_rgba(0,0,0,0.4)]"
+            className="relative flex h-full w-[min(26rem,calc(100vw-1rem))] flex-col overflow-y-auto overscroll-contain border-r border-brand-line-navy bg-brand-panel px-3 py-4 shadow-[20px_0_60px_rgb(var(--brand-shade)/0.4)]"
           >
             <div className="mb-4 flex items-center justify-between px-2">
               <span className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-gold">
@@ -1333,7 +1334,7 @@ function App() {
                 type="button"
                 aria-label="Fechar navegação"
                 onClick={() => setIsNavigationDrawerOpen(false)}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full text-brand-text-muted transition hover:bg-white/5 hover:text-brand-text"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full text-brand-text-muted transition hover:bg-brand-ink/5 hover:text-brand-text"
               >
                 <X size={18} />
               </button>
@@ -1348,7 +1349,7 @@ function App() {
                   scrollToTop();
                   setIsNavigationDrawerOpen(false);
                 }}
-                className="mb-4 flex items-center gap-3 rounded-2xl border border-[#151b28] bg-white/3 p-3 text-left transition hover:bg-white/6"
+                className="mb-4 flex items-center gap-3 rounded-2xl border border-brand-line-navy bg-brand-ink/3 p-3 text-left transition hover:bg-brand-ink/6"
               >
                 <AvatarDisplay
                   avatarId={currentRankedUser.avatar_id}
@@ -1385,7 +1386,7 @@ function App() {
                       setIsNavigationDrawerOpen(false);
                     }}
                     aria-current={ownActiveTab === tab.id ? "page" : undefined}
-                    className={`flex items-center gap-3 rounded-xl px-3 py-3 text-left text-[11px] font-semibold uppercase tracking-[0.14em] transition ${ownActiveTab === tab.id ? "bg-brand-gold/12 text-brand-gold" : "text-brand-text-muted hover:bg-white/5 hover:text-brand-text"}`}
+                    className={`flex items-center gap-3 rounded-xl px-3 py-3 text-left text-[11px] font-semibold uppercase tracking-[0.14em] transition ${ownActiveTab === tab.id ? "bg-brand-gold/12 text-brand-gold" : "text-brand-text-muted hover:bg-brand-ink/5 hover:text-brand-text"}`}
                   >
                     <Icon size={17} strokeWidth={1.8} />
                     <span>{tab.label}</span>
@@ -1398,7 +1399,7 @@ function App() {
                   scrollToTop();
                   setIsNavigationDrawerOpen(false);
                 }}
-                className="mt-2 flex items-center gap-3 border-t border-white/10 px-3 pt-4 pb-3 text-left text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-text-muted transition hover:bg-white/5 hover:text-brand-text"
+                className="mt-2 flex items-center gap-3 border-t border-brand-ink/10 px-3 pt-4 pb-3 text-left text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-text-muted transition hover:bg-brand-ink/5 hover:text-brand-text"
               >
                 <Award size={17} strokeWidth={1.8} />
                 <span>Pontos e Conquistas</span>
@@ -1409,7 +1410,7 @@ function App() {
                   scrollToTop();
                   setIsNavigationDrawerOpen(false);
                 }}
-                className="flex items-center gap-3 rounded-xl px-3 py-3 text-left text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-text-muted transition hover:bg-white/5 hover:text-brand-text"
+                className="flex items-center gap-3 rounded-xl px-3 py-3 text-left text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-text-muted transition hover:bg-brand-ink/5 hover:text-brand-text"
               >
                 <History size={17} strokeWidth={1.8} />
                 <span>Changelogs</span>
@@ -1420,12 +1421,12 @@ function App() {
                   scrollToTop();
                   setIsNavigationDrawerOpen(false);
                 }}
-                className="flex items-center gap-3 rounded-xl px-3 py-3 text-left text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-text-muted transition hover:bg-white/5 hover:text-brand-text"
+                className="flex items-center gap-3 rounded-xl px-3 py-3 text-left text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-text-muted transition hover:bg-brand-ink/5 hover:text-brand-text"
               >
                 <CircleHelp size={17} strokeWidth={1.8} />
                 <span>F.A.Q.</span>
               </Link>
-              <div className="mt-2 border-t border-white/10 pt-2">
+              <div className="mt-2 border-t border-brand-ink/10 pt-2">
                 <span className="flex items-center gap-3 px-3 py-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-text-muted/70">
                   <BookOpen size={17} strokeWidth={1.8} />
                   <span>Blog CineRats (em breve)</span>
@@ -1437,20 +1438,23 @@ function App() {
                     setIsNavigationDrawerOpen(false);
                   }}
                   aria-current={matchGroups || matchGroup ? "page" : undefined}
-                  className={`flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-[11px] font-semibold uppercase tracking-[0.14em] transition ${matchGroups || matchGroup ? "bg-brand-gold/12 text-brand-gold" : "text-brand-text-muted hover:bg-white/5 hover:text-brand-text"}`}
+                  className={`flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-[11px] font-semibold uppercase tracking-[0.14em] transition ${matchGroups || matchGroup ? "bg-brand-gold/12 text-brand-gold" : "text-brand-text-muted hover:bg-brand-ink/5 hover:text-brand-text"}`}
                 >
                   <Users size={17} strokeWidth={1.8} />
                   <span>Grupos</span>
                 </Link>
               </div>
             </nav>
+            <div className="mt-4 border-t border-brand-ink/10 pt-4">
+              <ThemeSelect />
+            </div>
           </aside>
         </div>
       )}
       {isMobileLayout && (
         <nav
           aria-label="Ações rápidas"
-          className="fixed inset-x-0 bottom-0 z-70 border-t border-[#151b28] bg-[#06080d]/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2 shadow-[0_-12px_36px_rgba(0,0,0,0.25)] backdrop-blur"
+          className="fixed inset-x-0 bottom-0 z-70 border-t border-brand-line-navy bg-brand-panel/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2 shadow-[0_-12px_36px_rgb(var(--brand-shade)/0.25)] backdrop-blur"
         >
           <div className="mx-auto flex max-w-md items-center justify-around">
             <button
@@ -1458,7 +1462,7 @@ function App() {
               onClick={() => setIsNavigationDrawerOpen(true)}
               aria-label="Abrir navegação"
               title="Navegação"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full text-white transition hover:bg-white/5 hover:text-brand-gold"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full text-brand-ink transition hover:bg-brand-ink/5 hover:text-brand-gold"
             >
               <Menu size={20} />
             </button>
@@ -1501,7 +1505,7 @@ function App() {
               href="/cinematch"
               aria-label="Abrir CineMatch"
               title="CineMatch"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full text-white transition hover:bg-white/5 hover:text-brand-gold"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full text-brand-ink transition hover:bg-brand-ink/5 hover:text-brand-gold"
             >
               <Shuffle size={20} />
             </Link>
@@ -1529,7 +1533,7 @@ function App() {
             onClose={() => setSidebarOpen(false)}
           />
 
-          <div className="flex-1 border border-[#151515] rounded-[32px] bg-[radial-gradient(circle_at_top_right,rgba(212,175,55,0.08),transparent_22%),linear-gradient(180deg,rgba(9,12,18,0.96),rgba(0,0,0,0.98))] px-5 sm:px-8 lg:px-10 py-8 flex flex-col gap-12 min-w-0">
+          <div className="flex-1 border border-brand-line-soft rounded-[32px] bg-brand-stage px-5 sm:px-8 lg:px-10 py-8 flex flex-col gap-12 min-w-0">
             <AppHeader
               activeTab={activeTab}
               onTabChange={setActiveTab}
@@ -1646,7 +1650,7 @@ function App() {
           </div>
         </div>
 
-        <footer className="mt-auto py-8 text-center text-sm text-brand-text-muted border-t border-[#111] border-opacity-50">
+        <footer className="mt-auto py-8 text-center text-sm text-brand-text-muted border-t border-brand-line-soft border-opacity-50">
           <p className="flex items-center justify-center gap-2">
             <Film size={16} className="text-brand-gold-alt" />
             Cinerats • {currentUser?.username || 'Sessao ativa'}

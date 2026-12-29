@@ -119,7 +119,7 @@ export default function ImportTvTimePage({
           </p>
         </header>
       )}
-      <section className="rounded-xl border border-[#222] bg-brand-card p-4 sm:p-6">
+      <section className="rounded-xl border border-brand-line bg-brand-card p-4 sm:p-6">
         <form onSubmit={submit} className="space-y-5">
           <fieldset disabled={disabled}>
             <legend className="mb-3 text-sm font-semibold text-brand-text">
@@ -133,7 +133,7 @@ export default function ImportTvTimePage({
                     "flex items-center gap-2 rounded-lg border px-4 py-3 text-sm " +
                     (platform === value
                       ? "border-brand-gold bg-brand-gold/10 text-brand-gold"
-                      : "border-[#333] text-brand-text-muted") +
+                      : "border-brand-line-strong text-brand-text-muted") +
                     (disabled ? " opacity-50" : " cursor-pointer")
                   }
                 >
@@ -201,7 +201,7 @@ export default function ImportTvTimePage({
           <label
             htmlFor={inputId}
             className={
-              "flex cursor-pointer flex-col items-center gap-3 rounded-lg border-2 border-dashed border-[#333] p-6 text-center hover:border-brand-gold/50" +
+              "flex cursor-pointer flex-col items-center gap-3 rounded-lg border-2 border-dashed border-brand-line-strong p-6 text-center hover:border-brand-gold/50" +
               (disabled ? " pointer-events-none opacity-50" : "")
             }
           >
@@ -280,7 +280,7 @@ export default function ImportTvTimePage({
           {imports.map((item) => (
             <article
               key={item.id}
-              className="rounded-xl border border-[#222] bg-brand-card p-4"
+              className="rounded-xl border border-brand-line bg-brand-card p-4"
             >
               <div className="flex flex-wrap items-center gap-3">
                 <StatusIcon item={item} />
@@ -332,7 +332,7 @@ export default function ImportTvTimePage({
         </section>
       )}
       {selectedId && (
-        <section className="space-y-4 rounded-xl border border-[#333] bg-brand-card p-4 sm:p-6">
+        <section className="space-y-4 rounded-xl border border-brand-line-strong bg-brand-card p-4 sm:p-6">
           <div className="flex items-center justify-between gap-3">
             <h2 className="text-sm font-semibold text-brand-gold">
               Resultado da importação

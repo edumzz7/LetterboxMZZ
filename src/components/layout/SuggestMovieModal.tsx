@@ -165,7 +165,7 @@ export default function SuggestMovieModal({
 
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 bg-black/80 backdrop-blur-sm z-40" />
-        <Dialog.Content className="fixed left-[50%] top-[50%] z-50 w-[92vw] max-w-lg translate-x-[-50%] translate-y-[-50%] border border-[#222] bg-brand-bg p-6 shadow-lg rounded-xl">
+        <Dialog.Content className="fixed left-[50%] top-[50%] z-50 w-[92vw] max-w-lg translate-x-[-50%] translate-y-[-50%] border border-brand-line bg-brand-bg p-6 shadow-lg rounded-xl">
           <Dialog.Title className="text-lg text-brand-gold tracking-widest uppercase">
             Indicar Midia
           </Dialog.Title>
@@ -177,7 +177,7 @@ export default function SuggestMovieModal({
             <select
               value={friendId}
               onChange={(event) => setFriendId(event.target.value)}
-              className="w-full bg-brand-card border border-[#222] text-brand-text p-2.5 rounded"
+              className="w-full bg-brand-card border border-brand-line text-brand-text p-2.5 rounded"
               required
             >
               <option value="">Selecione um amigo</option>
@@ -197,7 +197,7 @@ export default function SuggestMovieModal({
                     setShowDropdown(true);
                 }}
                 placeholder="Buscar filme ou serie no TMDB"
-                className="w-full bg-brand-card border border-[#222] text-brand-text p-2.5 rounded pr-10"
+                className="w-full bg-brand-card border border-brand-line text-brand-text p-2.5 rounded pr-10"
                 required
               />
               {isSearching ? (
@@ -207,14 +207,14 @@ export default function SuggestMovieModal({
               ) : null}
 
               {showDropdown ? (
-                <div className="absolute top-full left-0 w-full mt-1 bg-brand-card border border-[#222] rounded-md shadow-[0_10px_30px_rgba(0,0,0,0.8)] z-50 max-h-60 overflow-y-auto">
+                <div className="absolute top-full left-0 w-full mt-1 bg-brand-card border border-brand-line rounded-md shadow-[0_10px_30px_rgb(var(--brand-shade)/0.8)] z-50 max-h-60 overflow-y-auto">
                   {searchResults.length > 0 ? (
                     <ul className="flex flex-col">
                       {searchResults.map((item) => (
                         <li
                           key={`${item.media_type}-${item.id}`}
                           onClick={() => pick(item)}
-                          className="flex items-center gap-3 p-2 hover:bg-[#1a2235] cursor-pointer transition-colors border-b border-[#222] last:border-none"
+                          className="flex items-center gap-3 p-2 hover:bg-brand-hover cursor-pointer transition-colors border-b border-brand-line last:border-none"
                         >
                           {item.poster_path ? (
                             <img
@@ -223,7 +223,7 @@ export default function SuggestMovieModal({
                               className="w-8 h-12 object-cover rounded shadow-sm"
                             />
                           ) : (
-                            <div className="w-8 h-12 bg-black flex items-center justify-center rounded border border-[#222]">
+                            <div className="w-8 h-12 bg-brand-well flex items-center justify-center rounded border border-brand-line">
                               <span className="text-[10px] text-brand-text-muted">
                                 N/A
                               </span>
@@ -253,7 +253,7 @@ export default function SuggestMovieModal({
               value={capaUrl}
               onChange={(event) => setCapaUrl(event.target.value)}
               placeholder="URL da capa (opcional)"
-              className="w-full bg-brand-card border border-[#222] text-brand-text p-2.5 rounded"
+              className="w-full bg-brand-card border border-brand-line text-brand-text p-2.5 rounded"
             />
 
             {selected ? (

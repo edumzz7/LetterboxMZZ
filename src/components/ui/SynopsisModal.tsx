@@ -73,13 +73,13 @@ export default function SynopsisModal({
     <Dialog.Root open={isOpen} onOpenChange={onOpenChange}>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 bg-black/80 backdrop-blur-sm z-40" />
-        <Dialog.Content className="fixed left-[50%] top-[50%] z-50 w-[92vw] max-w-md translate-x-[-50%] translate-y-[-50%] border border-brand-gold/10 bg-[#050811] p-6 shadow-2xl rounded-2xl focus:outline-none flex flex-col max-h-[80vh]">
+        <Dialog.Content className="fixed left-[50%] top-[50%] z-50 w-[92vw] max-w-md translate-x-[-50%] translate-y-[-50%] border border-brand-gold/10 bg-brand-panel p-6 shadow-2xl rounded-2xl focus:outline-none flex flex-col max-h-[80vh]">
           <div className="flex justify-between items-start mb-4">
             <Dialog.Title className="text-lg font-light text-brand-gold tracking-wide pr-6">
               Sinopse: {title}
             </Dialog.Title>
             <Dialog.Close asChild>
-              <button className="absolute right-4 top-4 rounded-full p-1 text-brand-text-muted hover:text-brand-gold hover:bg-[#111] transition-all">
+              <button className="absolute right-4 top-4 rounded-full p-1 text-brand-text-muted hover:text-brand-gold hover:bg-brand-inner transition-all">
                 <X size={16} />
                 <span className="sr-only">Fechar</span>
               </button>

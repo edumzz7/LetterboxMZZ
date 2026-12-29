@@ -29,7 +29,7 @@ export default function GroupRankingList({
                 isLeader ? "border-2 border-yellow-600" : "border-slate-400/40",
                 isCurrent
                   ? "bg-brand-gold/10"
-                  : "bg-black/25 hover:border-[#656565]",
+                  : "bg-brand-well/25 hover:border-brand-line-hover",
               )}
             >
               <span className="w-8 shrink-0 text-xs uppercase tracking-[0.12em] text-brand-gold-alt">

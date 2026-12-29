@@ -42,7 +42,7 @@ export default function SimilarMediaSection({
           {[0, 1, 2].map((item) => (
             <div
               key={item}
-              className="flex items-center gap-3 rounded-2xl border border-[#151515] bg-black/25 p-3"
+              className="flex items-center gap-3 rounded-2xl border border-brand-line-soft bg-brand-well/25 p-3"
             >
               <Skeleton className="h-20 w-14 shrink-0 rounded-lg" />
               <div className="flex-1 space-y-2">
@@ -68,7 +68,7 @@ export default function SimilarMediaSection({
                   type === "movie" ? `/filme/${item.id}` : `/serie/${item.id}`
                 }
                 key={item.id}
-                className="group flex min-w-0 cursor-pointer items-center gap-3 rounded-2xl border border-[#151515] bg-black/25 p-3 text-left transition hover:-translate-y-0.5 hover:border-brand-gold/50 hover:bg-brand-gold/5"
+                className="group flex min-w-0 cursor-pointer items-center gap-3 rounded-2xl border border-brand-line-soft bg-brand-well/25 p-3 text-left transition hover:-translate-y-0.5 hover:border-brand-gold/50 hover:bg-brand-gold/5"
                 aria-label={`Abrir ${title}`}
               >
                 <TmdbImage

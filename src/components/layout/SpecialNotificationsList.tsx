@@ -55,7 +55,7 @@ export default function SpecialNotificationsList({
         className={clsx(
           "flex items-center justify-between gap-3",
           variant === "popover"
-            ? "border-b border-[#161616] px-4 py-3"
+            ? "border-b border-brand-line-soft px-4 py-3"
             : "pt-5 pb-2",
         )}
       >
@@ -75,14 +75,14 @@ export default function SpecialNotificationsList({
       <ul
         className={
           variant === "popover"
-            ? "border-b border-[#161616]"
-            : "divide-y divide-white/5"
+            ? "border-b border-brand-line-soft"
+            : "divide-y divide-brand-ink/5"
         }
       >
         {visible.map((notification) => {
           const isUnread = !notification.readAt;
           const rowClass = clsx(
-            "flex w-full items-start gap-3 text-left transition hover:bg-white/5",
+            "flex w-full items-start gap-3 text-left transition hover:bg-brand-ink/5",
             variant === "popover" ? "px-4 py-3" : "rounded-xl px-1 py-4",
           );
           const row = (

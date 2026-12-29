@@ -102,7 +102,7 @@ export default function PreferenceSearchInput({
           }}
           placeholder={placeholder}
           autoComplete="off"
-          className="w-full rounded-lg border border-[#222] bg-[#151515] px-3 py-2 pr-10 text-sm text-brand-text placeholder-brand-text-muted/50 transition focus:border-brand-gold/40 focus:outline-none"
+          className="w-full rounded-lg border border-brand-line bg-brand-chip px-3 py-2 pr-10 text-sm text-brand-text placeholder-brand-text-muted/50 transition focus:border-brand-gold/40 focus:outline-none"
         />
         {isSearching && (
           <Loader2
@@ -113,7 +113,7 @@ export default function PreferenceSearchInput({
       </div>
 
       {showDropdown && (
-        <div className="absolute left-0 top-full z-50 mt-1 max-h-60 w-full overflow-y-auto rounded-md border border-[#222] bg-[#151515] shadow-[0_10px_30px_rgba(0,0,0,0.8)]">
+        <div className="absolute left-0 top-full z-50 mt-1 max-h-60 w-full overflow-y-auto rounded-md border border-brand-line bg-brand-chip shadow-[0_10px_30px_rgb(var(--brand-shade)/0.8)]">
           {isSearching && searchResults.length === 0 ? (
             <div className="p-4 text-center text-sm font-light text-brand-text-muted">
               Buscando no TMDB...
@@ -124,7 +124,7 @@ export default function PreferenceSearchInput({
                 <li
                   key={item.id}
                   onClick={() => handleSelect(item)}
-                  className="group flex cursor-pointer items-center gap-3 border-b border-[#222] p-2 transition-colors last:border-none hover:bg-[#1a2235]"
+                  className="group flex cursor-pointer items-center gap-3 border-b border-brand-line p-2 transition-colors last:border-none hover:bg-brand-hover"
                 >
                   {item.poster_path ? (
                     <img
@@ -133,7 +133,7 @@ export default function PreferenceSearchInput({
                       className="h-12 w-8 rounded object-cover shadow-sm"
                     />
                   ) : (
-                    <div className="flex h-12 w-8 items-center justify-center rounded border border-[#222] bg-black">
+                    <div className="flex h-12 w-8 items-center justify-center rounded border border-brand-line bg-brand-well">
                       <span className="text-[10px] text-brand-text-muted">
                         N/A
                       </span>

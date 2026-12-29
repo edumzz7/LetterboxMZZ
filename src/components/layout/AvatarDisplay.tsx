@@ -26,7 +26,7 @@ export default function AvatarDisplay({
 
   return (
     <div
-      className={`${className} shrink-0 rounded-full flex items-center justify-center bg-[#151515]`}
+      className={`${className} shrink-0 rounded-full flex items-center justify-center bg-brand-chip`}
     >
       <span className={`${emojiClassName} leading-none`}>
         {avatarEmoji(avatarId)}

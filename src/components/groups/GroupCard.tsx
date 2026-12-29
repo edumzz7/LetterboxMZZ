@@ -14,7 +14,7 @@ export default function GroupCard({ group, role, href }: GroupCardProps) {
     <Link
       href={href}
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      className="group flex w-full min-w-0 items-center gap-4 rounded-2xl border border-[#151b28] bg-brand-card p-4 text-left transition hover:border-brand-gold/40 focus-visible:border-brand-gold focus-visible:outline-none sm:p-5"
+      className="group flex w-full min-w-0 items-center gap-4 rounded-2xl border border-brand-line-navy bg-brand-card p-4 text-left transition hover:border-brand-gold/40 focus-visible:border-brand-gold focus-visible:outline-none sm:p-5"
     >
       <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-brand-gold/30 bg-brand-gold/10 text-brand-gold">
         <Users size={18} />
@@ -30,7 +30,7 @@ export default function GroupCard({ group, role, href }: GroupCardProps) {
             </span>
           )}
           {!role && group.isFull && (
-            <span className="shrink-0 rounded-full border border-white/10 bg-white/5 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-brand-text-muted">
+            <span className="shrink-0 rounded-full border border-brand-ink/10 bg-brand-ink/5 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-brand-text-muted">
               Lotado
             </span>
           )}

@@ -165,7 +165,7 @@ export default function ProfileAvatarModal({
 
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-40 bg-black/80 backdrop-blur-sm" />
-        <Dialog.Content className="fixed left-[50%] top-[50%] z-50 max-h-[90vh] w-[92vw] max-w-lg translate-x-[-50%] translate-y-[-50%] overflow-y-auto rounded-xl border border-[#222] bg-brand-bg p-6 shadow-lg">
+        <Dialog.Content className="fixed left-[50%] top-[50%] z-50 max-h-[90vh] w-[92vw] max-w-lg translate-x-[-50%] translate-y-[-50%] overflow-y-auto rounded-xl border border-brand-line bg-brand-bg p-6 shadow-lg">
           <Dialog.Title className="text-lg uppercase tracking-widest text-brand-gold">
             Editar Perfil
           </Dialog.Title>
@@ -174,7 +174,7 @@ export default function ProfileAvatarModal({
           </Dialog.Description>
 
           <form onSubmit={submit} className="mt-5 flex flex-col gap-5">
-            <div className="rounded-xl border border-brand-gold/25 bg-[#111] p-4">
+            <div className="rounded-xl border border-brand-gold/25 bg-brand-inner p-4">
               <div className="flex items-center gap-4">
                 <AvatarDisplay
                   avatarId={selected}
@@ -193,7 +193,7 @@ export default function ProfileAvatarModal({
                     className={clsx(
                       "mt-3 inline-flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-xs uppercase tracking-[0.12em] transition",
                       isProcessingUpload
-                        ? "cursor-not-allowed border-[#333] text-brand-text-muted opacity-50"
+                        ? "cursor-not-allowed border-brand-line-strong text-brand-text-muted opacity-50"
                         : "border-brand-gold/40 text-brand-gold hover:bg-brand-gold/10",
                     )}
                   >
@@ -219,7 +219,7 @@ export default function ProfileAvatarModal({
               <button
                 type="button"
                 onClick={() => setShowGenericAvatars((current) => !current)}
-                className="flex w-full items-center justify-between rounded-lg border border-[#222] px-3 py-2 text-left text-xs uppercase tracking-[0.14em] text-brand-text-muted transition hover:border-brand-gold/40 hover:text-brand-gold"
+                className="flex w-full items-center justify-between rounded-lg border border-brand-line px-3 py-2 text-left text-xs uppercase tracking-[0.14em] text-brand-text-muted transition hover:border-brand-gold/40 hover:text-brand-gold"
               >
                 <span>Avatares genéricos</span>
                 {showGenericAvatars ? (
@@ -229,7 +229,7 @@ export default function ProfileAvatarModal({
                 )}
               </button>
               {showGenericAvatars && (
-                <div className="absolute left-0 right-0 top-full z-10 mt-2 grid grid-cols-5 gap-2 rounded-xl border border-[#333] bg-[#0b0d12] p-3 shadow-2xl">
+                <div className="absolute left-0 right-0 top-full z-10 mt-2 grid grid-cols-5 gap-2 rounded-xl border border-brand-line-strong bg-brand-field p-3 shadow-2xl">
                   {AVATAR_OPTIONS.map((option) => (
                     <button
                       key={option.id}
@@ -243,7 +243,7 @@ export default function ProfileAvatarModal({
                         "flex h-12 items-center justify-center rounded-lg border text-2xl transition",
                         selected === option.id
                           ? "border-brand-gold bg-brand-gold/10"
-                          : "border-[#222] hover:border-brand-gold/40",
+                          : "border-brand-line hover:border-brand-gold/40",
                       )}
                     >
                       {option.emoji}
@@ -262,7 +262,7 @@ export default function ProfileAvatarModal({
                 value={displayName}
                 onChange={(event) => setDisplayName(event.target.value)}
                 placeholder="Como quer ser chamado?"
-                className="w-full rounded-lg border border-[#222] bg-[#151515] px-3 py-2 text-sm text-brand-text placeholder-brand-text-muted/50 transition focus:border-brand-gold/40 focus:outline-none"
+                className="w-full rounded-lg border border-brand-line bg-brand-chip px-3 py-2 text-sm text-brand-text placeholder-brand-text-muted/50 transition focus:border-brand-gold/40 focus:outline-none"
               />
             </div>
 
@@ -282,7 +282,7 @@ export default function ProfileAvatarModal({
                 onChange={(event) => setEmail(event.target.value)}
                 required={Boolean(savedEmail)}
                 placeholder="Adicione seu e-mail"
-                className="w-full rounded-lg border border-[#222] bg-[#151515] px-3 py-2 text-sm text-brand-text placeholder-brand-text-muted/50 transition focus:border-brand-gold/40 focus:outline-none"
+                className="w-full rounded-lg border border-brand-line bg-brand-chip px-3 py-2 text-sm text-brand-text placeholder-brand-text-muted/50 transition focus:border-brand-gold/40 focus:outline-none"
               />
               <p className="mt-1 text-xs text-brand-text-muted">
                 Usado para recuperar sua senha.
@@ -296,7 +296,7 @@ export default function ProfileAvatarModal({
                   onChange={(event) => setEmailPassword(event.target.value)}
                   required
                   placeholder="Senha atual, para salvar o e-mail"
-                  className="mt-3 w-full rounded-lg border border-[#222] bg-[#151515] px-3 py-2 text-sm text-brand-text placeholder-brand-text-muted/50 transition focus:border-brand-gold/40 focus:outline-none"
+                  className="mt-3 w-full rounded-lg border border-brand-line bg-brand-chip px-3 py-2 text-sm text-brand-text placeholder-brand-text-muted/50 transition focus:border-brand-gold/40 focus:outline-none"
                 />
               )}
             </div>
@@ -311,7 +311,7 @@ export default function ProfileAvatarModal({
 
             {error && <p className="text-xs text-red-300">{error}</p>}
 
-            <div className="mt-2 flex items-center justify-between gap-3 border-t border-[#222] pt-4">
+            <div className="mt-2 flex items-center justify-between gap-3 border-t border-brand-line pt-4">
               <button
                 type="button"
                 onClick={() => {
@@ -349,7 +349,7 @@ export default function ProfileAvatarModal({
 
           {isConfirmingDelete && (
             <div className="fixed inset-0 z-60 flex items-center justify-center bg-black/85 px-4">
-              <div className="w-full max-w-md rounded-xl border border-red-500/30 bg-[#090b11] p-6 shadow-[0_24px_60px_rgba(0,0,0,0.6)]">
+              <div className="w-full max-w-md rounded-xl border border-red-500/30 bg-brand-field p-6 shadow-[0_24px_60px_rgb(var(--brand-shade)/0.6)]">
                 <h3 className="text-lg uppercase tracking-[0.14em] text-red-300">
                   Confirmar exclusão
                 </h3>
@@ -367,7 +367,7 @@ export default function ProfileAvatarModal({
                     onChange={(event) => setCurrentPassword(event.target.value)}
                     autoComplete="current-password"
                     placeholder="Senha atual"
-                    className="w-full rounded-lg border border-[#222] bg-[#151515] px-3 py-2 text-sm text-brand-text focus:border-red-400/50 focus:outline-none"
+                    className="w-full rounded-lg border border-brand-line bg-brand-chip px-3 py-2 text-sm text-brand-text focus:border-red-400/50 focus:outline-none"
                     required
                   />
                   {deleteError && (

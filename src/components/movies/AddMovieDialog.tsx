@@ -138,7 +138,7 @@ export default function AddMovieDialog(props: AddMovieDialogProps) {
       <Dialog.Trigger asChild>
         <button
           className={clsx(
-            "flex items-center justify-center gap-2 border border-[#222] text-brand-gold-alt text-xs tracking-widest uppercase rounded-md hover:border-brand-gold hover:text-brand-gold transition-all bg-brand-bg group border-dashed",
+            "flex items-center justify-center gap-2 border border-brand-line text-brand-gold-alt text-xs tracking-widest uppercase rounded-md hover:border-brand-gold hover:text-brand-gold transition-all bg-brand-bg group border-dashed",
             layout === "grid"
               ? "h-32 w-full min-w-0 flex-row md:min-h-35 md:h-auto md:aspect-2/3 md:flex-col"
               : "px-4 py-2 min-h-35.75 w-40 md:w-50 shrink-0 snap-center",
@@ -154,7 +154,7 @@ export default function AddMovieDialog(props: AddMovieDialogProps) {
 
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 bg-black/80 backdrop-blur-sm z-40" />
-        <Dialog.Content className="fixed left-[50%] top-[50%] z-50 grid w-[92vw] max-w-md translate-x-[-50%] translate-y-[-50%] gap-4 border border-[#222] bg-brand-bg p-6 shadow-lg rounded-xl">
+        <Dialog.Content className="fixed left-[50%] top-[50%] z-50 grid w-[92vw] max-w-md translate-x-[-50%] translate-y-[-50%] gap-4 border border-brand-line bg-brand-bg p-6 shadow-lg rounded-xl">
           <div className="flex flex-col space-y-1.5 text-center sm:text-left">
             <Dialog.Title className="text-lg font-light text-brand-gold tracking-wider">
               NOVO FILME
@@ -182,7 +182,7 @@ export default function AddMovieDialog(props: AddMovieDialogProps) {
                     if (titulo.trim() && searchResults.length > 0)
                       setShowDropdown(true);
                   }}
-                  className="w-full bg-brand-card border border-[#222] text-brand-text p-2.5 rounded focus:outline-none focus:border-brand-gold font-light pr-10"
+                  className="w-full bg-brand-card border border-brand-line text-brand-text p-2.5 rounded focus:outline-none focus:border-brand-gold font-light pr-10"
                   placeholder="Ex: Oppenheimer"
                   autoComplete="off"
                 />
@@ -194,7 +194,7 @@ export default function AddMovieDialog(props: AddMovieDialogProps) {
               </div>
 
               {showDropdown ? (
-                <div className="absolute top-full left-0 w-full mt-1 bg-brand-card border border-[#222] rounded-md shadow-[0_10px_30px_rgba(0,0,0,0.8)] z-50 max-h-60 overflow-y-auto">
+                <div className="absolute top-full left-0 w-full mt-1 bg-brand-card border border-brand-line rounded-md shadow-[0_10px_30px_rgb(var(--brand-shade)/0.8)] z-50 max-h-60 overflow-y-auto">
                   {isSearching && searchResults.length === 0 ? (
                     <div className="p-4 text-center text-sm text-brand-text-muted font-light">
                       Buscando no TMDB...
@@ -205,7 +205,7 @@ export default function AddMovieDialog(props: AddMovieDialogProps) {
                         <li
                           key={movie.id}
                           onClick={() => handleSelectMovie(movie)}
-                          className="flex items-center gap-3 p-2 hover:bg-[#1a2235] cursor-pointer transition-colors border-b border-[#222] last:border-none group"
+                          className="flex items-center gap-3 p-2 hover:bg-brand-hover cursor-pointer transition-colors border-b border-brand-line last:border-none group"
                         >
                           {movie.poster_path ? (
                             <img
@@ -214,7 +214,7 @@ export default function AddMovieDialog(props: AddMovieDialogProps) {
                               className="w-8 h-12 object-cover rounded shadow-sm"
                             />
                           ) : (
-                            <div className="w-8 h-12 bg-black flex items-center justify-center rounded border border-[#222]">
+                            <div className="w-8 h-12 bg-brand-well flex items-center justify-center rounded border border-brand-line">
                               <span className="text-[10px] text-brand-text-muted">
                                 N/A
                               </span>
@@ -259,7 +259,7 @@ export default function AddMovieDialog(props: AddMovieDialogProps) {
                   type="number"
                   value={ano}
                   onChange={(event) => setAno(event.target.value)}
-                  className="w-full bg-brand-card border border-[#222] text-brand-text p-2.5 rounded focus:outline-none focus:border-brand-gold font-light"
+                  className="w-full bg-brand-card border border-brand-line text-brand-text p-2.5 rounded focus:outline-none focus:border-brand-gold font-light"
                   placeholder="2026"
                 />
               </div>
@@ -322,8 +322,8 @@ export default function AddMovieDialog(props: AddMovieDialogProps) {
                 className={clsx(
                   "w-full border p-2.5 rounded focus:outline-none font-light text-sm transition-colors",
                   isPosterReadOnly
-                    ? "bg-black/50 border-[#111] text-brand-text-muted cursor-not-allowed select-none"
-                    : "bg-brand-card border-[#222] text-brand-text focus:border-brand-gold",
+                    ? "bg-brand-well/50 border-brand-line-soft text-brand-text-muted cursor-not-allowed select-none"
+                    : "bg-brand-card border-brand-line text-brand-text focus:border-brand-gold",
                 )}
                 placeholder="https://..."
               />

@@ -60,7 +60,7 @@ export default function WatchPartyHistory({
   }
 
   return (
-    <section className="rounded-2xl border border-[#151b28] bg-[#06080d] p-4 sm:p-6">
+    <section className="rounded-2xl border border-brand-line-navy bg-brand-panel p-4 sm:p-6">
       <div className="mb-5 flex items-center justify-between gap-3">
         <div>
           <p className="text-[10px] uppercase tracking-[0.2em] text-brand-gold">
@@ -86,7 +86,7 @@ export default function WatchPartyHistory({
           {[0, 1].map((item) => (
             <div
               key={item}
-              className="flex gap-3 rounded-xl border border-[#202632] p-3"
+              className="flex gap-3 rounded-xl border border-brand-line-navy-strong p-3"
             >
               <Skeleton className="h-24 w-16 shrink-0" />
               <div className="flex-1 space-y-3 pt-1">
@@ -125,7 +125,7 @@ export default function WatchPartyHistory({
           return (
             <article
               key={party.id}
-              className="flex gap-3 rounded-xl border border-[#202632] bg-[#0c0e13] p-3"
+              className="flex gap-3 rounded-xl border border-brand-line-navy-strong bg-brand-field p-3"
             >
               {party.posterPath ? (
                 <TmdbImage
@@ -136,7 +136,7 @@ export default function WatchPartyHistory({
                   className="h-24 w-16 shrink-0 rounded object-cover"
                 />
               ) : (
-                <div className="flex h-24 w-16 shrink-0 items-center justify-center rounded bg-white/5">
+                <div className="flex h-24 w-16 shrink-0 items-center justify-center rounded bg-brand-ink/5">
                   <Icon size={22} />
                 </div>
               )}
@@ -183,7 +183,7 @@ export default function WatchPartyHistory({
                       type="button"
                       disabled={pendingId === party.id}
                       onClick={() => void update(party, true)}
-                      className="inline-flex cursor-pointer items-center gap-1 rounded border border-white/20 px-2 py-1 text-xs hover:border-brand-gold disabled:opacity-50"
+                      className="inline-flex cursor-pointer items-center gap-1 rounded border border-brand-ink/20 px-2 py-1 text-xs hover:border-brand-gold disabled:opacity-50"
                     >
                       <Check size={13} />
                       Concluir
@@ -207,7 +207,7 @@ export default function WatchPartyHistory({
                         onChange={(event) =>
                           setSeason(Number(event.target.value))
                         }
-                        className="mt-1 block w-14 rounded border border-white/20 bg-[#111520] p-1 text-white"
+                        className="mt-1 block w-14 rounded border border-brand-ink/20 bg-brand-raised p-1 text-brand-ink"
                       />
                     </label>
                     <label className="text-[11px] text-brand-text-muted">
@@ -219,7 +219,7 @@ export default function WatchPartyHistory({
                         onChange={(event) =>
                           setEpisode(Number(event.target.value))
                         }
-                        className="mt-1 block w-16 rounded border border-white/20 bg-[#111520] p-1 text-white"
+                        className="mt-1 block w-16 rounded border border-brand-ink/20 bg-brand-raised p-1 text-brand-ink"
                       />
                     </label>
                     <button

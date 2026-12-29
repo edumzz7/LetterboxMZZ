@@ -10,7 +10,7 @@ Este documento é a referência visual e de interface do CineRats. Qualquer pág
 
 **Direção estética:** modo escuro por padrão, superfícies azul-marinho quase pretas, separadas por linhas discretas. O dourado é o sinal de valor, autoria, progresso e ação — não uma cor de preenchimento recorrente. Espaços generosos, bordas macias e tipografia em caixa alta nos elementos de navegação reforçam a sensação editorial/premium.
 
-**Evite:** gradientes chamativos, vidro excessivo, fundos claros, sombras pesadas em todos os blocos, muitas cores simultâneas, cantos quadrados e botões primários de cores diferentes do dourado.
+**Evite:** gradientes chamativos, vidro excessivo, fundo branco puro, sombras pesadas em todos os blocos, muitas cores simultâneas, cantos quadrados e botões primários de cores diferentes do dourado.
 
 ## 2. Tokens de cor
 
@@ -21,14 +21,29 @@ Este documento é a referência visual e de interface do CineRats. Qualquer pág
 | Fundo da aplicação      | `brand-bg` — `#000000`         | Canvas da página e fundos absolutamente escuros.            |
 | Superfície azul-marinho | `brand-card` — `#0A0F1E`       | Inputs, cartões secundários e áreas internas.               |
 | Superfície elevada      | `brand-card-light` — `#181D2C` | Estados elevados ou selecionados, com parcimônia.           |
-| Painel principal        | `#06080D`                      | Containers de conteúdo, header, popovers e barras laterais. |
+| Painel principal        | `brand-panel` — `#06080D`      | Containers de conteúdo, header, popovers e barras laterais. |
+| Campo                   | `brand-field` — `#090D18`      | Inputs e cartões dentro de painéis.                         |
+| Demais superfícies      | `brand-inner`, `-raised`, `-chip`, `-active`, `-hover` | Cartões neutros, elevados, etiquetas, seleção e hover.      |
 | Dourado principal       | `brand-gold` — `#D4AF37`       | CTA primário, item ativo, foco, moedas, ranking e destaque. |
 | Dourado secundário      | `brand-gold-alt` — `#C5A059`   | Metadados de destaque, ícones auxiliares e variação sutil.  |
 | Texto principal         | `brand-text` — `#E0E0E0`       | Títulos, valores, conteúdo de leitura.                      |
 | Texto secundário        | `brand-text-muted` — `#A0A0A0` | Rótulos, ajuda, placeholders e informações terciárias.      |
-| Borda estrutural        | `#151B28`                      | Borda padrão de painéis escuros.                            |
-| Borda de campo          | `#222222`                      | Inputs, poster e elementos internos.                        |
-| Divisor suave           | `white/5` ou `white/10`        | Separação interna sem criar ruído visual.                   |
+| Borda estrutural        | `brand-line-navy` — `#151B28`  | Borda padrão de painéis escuros.                            |
+| Borda de campo          | `brand-line` — `#222222`       | Inputs, poster e elementos internos.                        |
+| Divisor suave           | `brand-ink/5` ou `brand-ink/10` | Separação interna sem criar ruído visual.                   |
+| Rebaixo translúcido     | `brand-well/N`                 | Áreas afundadas dentro de painéis.                          |
+
+**Sem cor fixa em componente:** use sempre um token de `src/index.css`. `black` e `white` diretos só sobre foto ou no fundo de modal, onde valem nos dois temas.
+
+### Temas
+
+O escuro (Noturna) é o padrão, em `src/index.css`. O claro (Matinê) só troca valores dos tokens, em `src/matine.css`. Todo token de cor novo precisa de valor nos dois.
+
+- `brand-gold` como letra, borda ou foco vira latão no claro; como fundo, continua dourado.
+- `brand-marquee`: mantém o cabeçalho azul no claro. `brand-paper`: devolve o papel aos painéis abertos de dentro dele.
+- `brand-hero`: no claro, a foto da home fica emoldurada ao lado do texto; aceita qualquer foto 16:9. `brand-band`: topo azul perfurado das páginas de detalhe. `brand-over-photo`: título e botões claros sobre a foto escurecida de filme, série e artista, a partir de 768 px. `brand-arrow`: seta redonda dos carrosséis.
+- Foco do teclado: contorno de 2px, já aplicado a tudo no claro por `src/matine.css`.
+- `light:` aplica uma classe só no claro. Use quando trocar o valor do token não resolver.
 
 ### Cores semânticas
 
@@ -83,11 +98,11 @@ Use a escala Tailwind de 4 px como base. Os valores mais recorrentes são:
 
 | Elemento                  | Raio                                              | Borda                 | Fundo                                |
 | ------------------------- | ------------------------------------------------- | --------------------- | ------------------------------------ |
-| Header e painel principal | `rounded-2xl` a `rounded-3xl` (16–24 px)          | `border-[#151b28]`    | `#06080D`                            |
-| Cartão lateral            | `rounded-3xl`                                     | `border-[#151b28]`    | `#06080D`                            |
-| Campo e bloco interno     | `rounded-xl` ou `rounded-2xl`                     | `border-[#222]`       | `#090D18` / `brand-card`             |
-| Poster                    | `rounded-md` ou `rounded-lg`                      | `border-[#222]`       | `brand-card`                         |
-| Popover / menu            | `rounded-xl`                                      | `border-[#222]`       | `#0A0F1E` (pode ter `backdrop-blur`) |
+| Header e painel principal | `rounded-2xl` a `rounded-3xl` (16–24 px)          | `border-brand-line-navy`    | `brand-panel`                            |
+| Cartão lateral            | `rounded-3xl`                                     | `border-brand-line-navy`    | `brand-panel`                            |
+| Campo e bloco interno     | `rounded-xl` ou `rounded-2xl`                     | `border-brand-line`       | `brand-field` / `brand-card`             |
+| Poster                    | `rounded-md` ou `rounded-lg`                      | `border-brand-line`       | `brand-card`                         |
+| Popover / menu            | `rounded-xl`                                      | `border-brand-line`       | `#0A0F1E` (pode ter `backdrop-blur`) |
 | Pill / badge / contador   | `rounded-full`                                    | dourado com opacidade | dourado com opacidade baixa          |
 | Botão de ação principal   | `rounded-lg` a `rounded-2xl`, conforme o contexto | sem borda necessária  | `brand-gold`                         |
 
@@ -106,7 +121,7 @@ Sombras são sutis e reservadas a elementos realmente elevados: header, modais, 
 
 ### Painéis e seções
 
-O painel principal é a unidade estrutural: fundo `#06080D`, borda `#151B28`, raio grande e padding responsivo. Seções internas normalmente usam título em dourado/caixa alta, divisor em `white/10` e conteúdo com contraste mais baixo.
+O painel principal é a unidade estrutural: fundo `brand-panel`, borda `brand-line-navy`, raio grande e padding responsivo. Seções internas normalmente usam título em dourado/caixa alta, divisor em `brand-ink/10` e conteúdo com contraste mais baixo.
 
 ### Botões
 
@@ -118,7 +133,7 @@ O painel principal é a unidade estrutural: fundo `#06080D`, borda `#151B28`, ra
 
 ### Inputs e formulários
 
-- Campo: `bg-[#090d18]` ou `brand-card`, borda `#222`, raio 16 px/`rounded-2xl`, `px-4 py-3`.
+- Campo: `bg-brand-field` ou `brand-card`, borda `brand-line`, raio 16 px/`rounded-2xl`, `px-4 py-3`.
 - Foco: `focus:border-brand-gold` ou `focus:ring-brand-gold`; nunca deixe o foco invisível.
 - Rótulo: `text-xs`, caixa alta, `tracking-[0.25em]`, cor atenuada.
 - Erro: bloco com borda e fundo vermelhos translúcidos; escreva uma mensagem objetiva.
@@ -161,7 +176,7 @@ O poster é o protagonista. Na interação, use escala lenta e pequena (`group-h
 ## 10. Receita para novas telas
 
 1. Comece com `min-h-screen bg-brand-bg text-brand-text` e use o shell existente quando a tela pertencer à área autenticada.
-2. Envolva o conteúdo em um painel padrão (`rounded-3xl border border-[#151b28] bg-[#06080d]`) e aplique o padding responsivo do sistema.
+2. Envolva o conteúdo em um painel padrão (`rounded-3xl border border-brand-line-navy bg-brand-panel`) e aplique o padding responsivo do sistema.
 3. Defina hierarquia: título/ação principal, metadados atenuados, separadores discretos e cards internos somente quando agrupamento for necessário.
 4. Use dourado para a ação ou estado mais importante da área, não para todos os controles.
 5. Implemente primeiro a versão móvel, depois grade/colunas nos breakpoints já usados pelo projeto.
@@ -171,7 +186,7 @@ O poster é o protagonista. Na interação, use escala lenta e pequena (`group-h
 ## 11. Consistência de implementação
 
 - Prefira tokens semânticos como `bg-brand-bg`, `text-brand-gold` e `text-brand-text-muted`.
-- Valores hexadecimais existentes (`#06080D`, `#151B28`, `#222`) representam superfícies estruturais já consolidadas. Reuse-os quando o token ainda não existir; não introduza quase-duplicatas.
+- Superfícies e linhas usam os tokens `brand-*`; não introduza hexadecimais nem quase-duplicatas.
 - Não reutilize estilos legados de `src/App.css` como base de componentes novos: esse arquivo contém resíduos do template inicial do Vite. As decisões ativas estão em `src/index.css` e nas classes dos componentes.
 - Ao notar um padrão repetido em três ou mais lugares, considere promover o valor a token/utilitário antes de espalhar novas classes arbitrárias.
 - Este documento descreve o sistema atual. Ao alterar deliberadamente a identidade visual, atualize este arquivo na mesma mudança.

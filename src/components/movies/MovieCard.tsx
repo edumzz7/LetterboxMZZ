@@ -239,14 +239,14 @@ export default function MovieCard({
     <div
       className={clsx(
         layout === "grid"
-          ? "group/card relative flex flex-row gap-3 rounded-2xl border border-[#151b28] bg-[#06080d] p-2 md:flex-col md:gap-3 md:rounded-none md:border-0 md:bg-transparent md:p-0"
+          ? "group/card relative flex flex-row gap-3 rounded-2xl border border-brand-line-navy bg-brand-panel p-2 md:flex-col md:gap-3 md:rounded-none md:border-0 md:bg-transparent md:p-0"
           : "flex flex-col gap-3 group/card min-w-40 md:min-w-50 snap-center",
         isPending && "opacity-90",
       )}
     >
       <div
         onClick={handleLegacyCardClick}
-        className="static h-32 w-20 shrink-0 overflow-hidden rounded-md border border-[#222] bg-brand-card transition-all hover:border-brand-gold-alt hover:shadow-[0_0_15px_rgba(212,175,55,0.15)] group cursor-pointer md:relative md:h-auto md:w-full md:aspect-2/3"
+        className="static h-32 w-20 shrink-0 overflow-hidden rounded-md border border-brand-line bg-brand-card transition-all hover:border-brand-gold-alt hover:shadow-[0_0_15px_rgb(var(--brand-glow)/0.15)] group cursor-pointer md:relative md:h-auto md:w-full md:aspect-2/3"
       >
         <CardLink href={detailHref}>
           <TmdbImage
@@ -262,7 +262,7 @@ export default function MovieCard({
             }}
           />
           <div className="hidden absolute inset-0 w-full h-full flex-col items-center justify-center p-4 text-center bg-brand-card">
-            <Film size={24} className="text-[#333] mb-2" />
+            <Film size={24} className="text-brand-faint mb-2" />
             <span className="text-xs text-brand-text-muted">
               {movie.titulo}
             </span>
@@ -274,7 +274,8 @@ export default function MovieCard({
             <DropdownMenu.Trigger asChild>
               <button
                 type="button"
-                className="p-1.5 rounded-full bg-brand-bg/80 backdrop-blur-sm border border-[#333]/50 text-brand-text-muted hover:text-brand-text hover:bg-brand-bg hover:border-brand-gold/50 transition-all outline-none"
+                aria-label={`Opções de ${movie.titulo}`}
+                className="p-1.5 rounded-full bg-brand-bg/80 backdrop-blur-sm border border-brand-line-strong/50 text-brand-text-muted hover:text-brand-text hover:bg-brand-bg hover:border-brand-gold/50 transition-all outline-none"
                 onClick={(e) => e.stopPropagation()}
               >
                 <MoreVertical size={14} />
@@ -286,7 +287,7 @@ export default function MovieCard({
                 align="end"
                 onClick={(e) => e.stopPropagation()}
                 onPointerDown={(e) => e.stopPropagation()}
-                className="min-w-45 bg-brand-card/95 backdrop-blur-md border border-[#222] rounded-xl p-1.5 shadow-xl shadow-black/50 z-20 animate-in fade-in zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=closed]:zoom-out-95"
+                className="min-w-45 bg-brand-card/95 backdrop-blur-md border border-brand-line rounded-xl p-1.5 shadow-xl shadow-black/50 z-20 animate-in fade-in zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=closed]:zoom-out-95"
               >
                 <DropdownMenu.Item
                   onSelect={(e) => {
@@ -333,7 +334,7 @@ export default function MovieCard({
 
                 {canEdit && (
                   <>
-                    <DropdownMenu.Separator className="h-px bg-[#222] my-1" />
+                    <DropdownMenu.Separator className="h-px bg-brand-line my-1" />
                     <DropdownMenu.Item
                       onSelect={handleDelete}
                       className="flex items-center gap-2 px-2 py-2 text-xs text-red-400 rounded-md cursor-pointer outline-none hover:bg-red-500/10 hover:text-red-500 transition-colors focus:bg-red-500/10 focus:text-red-500"
@@ -388,7 +389,7 @@ export default function MovieCard({
               Onde assistir?
             </button>
             {showProviders ? (
-              <div className="absolute left-0 top-[110%] z-20 min-w-45 border border-[#222] rounded-md bg-brand-card p-2">
+              <div className="absolute left-0 top-[110%] z-20 min-w-45 border border-brand-line rounded-md bg-brand-card p-2">
                 {providersLoading ? (
                   <div className="flex items-center gap-2 text-xs text-brand-text-muted">
                     <Loader2 size={12} className="animate-spin" /> Carregando...

@@ -69,7 +69,7 @@ export default function AllAchievements() {
         </div>
 
         {showSecretTooltip && (
-          <div className="absolute bottom-full mb-2.5 left-1/2 -translate-x-1/2 z-50 w-44 p-2.5 rounded-xl border border-purple-500/20 bg-black/95 backdrop-blur-md text-center shadow-2xl animate-in fade-in zoom-in-95 duration-100 pointer-events-none">
+          <div className="absolute bottom-full mb-2.5 left-1/2 -translate-x-1/2 z-50 w-44 p-2.5 rounded-xl border border-purple-500/20 bg-brand-well/95 backdrop-blur-md text-center shadow-2xl animate-in fade-in zoom-in-95 duration-100 pointer-events-none">
             <p className="text-[11px] font-semibold uppercase tracking-wider text-purple-400">
               ???
             </p>
@@ -80,7 +80,7 @@ export default function AllAchievements() {
               Secreta
             </span>
             {/* Arrow */}
-            <div className="absolute top-full left-1/2 -translate-x-1/2 -mt-px border-[5px] border-transparent border-t-black/95" />
+            <div className="absolute top-full left-1/2 -translate-x-1/2 -mt-px border-[5px] border-transparent border-t-brand-well/95" />
           </div>
         )}
       </div>

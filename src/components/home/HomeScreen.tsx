@@ -62,7 +62,7 @@ function HomeCard({ item }: { item: TMDBHomeMedia }) {
       className="group relative z-0 flex w-30.75 shrink-0 cursor-pointer flex-col gap-2 text-left transition hover:z-10 sm:w-35.25"
       aria-label={`Abrir ${title}`}
     >
-      <div className="relative aspect-2/3 rounded-xl border border-[#222] bg-black shadow-lg transition duration-300 group-hover:-translate-y-1 group-hover:border-brand-gold/70 group-hover:shadow-brand-gold/10">
+      <div className="relative aspect-2/3 rounded-xl border border-brand-line bg-brand-well shadow-lg transition duration-300 group-hover:-translate-y-1 group-hover:border-brand-gold/70 group-hover:shadow-brand-gold/10">
         <div className="absolute inset-px overflow-hidden rounded-[11px]">
           {item.poster_path ? (
             <TmdbImage
@@ -192,7 +192,7 @@ function MediaCarousel({ items }: { items: TMDBHomeMedia[] }) {
           type="button"
           onClick={() => scrollByPage(-1)}
           aria-label="Ver capas anteriores"
-          className="absolute inset-y-0 left-0 z-10 w-9 border-r border-white/10 bg-black/45 text-brand-text opacity-70 backdrop-blur-sm transition hover:opacity-100 hover:text-brand-gold"
+          className="brand-arrow absolute inset-y-0 left-0 z-10 w-9 border-r border-brand-ink/10 bg-brand-well/45 text-brand-text opacity-70 backdrop-blur-sm transition hover:opacity-100 hover:text-brand-gold"
         >
           <ChevronLeft size={20} className="mx-auto" />
         </button>
@@ -202,7 +202,7 @@ function MediaCarousel({ items }: { items: TMDBHomeMedia[] }) {
           type="button"
           onClick={() => scrollByPage(1)}
           aria-label="Ver mais capas"
-          className="absolute inset-y-0 right-0 z-10 w-9 border-l border-white/10 bg-black/45 text-brand-text opacity-70 backdrop-blur-sm transition hover:opacity-100 hover:text-brand-gold"
+          className="brand-arrow absolute inset-y-0 right-0 z-10 w-9 border-l border-brand-ink/10 bg-brand-well/45 text-brand-text opacity-70 backdrop-blur-sm transition hover:opacity-100 hover:text-brand-gold"
         >
           <ChevronRight size={20} className="mx-auto" />
         </button>
@@ -268,7 +268,7 @@ function Collection({
           </div>
         )
       ) : (
-        <div className="rounded-2xl border border-[#151515] bg-black/20 px-5 py-6 text-xs font-light text-brand-text-muted">
+        <div className="rounded-2xl border border-brand-line-soft bg-brand-well/20 px-5 py-6 text-xs font-light text-brand-text-muted">
           {emptyMessage}
         </div>
       )}
@@ -418,7 +418,7 @@ export default function HomeScreen({
 
   return (
     <div className="space-y-12 animate-in fade-in duration-500">
-      <div className="border-b border-[#151515] pb-6">
+      <div className="border-b border-brand-line-soft pb-6">
         <p className="text-xs uppercase tracking-[0.24em] text-brand-gold-alt">
           CineRats
         </p>

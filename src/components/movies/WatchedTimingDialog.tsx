@@ -40,7 +40,7 @@ export default function WatchedTimingDialog({
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-40 bg-black/80 backdrop-blur-sm" />
-        <Dialog.Content className="fixed left-[50%] top-[50%] z-50 w-[92vw] max-w-sm translate-x-[-50%] translate-y-[-50%] rounded-xl border border-[#222] bg-brand-bg p-6 shadow-lg">
+        <Dialog.Content className="fixed left-[50%] top-[50%] z-50 w-[92vw] max-w-sm translate-x-[-50%] translate-y-[-50%] rounded-xl border border-brand-line bg-brand-bg p-6 shadow-lg">
           <div className="flex flex-col gap-2 text-center">
             <Dialog.Title className="flex items-center justify-center gap-2 text-lg font-light tracking-wider text-brand-gold">
               <Clock3 size={18} />{" "}
@@ -69,7 +69,7 @@ export default function WatchedTimingDialog({
               type="button"
               disabled={isPending}
               onClick={() => void handleConfirm(true)}
-              className="rounded-xl border border-[#333] bg-black/30 px-4 py-3 text-xs font-semibold uppercase tracking-widest text-brand-text transition hover:border-brand-gold/50 hover:text-brand-gold disabled:pointer-events-none disabled:opacity-50"
+              className="rounded-xl border border-brand-line-strong bg-brand-well/30 px-4 py-3 text-xs font-semibold uppercase tracking-widest text-brand-text transition hover:border-brand-gold/50 hover:text-brand-gold disabled:pointer-events-none disabled:opacity-50"
             >
               Visto há mais tempo (Sem pontos)
             </button>

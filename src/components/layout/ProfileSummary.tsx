@@ -20,11 +20,11 @@ export default function ProfileSummary({
     useFavorites(currentUserId);
 
   return (
-    <section className="rounded-3xl border border-[#151b28] bg-[#06080d] p-5 shadow-[0_16px_40px_rgba(0,0,0,0.24)]">
+    <section className="rounded-3xl border border-brand-line-navy bg-brand-panel p-5 shadow-[0_16px_40px_rgb(var(--brand-shade)/0.24)]">
       <div className="flex items-center gap-4">
         <AvatarDisplay
           avatarId={user.avatar_id}
-          className="h-20 w-20 shrink-0 rounded-full border-[3px] border-brand-gold shadow-[0_0_28px_rgba(212,175,55,0.16)]"
+          className="h-20 w-20 shrink-0 rounded-full border-[3px] border-brand-gold shadow-[0_0_28px_rgb(var(--brand-glow)/0.16)]"
           emojiClassName="text-4xl"
         />
         <div className="min-w-0 flex-1 text-left">
@@ -70,7 +70,7 @@ export default function ProfileSummary({
         <Link
           href={ownProfileHref}
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="mt-5 flex w-full items-center justify-center gap-1 border-t border-white/10 pt-4 text-[10px] uppercase tracking-[0.14em] text-brand-gold-alt hover:text-brand-gold"
+          className="mt-5 flex w-full items-center justify-center gap-1 border-t border-brand-ink/10 pt-4 text-[10px] uppercase tracking-[0.14em] text-brand-gold-alt hover:text-brand-gold"
         >
           Voltar ao meu perfil <ChevronRight size={13} />
         </Link>

@@ -25,8 +25,8 @@ export default function RequestPasswordResetScreen({
 
   return (
     <div className="min-h-screen bg-brand-bg text-brand-text flex items-center justify-center px-4 py-10">
-      <div className="w-full max-w-5xl grid lg:grid-cols-[1.15fr_0.85fr] border border-[#171717] rounded-[28px] overflow-hidden bg-[radial-gradient(circle_at_top_left,rgba(212,175,55,0.08),transparent_35%),linear-gradient(135deg,rgba(10,15,30,0.92),rgba(0,0,0,0.98))] shadow-[0_30px_80px_rgba(0,0,0,0.55)]">
-        <section className="p-8 md:p-12 lg:p-14 border-b lg:border-b-0 lg:border-r border-[#171717] flex flex-col justify-between gap-10">
+      <div className="w-full max-w-5xl grid lg:grid-cols-[1.15fr_0.85fr] border border-brand-line-soft rounded-[28px] overflow-hidden bg-brand-auth shadow-[0_30px_80px_rgb(var(--brand-shade)/0.55)]">
+        <section className="p-8 md:p-12 lg:p-14 border-b lg:border-b-0 lg:border-r border-brand-line-soft flex flex-col justify-between gap-10">
           <div className="space-y-6">
             <div className="inline-flex items-center gap-3 text-brand-gold uppercase tracking-[0.35em] text-xs">
               <Film size={16} />
@@ -45,13 +45,13 @@ export default function RequestPasswordResetScreen({
           </div>
 
           <div className="grid sm:grid-cols-3 gap-3 text-xs uppercase tracking-[0.22em]">
-            <div className="border border-[#1c1c1c] rounded-2xl p-4 bg-black/30">
+            <div className="border border-brand-line rounded-2xl p-4 bg-brand-well/30">
               Código enviado por email
             </div>
-            <div className="border border-[#1c1c1c] rounded-2xl p-4 bg-black/30">
+            <div className="border border-brand-line rounded-2xl p-4 bg-brand-well/30">
               Acesso rápido
             </div>
-            <div className="border border-[#1c1c1c] rounded-2xl p-4 bg-black/30">
+            <div className="border border-brand-line rounded-2xl p-4 bg-brand-well/30">
               Seguro e simples
             </div>
           </div>
@@ -60,9 +60,9 @@ export default function RequestPasswordResetScreen({
         <section className="p-8 md:p-12 flex flex-col justify-center">
           <div className="flex justify-center mb-10">
             <img
-              src="/logo-cn.png"
+              src="/logo-cn.webp"
               alt="CineRats Logo"
-              className="w-32 sm:w-40 drop-shadow-2xl opacity-90 hover:opacity-100 hover:scale-105 transition-all duration-300"
+              className="w-32 sm:w-40 light:rounded-3xl drop-shadow-2xl opacity-90 hover:opacity-100 hover:scale-105 transition-all duration-300"
             />
           </div>
 
@@ -88,7 +88,7 @@ export default function RequestPasswordResetScreen({
                   >
                     E-mail
                   </label>
-                  <div className="flex items-center gap-3 border border-[#222] rounded-2xl px-4 py-3 bg-[#090d18]">
+                  <div className="flex items-center gap-3 border border-brand-line rounded-2xl px-4 py-3 bg-brand-field">
                     <Mail size={16} className="text-brand-gold-alt shrink-0" />
                     <input
                       id="email"

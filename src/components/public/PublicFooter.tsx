@@ -1,4 +1,5 @@
 import { Link } from "wouter";
+import ThemeSelect from "../ui/ThemeSelect";
 
 const FOOTER_LINKS = [
   ["Qual é a proposta?", "/proposta"],
@@ -10,7 +11,7 @@ const FOOTER_LINKS = [
 
 export default function PublicFooter() {
   return (
-    <footer className="mt-12 border-t border-[#151b28] bg-[#06080d] px-4 py-9 text-sm text-brand-text-muted">
+    <footer className="mt-12 border-t border-brand-line-navy bg-brand-panel px-4 py-9 text-sm text-brand-text-muted">
       <div className="mx-auto flex max-w-[1700px] flex-col justify-between gap-6 lg:flex-row lg:items-center">
         <div>
           <p className="text-brand-text">CineRats</p>
@@ -35,6 +36,7 @@ export default function PublicFooter() {
             Instagram
           </a>
         </div>
+        <ThemeSelect />
       </div>
     </footer>
   );

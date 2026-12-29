@@ -133,10 +133,10 @@ function SidebarMediaItem({
   return (
     <Dialog.Root open={expanded} onOpenChange={setExpanded}>
       <Dialog.Trigger asChild>
-        <div className="flex flex-col gap-2 bg-black/15 border border-[#171717] hover:border-[#333] transition-all rounded-xl p-2 cursor-pointer group">
+        <div className="flex flex-col gap-2 bg-brand-well/15 border border-brand-line-soft hover:border-brand-line-strong transition-all rounded-xl p-2 cursor-pointer group">
           <div className="flex items-center gap-2.5">
             {/* Poster: 10% larger, with resolution selected for the display density. */}
-            <div className="relative w-[35.2px] aspect-2/3 rounded-md overflow-hidden border border-[#222] shrink-0 bg-brand-card">
+            <div className="relative w-[35.2px] aspect-2/3 rounded-md overflow-hidden border border-brand-line shrink-0 bg-brand-card">
               {item.coverUrl ? (
                 <TmdbImage
                   src={item.coverUrl}
@@ -147,7 +147,7 @@ function SidebarMediaItem({
                 />
               ) : (
                 <div className="w-full h-full flex items-center justify-center">
-                  <Film size={12} className="text-[#333]" />
+                  <Film size={12} className="text-brand-faint" />
                 </div>
               )}
             </div>
@@ -170,7 +170,7 @@ function SidebarMediaItem({
                     addMovieMutation.isPending ||
                     addSeriesMutation.isPending
                   }
-                  className="text-brand-gold-alt hover:text-brand-gold hover:scale-125 hover:bg-white/10 p-1 rounded-full transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="text-brand-gold-alt hover:text-brand-gold hover:scale-125 hover:bg-brand-ink/10 p-1 rounded-full transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                   title="Adicionar à watchlist"
                 >
                   <Plus size={14} />
@@ -183,12 +183,12 @@ function SidebarMediaItem({
 
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 bg-black/80 backdrop-blur-sm z-60" />
-        <Dialog.Content className="fixed left-[50%] top-[50%] z-70 w-[90vw] max-w-sm translate-x-[-50%] translate-y-[-50%] border border-[#222] bg-[#111] p-5 shadow-2xl rounded-xl">
+        <Dialog.Content className="fixed left-[50%] top-[50%] z-70 w-[90vw] max-w-sm translate-x-[-50%] translate-y-[-50%] border border-brand-line bg-brand-inner p-5 shadow-2xl rounded-xl">
           <div className="flex gap-4">
             <Link
               href={detailsHref}
               onClick={() => setExpanded(false)}
-              className="relative block w-24 aspect-2/3 shrink-0 self-start rounded overflow-hidden border border-[#222] bg-black cursor-pointer transition-colors hover:border-brand-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
+              className="relative block w-24 aspect-2/3 shrink-0 self-start rounded overflow-hidden border border-brand-line bg-brand-well cursor-pointer transition-colors hover:border-brand-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
               aria-label={`Abrir página de ${item.title}`}
             >
               {item.coverUrl ? (
@@ -201,7 +201,7 @@ function SidebarMediaItem({
                 />
               ) : (
                 <div className="w-full h-full flex items-center justify-center">
-                  <Film size={24} className="text-[#333]" />
+                  <Film size={24} className="text-brand-faint" />
                 </div>
               )}
             </Link>
@@ -234,7 +234,7 @@ function SidebarMediaItem({
               </button>
             </div>
           </div>
-          <div className="mt-4 pt-4 border-t border-[#222]">
+          <div className="mt-4 pt-4 border-t border-brand-line">
             <h4 className="text-[10px] uppercase tracking-widest text-brand-text-muted mb-2">
               Sinopse
             </h4>
@@ -326,10 +326,10 @@ export default function UserSidebar({
 
   return (
     <>
-      <aside className="w-full min-w-0 rounded-3xl border border-[#151b28] bg-[#06080d] p-3 shadow-[0_16px_40px_rgba(0,0,0,0.2)]">
+      <aside className="w-full min-w-0 rounded-3xl border border-brand-line-navy bg-brand-panel p-3 shadow-[0_16px_40px_rgb(var(--brand-shade)/0.2)]">
         {section === "ranking" && (
           <>
-            <div className="flex items-center justify-between gap-3 border-b border-[#171717] pb-3">
+            <div className="flex items-center justify-between gap-3 border-b border-brand-line-soft pb-3">
               <div>
                 <p className="text-xs uppercase tracking-[0.25em] text-brand-text-muted">
                   Ranking
@@ -348,15 +348,15 @@ export default function UserSidebar({
                   onBlur={() =>
                     setTimeout(() => setIsSearchFocused(false), 200)
                   }
-                  className="w-full bg-black/40 border border-[#222] rounded-lg px-2.5 py-1.5 pr-6 text-xs text-brand-text placeholder-brand-text-muted focus:outline-none focus:border-brand-gold transition-colors"
+                  className="w-full bg-brand-well/40 border border-brand-line rounded-lg px-2.5 py-1.5 pr-6 text-xs text-brand-text placeholder-brand-text-muted focus:outline-none focus:border-brand-gold transition-colors"
                 />
                 {isSearchFocused && searchResults.length > 0 && (
-                  <div className="absolute top-full -left-10 -right-2.5 sm:left-auto sm:right-0 mt-1 bg-[#0a0a0a] border border-[#222] rounded-lg shadow-xl z-50 overflow-hidden min-w-50 max-h-75 overflow-y-auto">
+                  <div className="absolute top-full -left-10 -right-2.5 sm:left-auto sm:right-0 mt-1 bg-brand-inner border border-brand-line rounded-lg shadow-xl z-50 overflow-hidden min-w-50 max-h-75 overflow-y-auto">
                     {searchResults.map((u) => (
                       <Link
                         key={u.id}
                         href={`/${u.username}`}
-                        className="w-full text-left px-2.5 py-2 hover:bg-[#151515] text-brand-text transition-colors flex items-center gap-2"
+                        className="w-full text-left px-2.5 py-2 hover:bg-brand-chip text-brand-text transition-colors flex items-center gap-2"
                         onClick={(e) => {
                           // Plain clicks keep the caller's navigation; modified clicks open a new tab.
                           e.preventDefault();
@@ -384,14 +384,14 @@ export default function UserSidebar({
                 {isSearchFocused &&
                   searchQuery.trim() &&
                   searchResults.length === 0 && (
-                    <div className="absolute top-full -left-10 -right-2.5 sm:left-auto sm:right-0 mt-1 bg-[#0a0a0a] border border-[#222] rounded-lg shadow-xl z-50 p-2 text-xs text-center text-brand-text-muted min-w-50">
+                    <div className="absolute top-full -left-10 -right-2.5 sm:left-auto sm:right-0 mt-1 bg-brand-inner border border-brand-line rounded-lg shadow-xl z-50 p-2 text-xs text-center text-brand-text-muted min-w-50">
                       Nenhum resultado
                     </div>
                   )}
               </div>
             </div>
 
-            <div className="mt-3 flex rounded-xl border border-[#171717] bg-[#0a0a0a] p-1">
+            <div className="mt-3 flex rounded-xl border border-brand-line-soft bg-brand-inner p-1">
               <button
                 type="button"
                 onClick={() => setRankingMode("geral")}
@@ -406,7 +406,7 @@ export default function UserSidebar({
                 {rankingMode === "geral" && (
                   <motion.span
                     layoutId="ranking-mode-indicator"
-                    className="absolute inset-0 rounded-lg bg-[#151515]"
+                    className="absolute inset-0 rounded-lg bg-brand-chip"
                     transition={{ type: "spring", stiffness: 500, damping: 35 }}
                   />
                 )}
@@ -426,7 +426,7 @@ export default function UserSidebar({
                 {rankingMode === "amigos" && (
                   <motion.span
                     layoutId="ranking-mode-indicator"
-                    className="absolute inset-0 rounded-lg bg-[#151515]"
+                    className="absolute inset-0 rounded-lg bg-brand-chip"
                     transition={{ type: "spring", stiffness: 500, damping: 35 }}
                   />
                 )}
@@ -450,7 +450,7 @@ export default function UserSidebar({
                         : "border-slate-400/40",
                       isSelected
                         ? "bg-brand-gold/10"
-                        : "bg-black/25 hover:border-[#656565]",
+                        : "bg-brand-well/25 hover:border-brand-line-hover",
                     )}
                   >
                     <Link
@@ -483,7 +483,7 @@ export default function UserSidebar({
                               "w-8 h-8 rounded-full border flex items-center justify-center shrink-0",
                               isSelected
                                 ? "border-brand-gold text-brand-gold"
-                                : "border-[#252525] text-brand-gold-alt",
+                                : "border-brand-line text-brand-gold-alt",
                             )}
                           >
                             <AvatarDisplay
@@ -503,14 +503,16 @@ export default function UserSidebar({
                       <button
                         type="button"
                         onClick={() => toggleFavorite(user.id)}
-                        className="absolute bottom-2.5 right-2.5 p-1 hover:bg-white/5 rounded-full transition-colors shrink-0"
+                        aria-label={`Favoritar ${user.display_name || user.username}`}
+                        aria-pressed={isUserFavorited(user.id)}
+                        className="absolute bottom-2.5 right-2.5 p-1 hover:bg-brand-ink/5 rounded-full transition-colors shrink-0"
                       >
                         <Star
                           size={16}
                           className={clsx(
                             isUserFavorited(user.id)
                               ? "fill-brand-gold text-brand-gold"
-                              : "text-brand-text-muted hover:text-white",
+                              : "text-brand-text-muted hover:text-brand-ink",
                           )}
                         />
                       </button>
@@ -520,7 +522,7 @@ export default function UserSidebar({
               })}
 
               {!currentUserInTop5 && currentUserItem && (
-                <div className="mt-2 pt-2 border-t border-[#171717]">
+                <div className="mt-2 pt-2 border-t border-brand-line-soft">
                   <p className="text-[10px] uppercase tracking-[0.2em] text-brand-text-muted mb-1.5 px-2">
                     Sua Posição
                   </p>
@@ -535,7 +537,7 @@ export default function UserSidebar({
                       "block w-full rounded-xl border px-2.5 py-1.5 text-left transition",
                       selectedUserId === currentUserId
                         ? "bg-brand-gold/10 border-slate-400/40"
-                        : "bg-black/25 border-slate-400/40 hover:border-[#656565]",
+                        : "bg-brand-well/25 border-slate-400/40 hover:border-brand-line-hover",
                     )}
                   >
                     <div className="flex items-center justify-between gap-2 text-xs uppercase tracking-[0.12em]">
@@ -553,7 +555,7 @@ export default function UserSidebar({
                           "w-8 h-8 rounded-full border flex items-center justify-center shrink-0",
                           selectedUserId === currentUserId
                             ? "border-brand-gold text-brand-gold"
-                            : "border-[#252525] text-brand-gold-alt",
+                            : "border-brand-line text-brand-gold-alt",
                         )}
                       >
                         <AvatarDisplay
@@ -609,7 +611,7 @@ export default function UserSidebar({
               </button>
 
               {isArtistsOpen && (
-                <div className="mt-2.5 rounded-xl border border-[#171717] bg-brand-card px-2 py-2 animate-in fade-in duration-200">
+                <div className="mt-2.5 rounded-xl border border-brand-line-soft bg-brand-card px-2 py-2 animate-in fade-in duration-200">
                   <FavoritePeopleList
                     userId={currentUserId}
                     variant="compact"
@@ -619,7 +621,7 @@ export default function UserSidebar({
               )}
             </div>
 
-            <div className="mt-4 pt-3 border-t border-[#171717]">
+            <div className="mt-4 pt-3 border-t border-brand-line-soft">
               <button
                 type="button"
                 onClick={() => setIsUpcomingOpen((prev) => !prev)}
@@ -647,7 +649,7 @@ export default function UserSidebar({
 
               {isUpcomingOpen && (
                 <div className="mt-2.5 flex flex-col gap-2 transition-all animate-in fade-in duration-200">
-                  <div className="flex rounded-xl border border-[#171717] bg-brand-card p-1 mb-2">
+                  <div className="flex rounded-xl border border-brand-line-soft bg-brand-card p-1 mb-2">
                     <button
                       type="button"
                       onClick={() => setUpcomingTab("filmes")}
@@ -662,7 +664,7 @@ export default function UserSidebar({
                       {upcomingTab === "filmes" && (
                         <motion.span
                           layoutId="upcoming-type-indicator"
-                          className="absolute inset-0 rounded-lg bg-[#151515]"
+                          className="absolute inset-0 rounded-lg bg-brand-chip"
                           transition={{
                             type: "spring",
                             stiffness: 500,
@@ -686,7 +688,7 @@ export default function UserSidebar({
                       {upcomingTab === "series" && (
                         <motion.span
                           layoutId="upcoming-type-indicator"
-                          className="absolute inset-0 rounded-lg bg-[#151515]"
+                          className="absolute inset-0 rounded-lg bg-brand-chip"
                           transition={{
                             type: "spring",
                             stiffness: 500,
@@ -707,7 +709,7 @@ export default function UserSidebar({
                       {[0, 1, 2].map((item) => (
                         <div
                           key={item}
-                          className="flex items-center gap-3 rounded-xl border border-white/5 p-2"
+                          className="flex items-center gap-3 rounded-xl border border-brand-ink/5 p-2"
                         >
                           <Skeleton className="h-12 w-9 shrink-0 rounded" />
                           <div className="flex-1 space-y-2">

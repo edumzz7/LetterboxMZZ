@@ -11,7 +11,7 @@ export default function LatestUpdatesSection() {
   if (recentUpdates.length === 0) return null;
 
   return (
-    <section className="rounded-3xl border border-[#151b28] bg-[#06080d] p-5">
+    <section className="rounded-3xl border border-brand-line-navy bg-brand-panel p-5">
       <h2 className="text-center text-xs font-semibold uppercase tracking-[0.18em] text-brand-gold">
         Últimas atualizações
       </h2>

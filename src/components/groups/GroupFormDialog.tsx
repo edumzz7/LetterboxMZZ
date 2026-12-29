@@ -65,7 +65,7 @@ export default function GroupFormDialog({
     <Dialog.Root open={open} onOpenChange={handleOpenChange}>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-40 bg-black/80 backdrop-blur-sm" />
-        <Dialog.Content className="fixed left-[50%] top-[50%] z-50 w-[92vw] max-w-md translate-x-[-50%] translate-y-[-50%] rounded-2xl border border-[#151b28] bg-[#06080d] p-6 shadow-[0_18px_60px_rgba(0,0,0,0.55)]">
+        <Dialog.Content className="fixed left-[50%] top-[50%] z-50 w-[92vw] max-w-md translate-x-[-50%] translate-y-[-50%] rounded-2xl border border-brand-line-navy bg-brand-panel p-6 shadow-[0_18px_60px_rgb(var(--brand-shade)/0.55)]">
           <div className="flex items-start justify-between gap-4">
             <div>
               <Dialog.Title className="flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.18em] text-brand-gold">
@@ -79,7 +79,7 @@ export default function GroupFormDialog({
             </div>
             <Dialog.Close
               aria-label="Fechar"
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-brand-text-muted transition hover:bg-white/5 hover:text-brand-gold"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-brand-text-muted transition hover:bg-brand-ink/5 hover:text-brand-gold"
             >
               <X size={16} />
             </Dialog.Close>
@@ -100,7 +100,7 @@ export default function GroupFormDialog({
                 required
                 autoFocus
                 placeholder="Ex.: Ratos de Cinema"
-                className="rounded-2xl border border-[#222] bg-[#090d18] px-4 py-3 text-sm text-brand-text placeholder:text-brand-text-muted/60 focus:border-brand-gold focus:outline-none"
+                className="rounded-2xl border border-brand-line bg-brand-field px-4 py-3 text-sm text-brand-text placeholder:text-brand-text-muted/60 focus:border-brand-gold focus:outline-none"
               />
             </label>
 
@@ -117,7 +117,7 @@ export default function GroupFormDialog({
                 maxLength={DESCRIPTION_MAX}
                 rows={3}
                 placeholder="Sobre o que é o grupo? (opcional)"
-                className="resize-none rounded-2xl border border-[#222] bg-[#090d18] px-4 py-3 text-sm leading-relaxed text-brand-text placeholder:text-brand-text-muted/60 focus:border-brand-gold focus:outline-none"
+                className="resize-none rounded-2xl border border-brand-line bg-brand-field px-4 py-3 text-sm leading-relaxed text-brand-text placeholder:text-brand-text-muted/60 focus:border-brand-gold focus:outline-none"
               />
             </label>
 

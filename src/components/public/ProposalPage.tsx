@@ -58,11 +58,11 @@ export default function ProposalPage() {
           </p>
         </div>
       </div>
-      <div className="mt-10 border-t border-[#151b28]">
+      <div className="mt-10 border-t border-brand-line-navy">
         {highlights.map(({ Icon, title, text }) => (
           <div
             key={title}
-            className="grid gap-3 border-b border-[#151b28] py-5 sm:grid-cols-[11rem_1fr] sm:items-start sm:gap-6"
+            className="grid gap-3 border-b border-brand-line-navy py-5 sm:grid-cols-[11rem_1fr] sm:items-start sm:gap-6"
           >
             <div className="flex items-center gap-3 text-brand-text">
               <Icon size={18} className="shrink-0 text-brand-gold" />

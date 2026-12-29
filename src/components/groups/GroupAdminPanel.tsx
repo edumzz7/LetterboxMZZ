@@ -22,7 +22,7 @@ function PendingRow({
   children: React.ReactNode;
 }) {
   return (
-    <li className="flex min-w-0 items-center gap-3 rounded-xl border border-[#222] bg-[#090d18] px-3 py-2">
+    <li className="flex min-w-0 items-center gap-3 rounded-xl border border-brand-line bg-brand-field px-3 py-2">
       <AvatarDisplay
         avatarId={item.user.avatarPath}
         className="h-8 w-8"
@@ -103,7 +103,7 @@ export default function GroupAdminPanel({
   return (
     <section
       aria-labelledby="group-admin-title"
-      className="rounded-2xl border border-[#151b28] bg-brand-card p-4 sm:p-5"
+      className="rounded-2xl border border-brand-line-navy bg-brand-card p-4 sm:p-5"
     >
       <h2
         id="group-admin-title"
@@ -162,7 +162,7 @@ export default function GroupAdminPanel({
         </p>
       )}
 
-      <div className="mt-5 border-t border-white/10 pt-4">
+      <div className="mt-5 border-t border-brand-ink/10 pt-4">
         <h3 className="text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-text-muted">
           Solicitações ({requests.length})
         </h3>
@@ -202,7 +202,7 @@ export default function GroupAdminPanel({
         )}
       </div>
 
-      <div className="mt-5 border-t border-white/10 pt-4">
+      <div className="mt-5 border-t border-brand-ink/10 pt-4">
         <h3 className="text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-text-muted">
           Convites enviados ({invites.length})
         </h3>

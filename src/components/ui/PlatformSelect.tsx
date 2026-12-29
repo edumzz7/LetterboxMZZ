@@ -44,7 +44,7 @@ export function PlatformSelect({
     >
       <Select.Trigger
         className={clsx(
-          "flex items-center justify-between w-full px-3 py-2 text-xs text-brand-text bg-brand-bg border border-[#222] rounded-md transition-all",
+          "flex items-center justify-between w-full px-3 py-2 text-xs text-brand-text bg-brand-bg border border-brand-line rounded-md transition-all",
           "hover:border-brand-gold-alt focus:outline-none focus:border-brand-gold",
           "data-placeholder:text-brand-text-muted",
         )}
@@ -60,7 +60,7 @@ export function PlatformSelect({
 
       <Select.Portal>
         <Select.Content
-          className="overflow-hidden bg-brand-card rounded-md border border-[#222] shadow-[0_10px_30px_rgba(0,0,0,0.8)] z-50"
+          className="overflow-hidden bg-brand-card rounded-md border border-brand-line shadow-[0_10px_30px_rgb(var(--brand-shade)/0.8)] z-50"
           position="popper"
           sideOffset={5}
         >
@@ -78,7 +78,7 @@ export function PlatformSelect({
                   className={clsx(
                     "text-xs leading-none rounded-[3px] flex items-center h-8 pr-8 pl-6 relative select-none outline-none",
                     "data-disabled:text-brand-text-muted data-disabled:pointer-events-none",
-                    "data-highlighted:bg-[#1a2235] data-highlighted:text-brand-gold",
+                    "data-highlighted:bg-brand-hover data-highlighted:text-brand-gold",
                   )}
                 >
                   <div className="absolute left-2 flex items-center justify-center">

@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant light ([data-theme="light"] &);
+
 @theme {
   --color-brand-bg: #000000;
   --color-brand-card: #0a0f1e;
@@ -9,7 +11,62 @@
   --color-brand-text: #e0e0e0;
   --color-brand-text-muted: #a0a0a0;
 
+  /* Superfícies, da mais funda para a mais elevada */
+  --color-brand-panel: #06080d;
+  --color-brand-field: #090d18;
+  --color-brand-inner: #111111;
+  --color-brand-raised: #111520;
+  --color-brand-chip: #151515;
+  --color-brand-active: #151b28;
+  --color-brand-hover: #1a2235;
+
+  /* Linhas */
+  --color-brand-line-soft: #151515;
+  --color-brand-line: #222222;
+  --color-brand-line-strong: #333333;
+  --color-brand-line-hover: #656565;
+  --color-brand-line-navy: #151b28;
+  --color-brand-line-navy-strong: #202632;
+
+  /* Ícones de espaço vazio e controles inativos */
+  --color-brand-faint: #333333;
+  --color-brand-idle: #444444;
+
+  /* Camadas translúcidas: well afunda, ink destaca. Sobre foto ou fundo de modal, use black/white. */
+  --color-brand-well: #000000;
+  --color-brand-ink: #ffffff;
+
+  /* Papéis separados do dourado e do amarelo, para o tema claro mudar um sem o outro */
+  --text-color-brand-gold: var(--color-brand-gold);
+  --text-color-brand-gold-alt: var(--color-brand-gold-alt);
+  --text-color-brand-bg: var(--color-brand-bg);
+  --border-color-brand-gold: var(--color-brand-gold);
+  --border-color-brand-gold-alt: var(--color-brand-gold-alt);
+  --ring-color-brand-gold: var(--color-brand-gold);
+  --outline-color-brand-gold: var(--color-brand-gold);
+  --text-color-yellow-400: var(--color-yellow-400);
+  --fill-yellow-400: var(--color-yellow-400);
+  --box-shadow-color-black: var(--color-black);
+
+  --background-image-brand-auth:
+    radial-gradient(circle at top left, rgba(212, 175, 55, 0.08), transparent 35%),
+    linear-gradient(135deg, rgba(10, 15, 30, 0.92), rgba(0, 0, 0, 0.98));
+  --background-image-brand-stage:
+    radial-gradient(circle at top right, rgba(212, 175, 55, 0.08), transparent 22%),
+    linear-gradient(180deg, rgba(9, 12, 18, 0.96), rgba(0, 0, 0, 0.98));
+  --background-image-brand-release: linear-gradient(
+    135deg,
+    rgba(212, 175, 55, 0.08),
+    rgba(6, 8, 13, 0.96) 38%
+  );
+
   --font-sans: "Inter", "Geist", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Canais RGB das sombras e brilhos, para uso com opacidade: rgb(var(--brand-shade)/0.5) */
+:root {
+  --brand-shade: 0 0 0;
+  --brand-glow: 212 175 55;
 }
 
 @layer base {
@@ -62,8 +119,8 @@
   input:-webkit-autofill:active {
     -webkit-text-fill-color: var(--color-brand-text);
     caret-color: var(--color-brand-text);
-    -webkit-box-shadow: 0 0 0px 1000px #090d18 inset;
-    box-shadow: 0 0 0px 1000px #090d18 inset;
+    -webkit-box-shadow: 0 0 0px 1000px var(--color-brand-field) inset;
+    box-shadow: 0 0 0px 1000px var(--color-brand-field) inset;
     transition: background-color 9999s ease-in-out 0s;
   }
 }

@@ -55,7 +55,7 @@ export default function OscarPredictionsSection({
             return (
               <li
                 key={id}
-                className="flex min-w-0 items-center gap-3 border-b border-white/10 py-2.5"
+                className="flex min-w-0 items-center gap-3 border-b border-brand-ink/10 py-2.5"
               >
                 <div className="flex h-14 w-10 shrink-0 items-center justify-center overflow-hidden rounded-sm bg-brand-card">
                   {pick?.poster_path ? (

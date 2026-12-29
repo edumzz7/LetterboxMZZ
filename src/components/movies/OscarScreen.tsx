@@ -21,7 +21,7 @@ export default function OscarScreen({ userId, tabs, picks }: OscarScreenProps) {
 
   return (
     <section className="flex flex-col gap-6">
-      <div className="flex flex-col gap-4 border-b border-[#111] pb-4 md:flex-row md:items-center md:gap-8">
+      <div className="flex flex-col gap-4 border-b border-brand-line-soft pb-4 md:flex-row md:items-center md:gap-8">
         <Title className="text-xl font-light uppercase tracking-widest text-brand-gold md:text-2xl">
           Oscar 2027
         </Title>

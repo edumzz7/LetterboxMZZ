@@ -20,6 +20,7 @@ import ShareReviewModal from "./ShareReviewModal";
 import { HEADER_MENU_OPEN_EVENT } from "../../utils/constants";
 import { notifyHeaderMenuOpen } from "../../utils/functions";
 import { profileTabPath } from "../../utils/navigation";
+import { THEME_OPTIONS, useTheme, type ThemePreference } from "../../hooks/useTheme";
 
 interface UserDropdownMenuProps {
   session: SessionUser;
@@ -62,6 +63,7 @@ export default function UserDropdownMenu({
     | null
   >(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [theme, setTheme] = useTheme();
 
   useEffect(() => {
     const handleOtherHeaderMenu = (event: Event) => {
@@ -86,27 +88,27 @@ export default function UserDropdownMenu({
       >
         <DropdownMenu.Trigger
           aria-label="Abrir opções do perfil"
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full text-white outline-none transition hover:bg-white/5 hover:text-brand-gold focus:outline-none focus-visible:outline-none focus:ring-0 focus-visible:ring-0"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-full text-brand-ink outline-none transition hover:bg-brand-ink/5 hover:text-brand-gold focus:outline-none focus-visible:outline-none focus:ring-0 focus-visible:ring-0"
         >
           <Settings size={20} />
         </DropdownMenu.Trigger>
 
         <DropdownMenu.Portal>
           <DropdownMenu.Content
-            className="z-50 min-w-50 bg-[#06080d] border border-[#151b28] rounded-md shadow-xl p-1 text-sm text-brand-text"
+            className="z-50 min-w-60 bg-brand-panel border border-brand-line-navy rounded-md shadow-xl p-1 text-sm text-brand-text"
             sideOffset={8}
             align="end"
           >
             <DropdownMenu.Item asChild>
               <Link
                 href={`/${session.username}`}
-                className="block px-2 py-2 mb-1 border-b border-[#151b28] cursor-pointer outline-none hover:bg-brand-gold/10 hover:text-brand-gold focus:bg-brand-gold/10 focus:text-brand-gold transition rounded"
+                className="block px-2 py-2 mb-1 border-b border-brand-line-navy cursor-pointer outline-none hover:bg-brand-gold/10 hover:text-brand-gold focus:bg-brand-gold/10 focus:text-brand-gold transition rounded"
                 title="Ir para minha dashboard"
               >
                 <p className="font-semibold">
                   {currentRankedUser?.display_name || session.username}
                 </p>
-                <p className="text-xs text-brand-text-muted mt-0.5 opacity-70">
+                <p className="text-xs text-brand-text-muted mt-0.5 opacity-70 light:opacity-100">
                   @{session.username} • {currentRankedUser?.mcoins || 0} MCoins
                 </p>
               </Link>
@@ -154,9 +156,29 @@ export default function UserDropdownMenu({
               </Link>
             </DropdownMenu.Item>
 
+            <DropdownMenu.Separator className="h-px bg-brand-active my-1" />
+
+            <DropdownMenu.RadioGroup
+              value={theme}
+              onValueChange={(value) => setTheme(value as ThemePreference)}
+              aria-label="Aparência"
+              className="grid grid-cols-3 gap-1"
+            >
+              {THEME_OPTIONS.map(({ value, label, icon: Icon }) => (
+                <DropdownMenu.RadioItem
+                  key={value}
+                  value={value}
+                  onSelect={(event) => event.preventDefault()}
+                  className="flex min-h-11 cursor-pointer flex-col items-center justify-center gap-1 rounded border border-transparent px-1 py-1.5 text-xs outline-none transition hover:bg-brand-gold/10 focus:bg-brand-gold/10 data-[state=checked]:border-brand-gold data-[state=checked]:font-semibold data-[state=checked]:text-brand-gold"
+                >
+                  <Icon size={16} /> {label}
+                </DropdownMenu.RadioItem>
+              ))}
+            </DropdownMenu.RadioGroup>
+
             {isAdmin && (
               <>
-                <DropdownMenu.Separator className="h-px bg-[#151b28] my-1" />
+                <DropdownMenu.Separator className="h-px bg-brand-active my-1" />
                 <DropdownMenu.Item
                   onSelect={() =>
                     setTimeout(() => setActiveModal("adminPanel"), 50)
@@ -168,7 +190,7 @@ export default function UserDropdownMenu({
               </>
             )}
 
-            <DropdownMenu.Separator className="h-px bg-[#151b28] my-1" />
+            <DropdownMenu.Separator className="h-px bg-brand-active my-1" />
 
             <DropdownMenu.Item
               onSelect={onLogout}

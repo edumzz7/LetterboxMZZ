@@ -119,7 +119,7 @@ export default function GlobalSearch({
           }, 180)
         }
         placeholder="Pesquisar usuários, filmes, séries e pessoas"
-        className={`w-full rounded-xl border border-[#252525] bg-black py-2.5 pl-10 pr-10 text-xs text-white placeholder:text-white/45 outline-none transition focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/15 sm:text-sm ${isMobileExpanded ? "max-lg:w-full" : `max-lg:w-12 max-lg:cursor-pointer max-lg:pr-0 max-lg:text-transparent max-lg:placeholder:text-transparent ${mobileBorderless ? "max-lg:border-transparent max-lg:bg-transparent" : ""}`}`}
+        className={`w-full rounded-xl border border-brand-line bg-brand-well py-2.5 pl-10 pr-10 text-xs text-brand-ink placeholder:text-brand-ink/45 outline-none transition focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/15 sm:text-sm ${isMobileExpanded ? "max-lg:w-full" : `max-lg:w-12 max-lg:cursor-pointer max-lg:pr-0 max-lg:text-transparent max-lg:placeholder:text-transparent ${mobileBorderless ? "max-lg:border-transparent max-lg:bg-transparent" : ""}`}`}
       />
       {loading && (
         <Loader2
@@ -129,7 +129,7 @@ export default function GlobalSearch({
       )}
 
       {focused && query.trim() && (
-        <div className="absolute left-0 right-0 top-[calc(100%+8px)] z-100 max-h-[70dvh] overflow-y-auto overscroll-contain rounded-xl border border-[#252525] bg-[#080a0f] shadow-2xl">
+        <div className="brand-paper absolute left-0 right-0 top-[calc(100%+8px)] z-100 max-h-[70dvh] overflow-y-auto overscroll-contain rounded-xl border border-brand-line bg-brand-panel shadow-2xl">
           {[...userResults, ...results, ...personResults].length === 0 &&
           !loading ? (
             <p className="px-4 py-4 text-center text-xs text-brand-text-muted">
@@ -147,7 +147,7 @@ export default function GlobalSearch({
                 onSelectUser(user.id);
                 close();
               }}
-              className="flex w-full items-center gap-3 px-3.5 py-2.5 text-left hover:bg-white/5"
+              className="flex w-full items-center gap-3 px-3.5 py-2.5 text-left hover:bg-brand-ink/5"
             >
               <AvatarDisplay
                 avatarId={user.avatar_id}
@@ -183,7 +183,7 @@ export default function GlobalSearch({
                 href={movie ? `/filme/${item.id}` : `/serie/${item.id}`}
                 onMouseDown={(event) => event.preventDefault()}
                 onClick={close}
-                className="flex w-full items-center gap-3 border-t border-white/5 px-3.5 py-2.5 text-left hover:bg-white/5"
+                className="flex w-full items-center gap-3 border-t border-brand-ink/5 px-3.5 py-2.5 text-left hover:bg-brand-ink/5"
               >
                 {item.poster_path ? (
                   <img
@@ -222,7 +222,7 @@ export default function GlobalSearch({
                 }
                 onMouseDown={(event) => event.preventDefault()}
                 onClick={close}
-                className="flex w-full items-center gap-3 border-t border-white/5 px-3.5 py-2.5 text-left hover:bg-white/5"
+                className="flex w-full items-center gap-3 border-t border-brand-ink/5 px-3.5 py-2.5 text-left hover:bg-brand-ink/5"
               >
                 {person.profile_path ? (
                   <img

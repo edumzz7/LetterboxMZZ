@@ -194,7 +194,7 @@ export default function CatalogPage({ type, page }: CatalogPageProps) {
   const routeFor = (target: number) =>
     `/${type === "movie" ? "movies" : "series"}${target <= 1 ? "" : `/page/${target}`}${location.includes("?") ? `?${location.split("?")[1]}` : ""}`;
   const pageLinkClass =
-    "inline-flex h-10 items-center gap-1 rounded-xl border border-[#222] px-3 text-xs";
+    "inline-flex h-10 items-center gap-1 rounded-xl border border-brand-line px-3 text-xs";
   const genresForType = (genreQuery.data || []).map((genre) => [
     String(genre.id),
     genre.name,
@@ -229,7 +229,7 @@ export default function CatalogPage({ type, page }: CatalogPageProps) {
           <button
             type="button"
             onClick={() => setFiltersOpen((value) => !value)}
-            className="flex w-full items-center justify-between rounded-2xl border border-[#151b28] bg-[#06080d] px-4 py-3 text-xs font-semibold uppercase tracking-[0.15em] lg:hidden"
+            className="flex w-full items-center justify-between rounded-2xl border border-brand-line-navy bg-brand-panel px-4 py-3 text-xs font-semibold uppercase tracking-[0.15em] lg:hidden"
           >
             <span className="flex items-center gap-2">
               <Filter size={15} className="text-brand-gold" />
@@ -241,14 +241,14 @@ export default function CatalogPage({ type, page }: CatalogPageProps) {
             />
           </button>
           <div
-            className={`${filtersOpen ? "mt-3 block" : "hidden"} space-y-5 rounded-3xl border border-[#151b28] bg-[#06080d] p-5 lg:mt-0 lg:block`}
+            className={`${filtersOpen ? "mt-3 block" : "hidden"} space-y-5 rounded-3xl border border-brand-line-navy bg-brand-panel p-5 lg:mt-0 lg:block`}
           >
             <label className="block text-[10px] uppercase tracking-[0.18em] text-brand-text-muted">
               Ordenar
               <select
                 value={sortBy}
                 onChange={(event) => setSortBy(event.target.value)}
-                className="mt-2 w-full rounded-xl border border-[#222] bg-[#090d18] px-3 py-2 text-sm text-brand-text"
+                className="mt-2 w-full rounded-xl border border-brand-line bg-brand-field px-3 py-2 text-sm text-brand-text"
               >
                 {sortOptions.map(([value, label]) => (
                   <option key={value} value={value}>
@@ -280,7 +280,7 @@ export default function CatalogPage({ type, page }: CatalogPageProps) {
               <select
                 value={rating}
                 onChange={(event) => setRating(event.target.value)}
-                className="mt-2 w-full rounded-xl border border-[#222] bg-[#090d18] px-3 py-2 text-sm text-brand-text"
+                className="mt-2 w-full rounded-xl border border-brand-line bg-brand-field px-3 py-2 text-sm text-brand-text"
               >
                 <option value="">Qualquer nota</option>
                 {[1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5].map((value) => (
@@ -295,7 +295,7 @@ export default function CatalogPage({ type, page }: CatalogPageProps) {
               <select
                 value={certification}
                 onChange={(event) => setCertification(event.target.value)}
-                className="mt-2 w-full rounded-xl border border-[#222] bg-[#090d18] px-3 py-2 text-sm text-brand-text"
+                className="mt-2 w-full rounded-xl border border-brand-line bg-brand-field px-3 py-2 text-sm text-brand-text"
               >
                 <option value="">Todas</option>
                 {CERTIFICATIONS.map((value) => (
@@ -317,7 +317,7 @@ export default function CatalogPage({ type, page }: CatalogPageProps) {
                     value={minimumEpisodes}
                     onChange={(event) => setMinimumEpisodes(event.target.value)}
                     placeholder="Mín."
-                    className="min-w-0 rounded-xl border border-[#222] bg-[#090d18] px-3 py-2 text-sm"
+                    className="min-w-0 rounded-xl border border-brand-line bg-brand-field px-3 py-2 text-sm"
                   />
                   <input
                     type="number"
@@ -325,7 +325,7 @@ export default function CatalogPage({ type, page }: CatalogPageProps) {
                     value={maximumEpisodes}
                     onChange={(event) => setMaximumEpisodes(event.target.value)}
                     placeholder="Máx."
-                    className="min-w-0 rounded-xl border border-[#222] bg-[#090d18] px-3 py-2 text-sm"
+                    className="min-w-0 rounded-xl border border-brand-line bg-brand-field px-3 py-2 text-sm"
                   />
                 </div>
               </div>
@@ -341,7 +341,7 @@ export default function CatalogPage({ type, page }: CatalogPageProps) {
               <button
                 type="button"
                 onClick={reset}
-                className="rounded-xl border border-[#222] px-3 py-2 text-[10px] uppercase tracking-[0.14em] text-brand-text-muted"
+                className="rounded-xl border border-brand-line px-3 py-2 text-[10px] uppercase tracking-[0.14em] text-brand-text-muted"
               >
                 Limpar
               </button>
@@ -390,7 +390,7 @@ export default function CatalogPage({ type, page }: CatalogPageProps) {
               </div>
             </div>
           ) : (
-            <div className="rounded-3xl border border-[#151b28] bg-[#06080d] px-6 py-20 text-center text-sm text-brand-text-muted">
+            <div className="rounded-3xl border border-brand-line-navy bg-brand-panel px-6 py-20 text-center text-sm text-brand-text-muted">
               Nenhum título atende aos filtros desta página.
             </div>
           )}
@@ -458,7 +458,7 @@ function FilterGroup({
             key={value}
             type="button"
             onClick={() => onToggle(value)}
-            className={`rounded-full border px-2 py-1 text-[10px] transition ${selected.includes(value) ? "border-brand-gold/60 bg-brand-gold/10 text-brand-gold" : "border-[#222] text-brand-text-muted hover:text-brand-text"}`}
+            className={`rounded-full border px-2 py-1 text-[10px] transition ${selected.includes(value) ? "border-brand-gold/60 bg-brand-gold/10 text-brand-gold" : "border-brand-line text-brand-text-muted hover:text-brand-text"}`}
           >
             {label}
           </button>
@@ -482,7 +482,7 @@ function MediaCard({
       href={type === "tv" ? `/serie/${item.id}` : `/filme/${item.id}`}
       className="group w-[calc((100vw-5rem)/3.333)] flex-none snap-start text-left sm:w-auto sm:flex-auto sm:snap-none"
     >
-      <div className="aspect-2/3 overflow-hidden rounded-lg border border-[#222] bg-brand-card transition duration-300 group-hover:-translate-y-1 group-hover:border-brand-gold sm:rounded-xl">
+      <div className="aspect-2/3 overflow-hidden rounded-lg border border-brand-line bg-brand-card transition duration-300 group-hover:-translate-y-1 group-hover:border-brand-gold sm:rounded-xl">
         {item.poster_path ? (
           <TmdbImage
             src={`https://image.tmdb.org/t/p/w500${item.poster_path}`}

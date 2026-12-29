@@ -60,7 +60,7 @@ export default function SeriesSection({
 
   return (
     <section className="flex flex-col gap-6">
-      <div className="flex flex-col md:flex-row md:items-center gap-4 md:gap-8 border-b border-[#111] pb-4">
+      <div className="flex flex-col md:flex-row md:items-center gap-4 md:gap-8 border-b border-brand-line-soft pb-4">
         <h2 className="text-xl md:text-2xl font-light tracking-widest text-brand-gold">
           SERIES
         </h2>
@@ -76,7 +76,7 @@ export default function SeriesSection({
           >
             Vistas
           </Link>
-          <span className="text-[#333]">|</span>
+          <span className="text-brand-faint">|</span>
           <Link
             href={filterHref("watching")}
             className={clsx(
@@ -88,7 +88,7 @@ export default function SeriesSection({
           >
             Em andamento
           </Link>
-          <span className="text-[#333]">|</span>
+          <span className="text-brand-faint">|</span>
           <Link
             href={filterHref("watchlist")}
             className={clsx(
@@ -151,7 +151,7 @@ export default function SeriesSection({
               <button
                 type="button"
                 onClick={() => setMobileVisibleCount((count) => count + 10)}
-                className="mt-1 border border-brand-gold bg-black px-4 py-3 text-xs uppercase tracking-widest text-white transition hover:bg-brand-gold/10"
+                className="mt-1 border border-brand-gold bg-brand-well px-4 py-3 text-xs uppercase tracking-widest text-brand-ink transition hover:bg-brand-gold/10"
               >
                 Ver mais
               </button>

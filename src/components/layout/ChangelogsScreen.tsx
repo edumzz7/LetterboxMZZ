@@ -13,7 +13,7 @@ function formatDate(date: string) {
 export default function ChangelogsScreen() {
   return (
     <div className="animate-in fade-in duration-500 space-y-10">
-      <header className="border-b border-[#151515] pb-8">
+      <header className="border-b border-brand-line-soft pb-8">
         <button
           type="button"
           onClick={() => window.history.back()}
@@ -54,9 +54,9 @@ export default function ChangelogsScreen() {
             </time>
 
             <div className="relative border-l border-brand-gold/25 pl-6 sm:pl-8">
-              <span className="absolute -left-1.25 top-7 h-2.5 w-2.5 rounded-full border-2 border-brand-bg bg-brand-gold shadow-[0_0_0_4px_rgba(212,175,55,0.12)]" />
-              <div className="rounded-3xl border border-[#1b2330] bg-[linear-gradient(135deg,rgba(212,175,55,0.08),rgba(6,8,13,0.96)_38%)] p-5 shadow-[0_18px_45px_rgba(0,0,0,0.22)] sm:p-7">
-                <div className="border-b border-white/5 pb-4">
+              <span className="absolute -left-1.25 top-7 h-2.5 w-2.5 rounded-full border-2 border-brand-bg bg-brand-gold shadow-[0_0_0_4px_rgb(var(--brand-glow)/0.12)]" />
+              <div className="rounded-3xl border border-brand-line-navy-strong bg-brand-release p-5 shadow-[0_18px_45px_rgb(var(--brand-shade)/0.22)] sm:p-7">
+                <div className="border-b border-brand-ink/5 pb-4">
                   <p className="text-[10px] uppercase tracking-[0.2em] text-brand-gold-alt">
                     Atualização do CineRats
                   </p>

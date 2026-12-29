@@ -15,11 +15,14 @@ export interface ChangelogLinkItem {
 export const CHANGELOGS: ChangelogEntry[] = [
   {
     date: "2026-12-28",
-    title: "Oscar: indicações e palpites",
+    title: "Modo claro, Oscar e melhorias gerais",
     summaryItems: [
+      "Chegou o modo claro! Na engrenagem do seu perfil, escolha entre Matinê, Noturna ou Automático.",
       "Chegou a página do Oscar! Veja os indicados e registre seus palpites em 16 categorias.",
     ],
     items: [
+      "Novo modo claro, a Matinê, em todas as páginas do site. O modo escuro agora se chama Noturna e continua igual.",
+      "Troque a aparência na engrenagem do seu perfil. No Automático, o CineRats segue o tema do seu aparelho.",
       "Nova página do Oscar, com as abas “Indicações” e “Meus Palpites”.",
       "Vote pela seta ao lado de cada indicado. Para desmarcar, é só clicar nela de novo.",
       "Cada indicação para um amigo vale 5 MCoins, até 5 por dia. Depois disso você continua indicando, sem ganhar os 5 MCoins.",

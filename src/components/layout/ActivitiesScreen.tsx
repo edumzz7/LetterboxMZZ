@@ -43,7 +43,7 @@ export default function ActivitiesScreen({
 
   return (
     <section className="mx-auto w-full max-w-xl">
-      <header className="border-b border-white/10 pb-5">
+      <header className="border-b border-brand-ink/10 pb-5">
         <p className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-gold-alt">
           <Bell size={14} /> Atualizações
         </p>
@@ -72,7 +72,7 @@ export default function ActivitiesScreen({
           Nenhuma atividade recente por enquanto.
         </p>
       ) : (
-        <ul className="mt-3 divide-y divide-white/5">
+        <ul className="mt-3 divide-y divide-brand-ink/5">
           {activities.map((activity) => {
             const destination = activityDestination(activity);
             const rowClass = "block w-full px-1 py-4 text-left transition";
@@ -92,7 +92,7 @@ export default function ActivitiesScreen({
                 {destination ? (
                   <Link
                     href={destination}
-                    className={`${rowClass} hover:rounded-xl hover:bg-white/5`}
+                    className={`${rowClass} hover:rounded-xl hover:bg-brand-ink/5`}
                   >
                     {row}
                   </Link>

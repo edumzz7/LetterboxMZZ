@@ -84,7 +84,7 @@ export default function StarRatingInput({
               size={16}
               className={clsx(
                 "absolute inset-0",
-                disabled && value < star - 0.5 ? "text-[#444]" : "text-[#444]",
+                disabled && value < star - 0.5 ? "text-brand-idle" : "text-brand-idle",
               )}
               strokeWidth={2}
             />

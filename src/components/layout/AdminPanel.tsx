@@ -76,7 +76,7 @@ export default function AdminPanel({
         <Dialog.Overlay className="fixed inset-0 bg-black/80 backdrop-blur-sm z-40" />
         <Dialog.Content className="fixed left-[50%] top-[50%] z-50 w-[92vw] max-w-lg translate-x-[-50%] translate-y-[-50%] border border-brand-gold/20 bg-brand-bg shadow-lg rounded-xl overflow-hidden">
           {/* Header */}
-          <div className="px-6 pt-6 pb-4 border-b border-[#1a1a1a]">
+          <div className="px-6 pt-6 pb-4 border-b border-brand-line-soft">
             <Dialog.Title className="text-lg text-brand-gold tracking-widest uppercase flex items-center gap-2">
               <Shield size={18} /> Painel Admin
             </Dialog.Title>
@@ -116,7 +116,7 @@ export default function AdminPanel({
                     autoComplete="new-password"
                     required
                     autoFocus
-                    className="bg-[#0d0d0d] border border-[#333] rounded-lg px-3 py-2 text-sm text-brand-text focus:border-brand-gold/40 focus:outline-none transition"
+                    className="bg-brand-inner border border-brand-line-strong rounded-lg px-3 py-2 text-sm text-brand-text focus:border-brand-gold/40 focus:outline-none transition"
                   />
                 </div>
 
@@ -131,7 +131,7 @@ export default function AdminPanel({
                     onChange={(e) => setConfirm(e.target.value)}
                     autoComplete="new-password"
                     required
-                    className="bg-[#0d0d0d] border border-[#333] rounded-lg px-3 py-2 text-sm text-brand-text focus:border-brand-gold/40 focus:outline-none transition"
+                    className="bg-brand-inner border border-brand-line-strong rounded-lg px-3 py-2 text-sm text-brand-text focus:border-brand-gold/40 focus:outline-none transition"
                   />
                 </div>
 
@@ -175,7 +175,7 @@ export default function AdminPanel({
                   otherUsers.map((user) => (
                     <div
                       key={user.id}
-                      className="flex items-center justify-between gap-3 px-4 py-3 rounded-xl border border-[#1a1a1a] bg-[#0d0d0d] hover:border-[#2a2a2a] transition"
+                      className="flex items-center justify-between gap-3 px-4 py-3 rounded-xl border border-brand-line-soft bg-brand-inner hover:border-brand-line-strong transition"
                     >
                       <div>
                         <p className="text-sm text-brand-text font-medium">

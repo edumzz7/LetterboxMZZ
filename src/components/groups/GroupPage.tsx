@@ -101,7 +101,7 @@ function OutsiderActions({ group }: { group: GroupDetails }) {
   if (viewer.status === "requested" && viewer.requestId) {
     const requestId = viewer.requestId;
     return (
-      <div className="rounded-2xl border border-[#151b28] bg-brand-card p-5">
+      <div className="rounded-2xl border border-brand-line-navy bg-brand-card p-5">
         <p className="text-sm text-brand-text">
           Solicitação enviada. Aguarde a resposta do administrador.
         </p>
@@ -109,7 +109,7 @@ function OutsiderActions({ group }: { group: GroupDetails }) {
           type="button"
           onClick={() => resolve.mutate({ requestId, action: "cancel" })}
           disabled={isResolving}
-          className={`${pendingButton} mt-4 text-brand-text-muted hover:bg-white/5 hover:text-brand-text`}
+          className={`${pendingButton} mt-4 text-brand-text-muted hover:bg-brand-ink/5 hover:text-brand-text`}
         >
           {isResolving && <Loader2 size={14} className="animate-spin" />}
           Cancelar solicitação
@@ -128,7 +128,7 @@ function OutsiderActions({ group }: { group: GroupDetails }) {
         : null;
 
   return (
-    <div className="rounded-2xl border border-[#151b28] bg-brand-card p-5">
+    <div className="rounded-2xl border border-brand-line-navy bg-brand-card p-5">
       <p className="text-sm leading-relaxed text-brand-text-muted">
         O ranking e os membros são visíveis apenas para quem participa do grupo.
       </p>
@@ -204,7 +204,7 @@ export default function GroupPage({ groupId, currentUserId }: GroupPageProps) {
         <ArrowLeft size={14} /> Grupos
       </Link>
 
-      <header className="mt-5 flex flex-col gap-5 border-b border-white/10 pb-6 sm:flex-row sm:items-start sm:justify-between">
+      <header className="mt-5 flex flex-col gap-5 border-b border-brand-ink/10 pb-6 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0">
           <p className="text-xs uppercase tracking-[0.25em] text-brand-gold-alt">
             Grupo
@@ -238,7 +238,7 @@ export default function GroupPage({ groupId, currentUserId }: GroupPageProps) {
                 onClick={() => setEditOpen(true)}
                 aria-label="Editar grupo"
                 title="Editar grupo"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#151b28] text-brand-text-muted transition hover:border-brand-gold/40 hover:text-brand-gold"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-brand-line-navy text-brand-text-muted transition hover:border-brand-gold/40 hover:text-brand-gold"
               >
                 <Pencil size={16} />
               </button>
@@ -246,7 +246,7 @@ export default function GroupPage({ groupId, currentUserId }: GroupPageProps) {
             <button
               type="button"
               onClick={() => setLeaveOpen(true)}
-              className="inline-flex h-10 items-center gap-2 rounded-xl border border-[#151b28] px-4 text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-text-muted transition hover:border-red-500/40 hover:text-red-300"
+              className="inline-flex h-10 items-center gap-2 rounded-xl border border-brand-line-navy px-4 text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-text-muted transition hover:border-red-500/40 hover:text-red-300"
             >
               <LogOut size={14} /> Sair
             </button>
@@ -313,7 +313,7 @@ export default function GroupPage({ groupId, currentUserId }: GroupPageProps) {
 
             <section
               aria-labelledby="group-members-title"
-              className="rounded-2xl border border-[#151b28] bg-brand-card p-4 sm:p-5"
+              className="rounded-2xl border border-brand-line-navy bg-brand-card p-4 sm:p-5"
             >
               <h2
                 id="group-members-title"
@@ -330,7 +330,7 @@ export default function GroupPage({ groupId, currentUserId }: GroupPageProps) {
                     <Link
                       href={`/${member.username}`}
                       onClick={scrollToTop}
-                      className="flex min-w-0 flex-1 items-center gap-3 rounded-xl px-1 py-1 text-left transition hover:bg-white/5"
+                      className="flex min-w-0 flex-1 items-center gap-3 rounded-xl px-1 py-1 text-left transition hover:bg-brand-ink/5"
                     >
                       <AvatarDisplay
                         avatarId={member.avatarPath}

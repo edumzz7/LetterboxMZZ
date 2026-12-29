@@ -53,7 +53,7 @@ export default function FavoritePersonButton({
           "flex items-center gap-2 rounded-xl border px-6 py-3 text-xs font-semibold uppercase tracking-wider transition-all active:scale-95 disabled:cursor-not-allowed disabled:opacity-50",
           favorited
             ? "border-brand-gold bg-brand-gold font-bold text-brand-bg"
-            : "border-[#222] bg-black/45 text-brand-text hover:border-brand-gold/35 hover:text-brand-gold",
+            : "border-brand-line bg-brand-well/45 text-brand-text hover:border-brand-gold/35 hover:text-brand-gold",
         )}
       >
         {isGuest ? (

@@ -39,12 +39,12 @@ export default function TmdbImage({
 
   return (
     <span
-      className={`relative block overflow-hidden bg-[#101522] ${wrapperClassName || "h-full w-full"}`}
+      className={`relative block overflow-hidden bg-brand-raised ${wrapperClassName || "h-full w-full"}`}
     >
       {!loaded && !failed && (
         <span
           aria-hidden="true"
-          className="absolute inset-0 animate-pulse bg-linear-to-br from-[#101522] via-[#1a2130] to-[#101522]"
+          className="absolute inset-0 animate-pulse bg-linear-to-br from-brand-raised via-brand-hover to-brand-raised"
         />
       )}
       {!failed && src && (
@@ -64,11 +64,11 @@ export default function TmdbImage({
             setFailed(true);
             onError?.(event);
           }}
-          className={`${className} transition-opacity duration-300 ${loaded ? "opacity-100" : "opacity-0"}`}
+          className={`${className} light:outline-1 light:-outline-offset-1 light:outline-brand-ink/15 transition-opacity duration-300 ${loaded ? "opacity-100" : "opacity-0"}`}
         />
       )}
       {failed && (
-        <span aria-hidden="true" className="absolute inset-0 bg-[#101522]" />
+        <span aria-hidden="true" className="absolute inset-0 bg-brand-raised" />
       )}
     </span>
   );

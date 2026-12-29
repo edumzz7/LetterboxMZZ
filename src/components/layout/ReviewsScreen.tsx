@@ -49,7 +49,7 @@ export default function ReviewsScreen() {
   if (isLoading) {
     return (
       <ListSkeleton count={6}>
-        <div className="flex gap-4 border-b border-white/10 pb-5">
+        <div className="flex gap-4 border-b border-brand-ink/10 pb-5">
           <Skeleton className="h-8 w-40" />
           <Skeleton className="h-8 w-24" />
         </div>
@@ -80,7 +80,7 @@ export default function ReviewsScreen() {
       </div>
 
       {reviews.length === 0 ? (
-        <div className="rounded-2xl border border-[#222] bg-[#111] p-10 text-center text-sm font-light text-brand-text-muted">
+        <div className="rounded-2xl border border-brand-line bg-brand-inner p-10 text-center text-sm font-light text-brand-text-muted">
           Nenhuma resenha escrita ainda.
         </div>
       ) : (
@@ -94,7 +94,7 @@ export default function ReviewsScreen() {
               return (
                 <article
                   key={review.id}
-                  className="min-w-0 rounded-2xl border border-white/10 bg-[#06080d] p-3.5 transition-colors hover:border-brand-gold/30 sm:bg-[#111] sm:p-5"
+                  className="min-w-0 rounded-2xl border border-brand-ink/10 bg-brand-panel p-3.5 transition-colors hover:border-brand-gold/30 sm:bg-brand-inner sm:p-5"
                 >
                   <Link
                     href={`/${review.username}`}
@@ -108,7 +108,7 @@ export default function ReviewsScreen() {
                           null,
                         ).avatarId
                       }
-                      className="h-10 w-10 shrink-0 border border-[#292929]"
+                      className="h-10 w-10 shrink-0 border border-brand-line"
                       emojiClassName="text-lg"
                     />
                     <span className="min-w-0">
@@ -127,10 +127,10 @@ export default function ReviewsScreen() {
 
                   <Link
                     href={destination}
-                    className="mt-5 flex w-full overflow-hidden rounded-xl border border-white/10 bg-black/25 text-left transition hover:border-brand-gold/40 hover:bg-brand-gold/4"
+                    className="mt-5 flex w-full overflow-hidden rounded-xl border border-brand-ink/10 bg-brand-well/25 text-left transition hover:border-brand-gold/40 hover:bg-brand-gold/4"
                     aria-label={`Abrir ${reviewLabel(review)}`}
                   >
-                    <div className="h-24 w-17 shrink-0 bg-[#151515] text-brand-text-muted sm:h-28 sm:w-20">
+                    <div className="h-24 w-17 shrink-0 bg-brand-chip text-brand-text-muted sm:h-28 sm:w-20">
                       {review.posterPath ? (
                         <TmdbImage
                           src={review.posterPath}

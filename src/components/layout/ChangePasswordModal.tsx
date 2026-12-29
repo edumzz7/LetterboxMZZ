@@ -68,7 +68,7 @@ export default function ChangePasswordModal({
     <Dialog.Root open={open} onOpenChange={handleOpenChange}>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 bg-black/80 backdrop-blur-sm z-40" />
-        <Dialog.Content className="fixed left-[50%] top-[50%] z-50 w-[92vw] max-w-md translate-x-[-50%] translate-y-[-50%] border border-[#222] bg-brand-bg p-6 shadow-lg rounded-xl">
+        <Dialog.Content className="fixed left-[50%] top-[50%] z-50 w-[92vw] max-w-md translate-x-[-50%] translate-y-[-50%] border border-brand-line bg-brand-bg p-6 shadow-lg rounded-xl">
           <Dialog.Title className="text-lg text-brand-gold tracking-widest uppercase flex items-center gap-2">
             <KeyRound size={18} /> Alterar Senha
           </Dialog.Title>
@@ -96,7 +96,7 @@ export default function ChangePasswordModal({
                   onChange={(e) => setCurrent(e.target.value)}
                   autoComplete="current-password"
                   required
-                  className="bg-[#151515] border border-[#222] rounded-lg px-3 py-2 text-sm text-brand-text focus:border-brand-gold/40 focus:outline-none transition"
+                  className="bg-brand-chip border border-brand-line rounded-lg px-3 py-2 text-sm text-brand-text focus:border-brand-gold/40 focus:outline-none transition"
                 />
               </div>
 
@@ -111,7 +111,7 @@ export default function ChangePasswordModal({
                   onChange={(e) => setNext(e.target.value)}
                   autoComplete="new-password"
                   required
-                  className="bg-[#151515] border border-[#222] rounded-lg px-3 py-2 text-sm text-brand-text focus:border-brand-gold/40 focus:outline-none transition"
+                  className="bg-brand-chip border border-brand-line rounded-lg px-3 py-2 text-sm text-brand-text focus:border-brand-gold/40 focus:outline-none transition"
                 />
               </div>
 
@@ -126,7 +126,7 @@ export default function ChangePasswordModal({
                   onChange={(e) => setConfirm(e.target.value)}
                   autoComplete="new-password"
                   required
-                  className="bg-[#151515] border border-[#222] rounded-lg px-3 py-2 text-sm text-brand-text focus:border-brand-gold/40 focus:outline-none transition"
+                  className="bg-brand-chip border border-brand-line rounded-lg px-3 py-2 text-sm text-brand-text focus:border-brand-gold/40 focus:outline-none transition"
                 />
               </div>
 

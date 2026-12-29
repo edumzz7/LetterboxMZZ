@@ -4,7 +4,7 @@ export function Skeleton({ className = "" }: { className?: string }) {
   return (
     <div
       aria-hidden="true"
-      className={`animate-pulse rounded bg-[#151b28] ${className}`}
+      className={`animate-pulse rounded bg-brand-active ${className}`}
     />
   );
 }
@@ -41,7 +41,7 @@ export function DetailPageSkeleton({
 }) {
   return (
     <div role="status" aria-label={title} className="animate-pulse">
-      <div className="relative -mx-4 -mt-4 h-[25vh] min-h-48 bg-[#0c111b] sm:-mx-7 sm:-mt-7 sm:h-[35vh] lg:-mx-9 lg:-mt-9">
+      <div className="relative -mx-4 -mt-4 h-[25vh] min-h-48 bg-brand-field sm:-mx-7 sm:-mt-7 sm:h-[35vh] lg:-mx-9 lg:-mt-9">
         <Skeleton className="h-full w-full rounded-none opacity-40" />
       </div>
       <div className="relative z-10 -mt-16 flex flex-col items-center gap-6 sm:-mt-20 md:flex-row md:items-end md:px-4 lg:-mt-24">
@@ -89,7 +89,7 @@ export function ListSkeleton({
       {Array.from({ length: count }, (_, index) => (
         <div
           key={index}
-          className="rounded-2xl border border-[#151b28] bg-[#06080d] p-4"
+          className="rounded-2xl border border-brand-line-navy bg-brand-panel p-4"
         >
           <Skeleton className="h-3 w-1/3" />
           <Skeleton className="mt-3 h-3 w-full" />

@@ -324,7 +324,7 @@ export default function FaqScreen() {
 
   return (
     <div className="animate-in fade-in duration-500">
-      <div className="mb-8 flex flex-col gap-3 border-b border-white/5 pb-6 sm:mb-10 sm:pb-8">
+      <div className="mb-8 flex flex-col gap-3 border-b border-brand-ink/5 pb-6 sm:mb-10 sm:pb-8">
         <button
           type="button"
           onClick={() => window.history.back()}
@@ -363,7 +363,7 @@ export default function FaqScreen() {
             value={searchTerm}
             onChange={(event) => setSearchTerm(event.target.value)}
             placeholder="Digite um termo, como pontos, amigos ou Oscar"
-            className="w-full rounded-2xl border border-[#222] bg-[#090d18] py-3.5 pl-11 pr-4 text-sm text-brand-text outline-none transition placeholder:text-brand-text-muted/60 focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/15"
+            className="w-full rounded-2xl border border-brand-line bg-brand-field py-3.5 pl-11 pr-4 text-sm text-brand-text outline-none transition placeholder:text-brand-text-muted/60 focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/15"
           />
         </div>
         <p className="mt-2 text-[11px] text-brand-text-muted">
@@ -382,7 +382,7 @@ export default function FaqScreen() {
                 key={section.id}
                 aria-labelledby={`faq-section-${section.id}`}
               >
-                <div className="mb-3 flex items-center gap-2 border-b border-white/10 pb-3">
+                <div className="mb-3 flex items-center gap-2 border-b border-brand-ink/10 pb-3">
                   <SectionIcon size={17} className="text-brand-gold" />
                   <h2
                     id={`faq-section-${section.id}`}
@@ -391,7 +391,7 @@ export default function FaqScreen() {
                     {section.title}
                   </h2>
                 </div>
-                <div className="divide-y divide-white/5 rounded-2xl border border-[#151b28] bg-black/15">
+                <div className="divide-y divide-brand-ink/5 rounded-2xl border border-brand-line-navy bg-brand-well/15">
                   {section.items.map((item) => (
                     <details
                       key={item.question}
@@ -417,7 +417,7 @@ export default function FaqScreen() {
           })}
         </div>
       ) : (
-        <div className="rounded-2xl border border-[#151b28] bg-black/15 px-5 py-12 text-center">
+        <div className="rounded-2xl border border-brand-line-navy bg-brand-well/15 px-5 py-12 text-center">
           <Search size={22} className="mx-auto mb-3 text-brand-gold-alt" />
           <p className="text-sm text-brand-text">Nenhuma dúvida encontrada.</p>
           <p className="mt-1 text-xs text-brand-text-muted">

@@ -54,7 +54,7 @@ export default function PublicDashboardLite({
       />
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-[260px_minmax(0,1fr)]">
         <aside className="flex flex-col gap-5">
-          <section className="rounded-3xl border border-[#151b28] bg-[#06080d] p-6 text-center">
+          <section className="rounded-3xl border border-brand-line-navy bg-brand-panel p-6 text-center">
             <AvatarDisplay
               avatarId={user.avatar_id}
               className="mx-auto h-20 w-20 border-2 border-brand-gold/50"
@@ -69,7 +69,7 @@ export default function PublicDashboardLite({
             <p className="mt-1 text-xs text-brand-text-muted">
               @{user.username}
             </p>
-            <div className="mt-6 grid grid-cols-2 border-t border-white/10 pt-5">
+            <div className="mt-6 grid grid-cols-2 border-t border-brand-ink/10 pt-5">
               <div>
                 <p className="text-xl text-brand-gold">#{user.rank}</p>
                 <p className="mt-1 text-xs text-brand-text-muted">Ranking</p>
@@ -83,7 +83,7 @@ export default function PublicDashboardLite({
               </div>
             </div>
           </section>
-          <section className="rounded-3xl border border-[#151b28] bg-[#06080d] p-5">
+          <section className="rounded-3xl border border-brand-line-navy bg-brand-panel p-5">
             <div className="flex items-center gap-2 text-brand-gold">
               <Icons.Award size={18} />
               <h2 className="text-xs font-semibold uppercase tracking-[0.18em]">
@@ -98,7 +98,7 @@ export default function PublicDashboardLite({
             </div>
           </section>
         </aside>
-        <section className="min-w-0 rounded-3xl border border-[#151b28] bg-[#06080d] p-4 sm:p-7 lg:p-9">
+        <section className="min-w-0 rounded-3xl border border-brand-line-navy bg-brand-panel p-4 sm:p-7 lg:p-9">
           <div className="animate-in fade-in duration-500">
             {activeTab === "movies" ? (
               <PersonalMoviesSection

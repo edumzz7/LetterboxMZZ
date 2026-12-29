@@ -47,11 +47,11 @@ export default function LegalPage({ document }: { document: LegalDocument }) {
         </p>
       </div>
 
-      <div className="mt-10 border-t border-[#151b28]">
+      <div className="mt-10 border-t border-brand-line-navy">
         {document.sections.map((section, index) => (
           <section
             key={section.title}
-            className="grid gap-3 border-b border-[#151b28] py-6 sm:grid-cols-[11rem_1fr] sm:gap-6"
+            className="grid gap-3 border-b border-brand-line-navy py-6 sm:grid-cols-[11rem_1fr] sm:gap-6"
           >
             <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-text">
               <span className="mr-2 text-brand-gold">{index + 1}.</span>

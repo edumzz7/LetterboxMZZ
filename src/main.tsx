@@ -4,6 +4,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import Clarity from "@microsoft/clarity";
 import { Analytics } from "@vercel/analytics/react";
 import "./index.css";
+import "./matine.css";
 import App from "./App.tsx";
 import { ErrorBoundary } from "./ErrorBoundary.tsx";
 import Toaster from "./components/ui/Toaster";

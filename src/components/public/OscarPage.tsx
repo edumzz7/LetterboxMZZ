@@ -183,7 +183,7 @@ export default function OscarPage({ userId }: { userId?: string }) {
                 type="button"
                 aria-pressed={category === id}
                 onClick={() => setCategory(id)}
-                className={`shrink-0 rounded px-3 py-2.5 text-xs transition focus-visible:outline-2 focus-visible:outline-brand-gold ${category === id ? "bg-white/10 font-semibold text-brand-gold" : "text-brand-text-muted hover:bg-white/5 hover:text-brand-text"}`}
+                className={`shrink-0 rounded px-3 py-2.5 text-xs transition focus-visible:outline-2 focus-visible:outline-brand-gold ${category === id ? "bg-brand-ink/10 font-semibold text-brand-gold" : "text-brand-text-muted hover:bg-brand-ink/5 hover:text-brand-text"}`}
               >
                 {label}
               </button>
@@ -205,7 +205,7 @@ export default function OscarPage({ userId }: { userId?: string }) {
             if (!group.length) return null;
             return (
               <section key={tier}>
-                <h4 className="mb-4 border-b border-white/10 pb-2 text-sm font-semibold uppercase tracking-[0.14em] text-brand-gold">
+                <h4 className="mb-4 border-b border-brand-ink/10 pb-2 text-sm font-semibold uppercase tracking-[0.14em] text-brand-gold">
                   {label}
                 </h4>
                 <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-[repeat(auto-fill,minmax(130px,1fr))] md:gap-x-5 md:gap-y-8">
@@ -240,7 +240,7 @@ export default function OscarPage({ userId }: { userId?: string }) {
             );
           })}
 
-          <p className="border-t border-white/10 pt-4 text-xs text-brand-text-muted">
+          <p className="border-t border-brand-ink/10 pt-4 text-xs text-brand-text-muted">
             Fontes:{" "}
             {list.sources.map((source, index) => (
               <span key={source.url}>

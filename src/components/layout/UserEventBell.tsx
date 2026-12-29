@@ -115,7 +115,7 @@ export default function UserEventBell({
   const buttonLabel = "Atividade";
   const emptyLabel = "Nenhuma atividade recente por enquanto.";
   const bellClass =
-    "relative inline-flex h-11 w-11 items-center justify-center rounded-full text-white transition hover:bg-white/5 hover:text-brand-gold";
+    "relative inline-flex h-11 w-11 items-center justify-center rounded-full text-brand-ink transition hover:bg-brand-ink/5 hover:text-brand-gold";
   const bellIcon = (
     <>
       <Bell size={20} />
@@ -176,7 +176,7 @@ export default function UserEventBell({
             className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 sm:hidden"
             onClick={() => setOpen(false)}
           />
-          <div className="fixed inset-x-4 top-[50%] z-110 w-auto max-h-[80vh] translate-y-[-50%] overflow-y-auto rounded-2xl border border-[#151b28] bg-[#06080d] shadow-[0_18px_60px_rgba(0,0,0,0.55)] sm:absolute sm:inset-x-auto sm:right-0 sm:top-[calc(100%+10px)] sm:w-[min(92vw,360px)] sm:max-h-[min(80vh,640px)] sm:translate-y-0">
+          <div className="brand-paper fixed inset-x-4 top-[50%] z-110 w-auto max-h-[80vh] translate-y-[-50%] overflow-y-auto rounded-2xl border border-brand-line-navy bg-brand-panel shadow-[0_18px_60px_rgb(var(--brand-shade)/0.55)] sm:absolute sm:inset-x-auto sm:right-0 sm:top-[calc(100%+10px)] sm:w-[min(92vw,360px)] sm:max-h-[min(80vh,640px)] sm:translate-y-0">
             <SpecialNotificationsList
               notifications={special.notifications}
               unreadCount={special.unreadCount}
@@ -184,7 +184,7 @@ export default function UserEventBell({
               onMarkAllRead={() => special.markAllRead()}
               onNavigate={() => setOpen(false)}
             />
-            <div className="px-4 py-3 border-b border-[#161616] text-xs uppercase tracking-[0.18em] text-brand-gold-alt">
+            <div className="px-4 py-3 border-b border-brand-line-soft text-xs uppercase tracking-[0.18em] text-brand-gold-alt">
               {title}
             </div>
 
@@ -215,13 +215,13 @@ export default function UserEventBell({
                   return (
                     <li
                       key={item.id}
-                      className="border-b border-[#121212] last:border-b-0"
+                      className="border-b border-brand-line-soft last:border-b-0"
                     >
                       {destination ? (
                         <Link
                           href={destination}
                           onClick={() => setOpen(false)}
-                          className={`${rowClass} hover:bg-white/5`}
+                          className={`${rowClass} hover:bg-brand-ink/5`}
                         >
                           {row}
                         </Link>

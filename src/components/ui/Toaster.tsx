@@ -12,7 +12,7 @@ export default function Toaster() {
       className="pointer-events-none fixed inset-x-4 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-200 flex justify-center lg:bottom-6 lg:left-auto lg:right-6"
     >
       {toast && (
-        <div className="pointer-events-auto flex w-full max-w-md items-center gap-3 rounded-xl border border-[#252525] bg-[#0b0e15] py-1 pl-4 pr-1 text-sm text-brand-text shadow-2xl shadow-black/60 lg:w-auto">
+        <div className="pointer-events-auto flex w-full max-w-md items-center gap-3 rounded-xl border border-brand-line bg-brand-field py-1 pl-4 pr-1 text-sm text-brand-text shadow-2xl shadow-black/60 lg:w-auto">
           {toast.tone === "error" ? (
             <CircleAlert size={18} className="shrink-0 text-red-400" />
           ) : (

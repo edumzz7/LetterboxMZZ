@@ -187,7 +187,7 @@ export default function DashboardTab({
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-in fade-in duration-500">
-      <div className="col-span-1 flex items-center justify-between border-b border-[#222] pb-3 md:col-span-2 lg:col-span-3">
+      <div className="col-span-1 flex items-center justify-between border-b border-brand-line pb-3 md:col-span-2 lg:col-span-3">
         <div>
           <p className="text-xs uppercase tracking-[0.25em] text-brand-text-muted">
             Preferências pessoais
@@ -212,7 +212,7 @@ export default function DashboardTab({
       {isEditingPreferences && (
         <form
           onSubmit={savePreferences}
-          className="col-span-1 grid grid-cols-1 gap-4 rounded-2xl border border-brand-gold/25 bg-[#111] p-6 md:col-span-2 lg:col-span-3 md:grid-cols-2"
+          className="col-span-1 grid grid-cols-1 gap-4 rounded-2xl border border-brand-gold/25 bg-brand-inner p-6 md:col-span-2 lg:col-span-3 md:grid-cols-2"
         >
           <PreferenceSearchInput
             label="Filme Favorito"
@@ -242,7 +242,7 @@ export default function DashboardTab({
             <select
               value={getFavoriteGenre(favoriteGenre) ? favoriteGenre : ""}
               onChange={(event) => setFavoriteGenre(event.target.value)}
-              className="w-full rounded-lg border border-[#222] bg-[#151515] px-3 py-2 text-sm text-brand-text transition focus:border-brand-gold/40 focus:outline-none"
+              className="w-full rounded-lg border border-brand-line bg-brand-chip px-3 py-2 text-sm text-brand-text transition focus:border-brand-gold/40 focus:outline-none"
             >
               <option value="">Selecione um gênero</option>
               {FAVORITE_GENRES.map((genre) => (
@@ -309,7 +309,7 @@ export default function DashboardTab({
 
       {!isEditingPreferences && (
         <>
-          <div className="bg-[#111] border border-[#222] rounded-2xl p-6 flex flex-col gap-2">
+          <div className="bg-brand-inner border border-brand-line rounded-2xl p-6 flex flex-col gap-2">
             <div className="flex items-center gap-2 text-brand-gold-alt mb-2">
               <Heart size={18} />
               <h3 className="text-xs tracking-widest uppercase">
@@ -325,7 +325,7 @@ export default function DashboardTab({
             )}
           </div>
 
-          <div className="bg-[#111] border border-[#222] rounded-2xl p-6 flex flex-col gap-2">
+          <div className="bg-brand-inner border border-brand-line rounded-2xl p-6 flex flex-col gap-2">
             <div className="flex items-center gap-2 text-brand-gold-alt mb-2">
               <Heart size={18} />
               <h3 className="text-xs tracking-widest uppercase">
@@ -341,7 +341,7 @@ export default function DashboardTab({
             )}
           </div>
 
-          <div className="bg-[#111] border border-[#222] rounded-2xl p-6 flex flex-col gap-2">
+          <div className="bg-brand-inner border border-brand-line rounded-2xl p-6 flex flex-col gap-2">
             <div className="flex items-center gap-2 text-brand-gold-alt mb-2">
               <Film size={18} />
               <h3 className="text-xs tracking-widest uppercase">
@@ -357,7 +357,7 @@ export default function DashboardTab({
             )}
           </div>
 
-          <div className="bg-[#111] border border-[#222] rounded-2xl p-6 flex flex-col gap-2">
+          <div className="bg-brand-inner border border-brand-line rounded-2xl p-6 flex flex-col gap-2">
             <div className="flex items-center gap-2 text-brand-gold-alt mb-2">
               <Clapperboard size={18} />
               <h3 className="text-xs tracking-widest uppercase">
@@ -374,7 +374,7 @@ export default function DashboardTab({
             )}
           </div>
 
-          <div className="bg-[#111] border border-[#222] rounded-2xl p-6 flex flex-col gap-2">
+          <div className="bg-brand-inner border border-brand-line rounded-2xl p-6 flex flex-col gap-2">
             <div className="flex items-center gap-2 text-brand-gold-alt mb-2">
               <Tv size={18} />
               <h3 className="text-xs tracking-widest uppercase">
@@ -390,7 +390,7 @@ export default function DashboardTab({
             )}
           </div>
 
-          <div className="bg-[#111] border border-[#222] rounded-2xl p-6 flex flex-col gap-2">
+          <div className="bg-brand-inner border border-brand-line rounded-2xl p-6 flex flex-col gap-2">
             <div className="flex items-center gap-2 text-brand-gold-alt mb-2">
               <Star size={18} />
               <h3 className="text-xs tracking-widest uppercase">
@@ -457,7 +457,7 @@ export default function DashboardTab({
         </h2>
 
         {latestReviews.length === 0 ? (
-          <div className="bg-[#111] border border-[#222] rounded-2xl p-8 text-center text-brand-text-muted text-sm font-light">
+          <div className="bg-brand-inner border border-brand-line rounded-2xl p-8 text-center text-brand-text-muted text-sm font-light">
             Nenhuma resenha escrita ainda.
           </div>
         ) : (
@@ -470,11 +470,11 @@ export default function DashboardTab({
                   <img
                     src={reaction}
                     alt={`Reação para nota ${item.rating.toFixed(1)} de 5`}
-                    className="w-12 h-12 sm:w-14 sm:h-14 object-contain select-none pt-1 shrink-0 hover:scale-110 transition-transform duration-200"
+                    className="w-12 h-12 sm:w-14 sm:h-14 object-contain light:rounded-full light:bg-brand-chip select-none pt-1 shrink-0 hover:scale-110 transition-transform duration-200"
                   />
 
                   {/* Balão de fala */}
-                  <div className="flex-1 bg-[#111] border border-[#222] rounded-2xl p-5 relative min-w-0 before:content-[''] before:absolute before:top-6 before:-left-2.25 before:w-4 before:h-4 before:rotate-45 before:bg-[#111] before:border-l before:border-b before:border-[#222] transition-colors hover:border-brand-gold/20 duration-300">
+                  <div className="flex-1 bg-brand-inner border border-brand-line rounded-2xl p-5 relative min-w-0 before:content-[''] before:absolute before:top-6 before:-left-2.25 before:w-4 before:h-4 before:rotate-45 before:bg-brand-inner before:border-l before:border-b before:border-brand-line transition-colors hover:border-brand-gold/20 duration-300">
                     <div className="flex justify-between items-start gap-2 mb-1">
                       {item.providerExternalId ? (
                         <Link

@@ -46,7 +46,7 @@ export function AchievementBadge({ achievement }: AchievementBadgeProps) {
 
   // Determine styles and labels based on level/secrecy
   let badgeClasses =
-    "bg-brand-gold/10 border-brand-gold/30 text-brand-gold hover:border-brand-gold hover:shadow-[0_0_12px_rgba(212,175,55,0.25)]";
+    "bg-brand-gold/10 border-brand-gold/30 text-brand-gold hover:border-brand-gold hover:shadow-[0_0_12px_rgb(var(--brand-glow)/0.25)]";
   let tooltipHeaderClass = "text-brand-gold";
   let levelLabel = "Épica";
 
@@ -102,7 +102,7 @@ export function AchievementBadge({ achievement }: AchievementBadgeProps) {
 
       {/* Glassmorphic Tooltip */}
       {showTooltip && (
-        <div className="absolute bottom-full mb-2.5 left-1/2 -translate-x-1/2 z-50 w-44 p-2.5 rounded-xl border border-brand-gold/10 bg-black/95 backdrop-blur-md text-center shadow-2xl animate-in fade-in zoom-in-95 duration-100 pointer-events-none">
+        <div className="absolute bottom-full mb-2.5 left-1/2 -translate-x-1/2 z-50 w-44 p-2.5 rounded-xl border border-brand-gold/10 bg-brand-well/95 backdrop-blur-md text-center shadow-2xl animate-in fade-in zoom-in-95 duration-100 pointer-events-none">
           <p
             className={clsx(
               "text-[11px] font-semibold uppercase tracking-wider",
@@ -129,7 +129,7 @@ export function AchievementBadge({ achievement }: AchievementBadgeProps) {
             {levelLabel}
           </span>
           {/* Arrow */}
-          <div className="absolute top-full left-1/2 -translate-x-1/2 -mt-px border-[5px] border-transparent border-t-black/95" />
+          <div className="absolute top-full left-1/2 -translate-x-1/2 -mt-px border-[5px] border-transparent border-t-brand-well/95" />
         </div>
       )}
     </div>
@@ -158,7 +158,7 @@ export function StoredAchievementBadges({
   }, [achievementIdsQuery.data]);
 
   if (achievementIdsQuery.isLoading) {
-    return <div className="h-16 animate-pulse rounded-xl bg-white/5" />;
+    return <div className="h-16 animate-pulse rounded-xl bg-brand-ink/5" />;
   }
 
   if (!badges.length) {
@@ -228,7 +228,7 @@ export default function UserAchievements({
         {[0, 1, 2, 3].map((item) => (
           <span
             key={item}
-            className="h-8 w-8 animate-pulse rounded-full border border-[#222a3a] bg-[#151b28]"
+            className="h-8 w-8 animate-pulse rounded-full border border-brand-line-navy-strong bg-brand-active"
           />
         ))}
       </div>

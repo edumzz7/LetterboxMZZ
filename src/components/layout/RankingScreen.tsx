@@ -175,9 +175,9 @@ function AchievementCard({
   return (
     <article
       className={clsx(
-        "group rounded-2xl border bg-[#0b0f17] p-4 transition-colors",
+        "group rounded-2xl border bg-brand-field p-4 transition-colors",
         rarityClass,
-        unlocked ? level.border : "border-[#1b2432] hover:border-white/20",
+        unlocked ? level.border : "border-brand-line-navy-strong hover:border-brand-ink/20",
       )}
     >
       <div className="flex items-start gap-3">
@@ -190,7 +190,7 @@ function AchievementCard({
           style={{ clipPath: HEX_CLIP_PATH }}
         >
           <div
-            className="achievement-badge-icon flex h-full w-full items-center justify-center bg-[#0b0f17]"
+            className="achievement-badge-icon flex h-full w-full items-center justify-center bg-brand-field"
             style={{ clipPath: HEX_CLIP_PATH }}
           >
             <AchievementIcon
@@ -241,7 +241,7 @@ function AchievementCard({
             {unlocked ? "100%" : `${progress}%`}
           </span>
         </div>
-        <div className="h-2 overflow-hidden rounded-full bg-black/50">
+        <div className="h-2 overflow-hidden rounded-full bg-brand-well/50">
           <div
             className={clsx(
               "h-full rounded-full transition-all",
@@ -408,7 +408,7 @@ export default function RankingScreen({
           {[0, 1, 2].map((item) => (
             <div
               key={item}
-              className="rounded-2xl border border-[#151b28] bg-[#06080d] p-5"
+              className="rounded-2xl border border-brand-line-navy bg-brand-panel p-5"
             >
               <Skeleton className="h-3 w-24" />
               <Skeleton className="mt-4 h-7 w-36" />
@@ -416,7 +416,7 @@ export default function RankingScreen({
             </div>
           ))}
         </div>
-        <div className="rounded-2xl border border-[#151b28] bg-[#06080d] p-5">
+        <div className="rounded-2xl border border-brand-line-navy bg-brand-panel p-5">
           <Skeleton className="h-4 w-48" />
           <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {[0, 1, 2, 3].map((item) => (
@@ -440,14 +440,14 @@ export default function RankingScreen({
           type="button"
           aria-label="Ver detalhes da pontuação no fim da página"
           onClick={scrollToPoints}
-          className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] right-4 z-40 inline-flex items-center gap-2 rounded-full border border-brand-gold/40 bg-[#080c14]/95 px-4 py-3 text-xs font-semibold text-brand-gold shadow-lg shadow-black/40 backdrop-blur transition hover:border-brand-gold hover:bg-brand-gold/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold sm:right-7 lg:bottom-7"
+          className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] right-4 z-40 inline-flex items-center gap-2 rounded-full border border-brand-gold/40 bg-brand-panel/95 px-4 py-3 text-xs font-semibold text-brand-gold shadow-lg shadow-black/40 backdrop-blur transition hover:border-brand-gold hover:bg-brand-gold/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold sm:right-7 lg:bottom-7"
         >
           <Icons.Coins size={16} />
           <span>Ver pontuação</span>
           <Icons.ArrowDown size={14} />
         </button>
       )}
-      <section className="relative overflow-hidden rounded-3xl border border-brand-gold/20 bg-[#080c14] p-6 sm:p-8 lg:p-10">
+      <section className="relative overflow-hidden rounded-3xl border border-brand-gold/20 bg-brand-panel p-6 sm:p-8 lg:p-10">
         <div className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full border border-brand-gold/10" />
         <div className="pointer-events-none absolute -right-8 -top-12 h-40 w-40 rounded-full border border-brand-gold/10" />
 
@@ -463,7 +463,7 @@ export default function RankingScreen({
           <div className="mt-1 flex flex-col gap-5 sm:flex-row sm:items-center">
             <AvatarDisplay
               avatarId={user.avatar_id}
-              className="h-24 w-24 rounded-full border-[3px] border-brand-gold shadow-[0_0_28px_rgba(212,175,55,0.2)]"
+              className="h-24 w-24 rounded-full border-[3px] border-brand-gold shadow-[0_0_28px_rgb(var(--brand-glow)/0.2)]"
               emojiClassName="text-5xl"
             />
             <div>
@@ -478,13 +478,13 @@ export default function RankingScreen({
                 interação aproxima você da próxima conquista.
               </p>
               <div className="mt-4 flex flex-wrap items-center gap-2 text-[10px] uppercase tracking-[0.12em]">
-                <span className="rounded-full border border-white/10 bg-black/20 px-3 py-1.5 text-brand-text-muted">
+                <span className="rounded-full border border-brand-ink/10 bg-brand-well/20 px-3 py-1.5 text-brand-text-muted">
                   @{user.username}
                 </span>
                 <span className="rounded-full border border-brand-gold/30 bg-brand-gold/10 px-3 py-1.5 normal-case tracking-normal text-brand-gold">
                   {user.mcoins} MCoins
                 </span>
-                <span className="rounded-full border border-white/10 bg-black/20 px-3 py-1.5 text-brand-text-muted">
+                <span className="rounded-full border border-brand-ink/10 bg-brand-well/20 px-3 py-1.5 text-brand-text-muted">
                   {unlockedCount} conquistas
                 </span>
                 <button
@@ -500,7 +500,7 @@ export default function RankingScreen({
           </div>
 
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-            <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
+            <div className="rounded-2xl border border-brand-ink/10 bg-brand-well/20 p-4">
               <p className="text-[9px] uppercase tracking-[0.16em] text-brand-gold">
                 Comunidade
               </p>
@@ -512,7 +512,7 @@ export default function RankingScreen({
                 dos usuários em MCoins.
               </p>
             </div>
-            <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
+            <div className="rounded-2xl border border-brand-ink/10 bg-brand-well/20 p-4">
               <p className="text-[9px] uppercase tracking-[0.16em] text-sky-300">
                 Conquistas
               </p>
@@ -522,7 +522,7 @@ export default function RankingScreen({
                 conquistas.
               </p>
             </div>
-            <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
+            <div className="rounded-2xl border border-brand-ink/10 bg-brand-well/20 p-4">
               <p className="text-[9px] uppercase tracking-[0.16em] text-rose-300">
                 Seu gênero
               </p>
@@ -530,7 +530,7 @@ export default function RankingScreen({
                 {favoriteGenre || "Ainda descobrindo seu favorito."}
               </p>
             </div>
-            <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
+            <div className="rounded-2xl border border-brand-ink/10 bg-brand-well/20 p-4">
               <p className="text-[9px] uppercase tracking-[0.16em] text-brand-gold">
                 Seu diretor
               </p>
@@ -538,7 +538,7 @@ export default function RankingScreen({
                 {favoriteDirector || "Ainda descobrindo seu favorito."}
               </p>
             </div>
-            <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
+            <div className="rounded-2xl border border-brand-ink/10 bg-brand-well/20 p-4">
               <p className="text-[9px] uppercase tracking-[0.16em] text-purple-300">
                 Maior sequência
               </p>
@@ -592,7 +592,7 @@ export default function RankingScreen({
                   {nextAchievement.progress}%
                 </span>
               </div>
-              <div className="h-2 overflow-hidden rounded-full bg-black/50">
+              <div className="h-2 overflow-hidden rounded-full bg-brand-well/50">
                 <div
                   className="h-full rounded-full bg-brand-gold"
                   style={{ width: `${nextAchievement.progress}%` }}
@@ -632,7 +632,7 @@ export default function RankingScreen({
 
       <section
         id="pontuacao"
-        className="scroll-mt-28 rounded-3xl lg:scroll-mt-23 border border-[#151b28] bg-[#06080d] p-5 sm:p-7"
+        className="scroll-mt-28 rounded-3xl lg:scroll-mt-23 border border-brand-line-navy bg-brand-panel p-5 sm:p-7"
       >
         <div className="flex items-start gap-3">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-brand-gold/30 bg-brand-gold/10 text-brand-gold">
@@ -651,7 +651,7 @@ export default function RankingScreen({
           {MCOIN_RULES.map(([action, points]) => (
             <div
               key={action}
-              className="flex items-center justify-between gap-4 border-b border-white/5 py-2 text-sm"
+              className="flex items-center justify-between gap-4 border-b border-brand-ink/5 py-2 text-sm"
             >
               <span className="text-brand-text-muted">{action}</span>
               <span className="shrink-0 font-semibold text-brand-gold">

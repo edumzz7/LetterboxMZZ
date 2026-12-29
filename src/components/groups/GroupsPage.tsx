@@ -50,7 +50,7 @@ export default function GroupsPage() {
 
   return (
     <div className="animate-in fade-in duration-300">
-      <header className="flex flex-col gap-5 border-b border-white/10 pb-6 sm:flex-row sm:items-end sm:justify-between">
+      <header className="flex flex-col gap-5 border-b border-brand-ink/10 pb-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-xs uppercase tracking-[0.25em] text-brand-gold-alt">
             Comunidade
@@ -85,7 +85,7 @@ export default function GroupsPage() {
 
       <nav
         aria-label="Seções de grupos"
-        className="mt-2 flex overflow-x-auto border-b border-white/10"
+        className="mt-2 flex overflow-x-auto border-b border-brand-ink/10"
       >
         {(
           [
@@ -209,7 +209,7 @@ export default function GroupsPage() {
                 }}
                 maxLength={50}
                 placeholder="Buscar grupos por nome..."
-                className="w-full rounded-2xl border border-[#222] bg-[#090d18] py-3 pl-11 pr-4 text-sm text-brand-text placeholder:text-brand-text-muted/60 focus:border-brand-gold focus:outline-none"
+                className="w-full rounded-2xl border border-brand-line bg-brand-field py-3 pl-11 pr-4 text-sm text-brand-text placeholder:text-brand-text-muted/60 focus:border-brand-gold focus:outline-none"
               />
             </label>
 
@@ -249,7 +249,7 @@ export default function GroupsPage() {
                         setPage((current) => Math.max(1, current - 1))
                       }
                       disabled={page <= 1}
-                      className="rounded-lg px-3 py-2 text-brand-text-muted transition hover:bg-white/5 hover:text-brand-text disabled:pointer-events-none disabled:opacity-40"
+                      className="rounded-lg px-3 py-2 text-brand-text-muted transition hover:bg-brand-ink/5 hover:text-brand-text disabled:pointer-events-none disabled:opacity-40"
                     >
                       Anterior
                     </button>
@@ -262,7 +262,7 @@ export default function GroupsPage() {
                         setPage((current) => Math.min(totalPages, current + 1))
                       }
                       disabled={page >= totalPages}
-                      className="rounded-lg px-3 py-2 text-brand-text-muted transition hover:bg-white/5 hover:text-brand-text disabled:pointer-events-none disabled:opacity-40"
+                      className="rounded-lg px-3 py-2 text-brand-text-muted transition hover:bg-brand-ink/5 hover:text-brand-text disabled:pointer-events-none disabled:opacity-40"
                     >
                       Próxima
                     </button>

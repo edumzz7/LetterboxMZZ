@@ -40,7 +40,7 @@ const itemTag = (item: SharedItem) =>
   item.type === "movie" ? "Filme" : SERIES_SCOPE_TAGS[item.scope ?? "series"];
 
 const filterButtonClass = (active: boolean) =>
-  `rounded-xl border px-2 py-2.5 text-[10px] font-semibold uppercase tracking-[0.14em] transition ${active ? "border-brand-gold/60 bg-brand-gold/10 text-brand-gold" : "border-[#222] bg-[#151515] text-brand-text-muted hover:border-brand-gold/40 hover:text-brand-text"}`;
+  `rounded-xl border px-2 py-2.5 text-[10px] font-semibold uppercase tracking-[0.14em] transition ${active ? "border-brand-gold/60 bg-brand-gold/10 text-brand-gold" : "border-brand-line bg-brand-chip text-brand-text-muted hover:border-brand-gold/40 hover:text-brand-text"}`;
 
 function waitForRenderedImages(element: HTMLElement) {
   const images = Array.from(element.querySelectorAll("img"));
@@ -395,7 +395,7 @@ export default function ShareReviewModal({
     <Dialog.Root open={open} onOpenChange={handleOpenChange}>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 bg-black/80 backdrop-blur-sm z-40" />
-        <Dialog.Content className="fixed left-[50%] top-[50%] z-50 flex max-h-[calc(100dvh-1rem)] w-[calc(100vw-1.5rem)] max-w-xl translate-x-[-50%] translate-y-[-50%] flex-col overflow-hidden rounded-2xl border border-[#222] bg-brand-bg p-4 shadow-lg sm:max-h-[90vh] sm:p-6">
+        <Dialog.Content className="fixed left-[50%] top-[50%] z-50 flex max-h-[calc(100dvh-1rem)] w-[calc(100vw-1.5rem)] max-w-xl translate-x-[-50%] translate-y-[-50%] flex-col overflow-hidden rounded-2xl border border-brand-line bg-brand-bg p-4 shadow-lg sm:max-h-[90vh] sm:p-6">
           <Dialog.Title className="mb-4 flex shrink-0 items-center gap-2 pr-8 text-base uppercase tracking-[0.18em] text-brand-gold sm:text-lg">
             <Instagram size={20} /> Postar no Instagram
           </Dialog.Title>
@@ -475,7 +475,7 @@ export default function ShareReviewModal({
                   value={titleFilter}
                   onChange={(event) => setTitleFilter(event.target.value)}
                   placeholder="Digite o nome da mídia"
-                  className="w-full rounded-xl border border-[#222] bg-[#151515] px-3 py-3 text-sm text-brand-text placeholder-brand-text-muted/50 transition focus:border-brand-gold/40 focus:outline-none"
+                  className="w-full rounded-xl border border-brand-line bg-brand-chip px-3 py-3 text-sm text-brand-text placeholder-brand-text-muted/50 transition focus:border-brand-gold/40 focus:outline-none"
                 />
               </div>
 
@@ -499,9 +499,9 @@ export default function ShareReviewModal({
                         type="button"
                         onClick={() => setSelectedKey(itemKey)}
                         aria-pressed={isSelected}
-                        className={`flex min-w-0 items-center gap-3 rounded-xl border p-2 text-left transition ${isSelected ? "border-brand-gold/70 bg-brand-gold/10" : "border-[#222] bg-[#151515] hover:border-brand-gold/40"}`}
+                        className={`flex min-w-0 items-center gap-3 rounded-xl border p-2 text-left transition ${isSelected ? "border-brand-gold/70 bg-brand-gold/10" : "border-brand-line bg-brand-chip hover:border-brand-gold/40"}`}
                       >
-                        <div className="h-14 w-10 shrink-0 overflow-hidden rounded-md bg-black">
+                        <div className="h-14 w-10 shrink-0 overflow-hidden rounded-md bg-brand-well">
                           {getProxiedImageUrl(item) ? (
                             <img
                               src={getProxiedImageUrl(item) || undefined}
@@ -519,7 +519,7 @@ export default function ShareReviewModal({
                           </span>
                         </span>
                         <span
-                          className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-xs ${isSelected ? "border-brand-gold bg-brand-gold text-brand-bg" : "border-[#444] text-transparent"}`}
+                          className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-xs ${isSelected ? "border-brand-gold bg-brand-gold text-brand-bg" : "border-brand-idle text-transparent"}`}
                           aria-hidden="true"
                         >
                           ✓
@@ -528,7 +528,7 @@ export default function ShareReviewModal({
                     );
                   })}
                   {filteredItems.length === 0 && (
-                    <p className="rounded-xl border border-dashed border-[#333] px-4 py-6 text-center text-sm text-brand-text-muted">
+                    <p className="rounded-xl border border-dashed border-brand-line-strong px-4 py-6 text-center text-sm text-brand-text-muted">
                       {ratedItems.length === 0
                         ? "Você ainda não possui mídias avaliadas para compartilhar."
                         : "Nenhuma mídia avaliada corresponde aos filtros."}
@@ -561,7 +561,7 @@ export default function ShareReviewModal({
                 {generatedImages.length > 1 ? (
                   <button
                     onClick={showPreviousImage}
-                    className="flex h-10 w-10 items-center justify-center rounded-full border border-[#222] bg-[#151515] p-3 text-white transition hover:border-brand-gold/40 hover:text-brand-gold active:scale-95"
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-brand-line bg-brand-chip p-3 text-brand-ink transition hover:border-brand-gold/40 hover:text-brand-gold active:scale-95"
                     title="Versão anterior"
                     aria-label="Versão anterior"
                   >
@@ -589,7 +589,7 @@ export default function ShareReviewModal({
                 {generatedImages.length > 1 ? (
                   <button
                     onClick={showNextImage}
-                    className="flex h-10 w-10 items-center justify-center rounded-full border border-[#222] bg-[#151515] p-3 text-white transition hover:border-brand-gold/40 hover:text-brand-gold active:scale-95"
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-brand-line bg-brand-chip p-3 text-brand-ink transition hover:border-brand-gold/40 hover:text-brand-gold active:scale-95"
                     title="Próxima versão"
                     aria-label="Próxima versão"
                   >
@@ -600,7 +600,7 @@ export default function ShareReviewModal({
                     type="button"
                     onClick={generateAlternateImage}
                     disabled={isGeneratingAlternate}
-                    className="min-w-0 rounded-xl border border-[#333] px-2 py-3 text-[9px] font-semibold uppercase tracking-widest text-brand-text transition hover:border-brand-gold/40 hover:text-brand-gold disabled:opacity-50 sm:px-3 sm:text-[10px]"
+                    className="min-w-0 rounded-xl border border-brand-line-strong px-2 py-3 text-[9px] font-semibold uppercase tracking-widest text-brand-text transition hover:border-brand-gold/40 hover:text-brand-gold disabled:opacity-50 sm:px-3 sm:text-[10px]"
                   >
                     {isGeneratingAlternate ? "Gerando..." : "Sem BG"}
                   </button>
@@ -612,7 +612,7 @@ export default function ShareReviewModal({
                   <button
                     key={idx}
                     onClick={() => setCurrentImageIndex(idx)}
-                    className={`w-2 h-2 rounded-full transition ${idx === currentImageIndex ? "bg-brand-gold w-4" : "bg-[#444]"}`}
+                    className={`w-2 h-2 rounded-full transition ${idx === currentImageIndex ? "bg-brand-gold w-4" : "bg-brand-idle"}`}
                   />
                 ))}
               </div>
@@ -623,13 +623,13 @@ export default function ShareReviewModal({
                     setGeneratedImages([]);
                     setCurrentImageIndex(0);
                   }}
-                  className="min-w-0 rounded-xl border border-[#333] px-2 py-3 text-[10px] uppercase tracking-widest text-brand-text transition hover:border-brand-gold/40 sm:px-4 sm:text-xs sm:tracking-[0.14em]"
+                  className="min-w-0 rounded-xl border border-brand-line-strong px-2 py-3 text-[10px] uppercase tracking-widest text-brand-text transition hover:border-brand-gold/40 sm:px-4 sm:text-xs sm:tracking-[0.14em]"
                 >
                   Voltar
                 </button>
                 <button
                   onClick={handleDownload}
-                  className="flex min-w-0 items-center justify-center gap-1 rounded-xl border border-[#333] bg-white/10 px-2 py-3 text-[10px] font-bold uppercase tracking-widest text-brand-text transition hover:bg-white/20 sm:gap-2 sm:px-4 sm:text-xs sm:tracking-[0.14em]"
+                  className="flex min-w-0 items-center justify-center gap-1 rounded-xl border border-brand-line-strong bg-brand-ink/10 px-2 py-3 text-[10px] font-bold uppercase tracking-widest text-brand-text transition hover:bg-brand-ink/20 sm:gap-2 sm:px-4 sm:text-xs sm:tracking-[0.14em]"
                 >
                   <Download size={14} /> <span>Baixar</span>
                 </button>

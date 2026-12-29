@@ -89,14 +89,14 @@ export default function InviteUserInput({
         aria-activedescendant={
           activeIndex >= 0 ? `group-invite-option-${activeIndex}` : undefined
         }
-        className="w-full rounded-2xl border border-[#222] bg-[#090d18] px-4 py-2.5 text-sm text-brand-text placeholder:text-brand-text-muted/60 focus:border-brand-gold focus:outline-none disabled:opacity-50"
+        className="w-full rounded-2xl border border-brand-line bg-brand-field px-4 py-2.5 text-sm text-brand-text placeholder:text-brand-text-muted/60 focus:border-brand-gold focus:outline-none disabled:opacity-50"
       />
       {showList && (
         <ul
           id="group-invite-suggestions"
           role="listbox"
           aria-label="Sugestões de usuários"
-          className="absolute left-0 right-0 top-[calc(100%+6px)] z-30 max-h-72 overflow-y-auto rounded-xl border border-[#222] bg-brand-card p-1 shadow-[0_18px_40px_rgba(0,0,0,0.5)]"
+          className="absolute left-0 right-0 top-[calc(100%+6px)] z-30 max-h-72 overflow-y-auto rounded-xl border border-brand-line bg-brand-card p-1 shadow-[0_18px_40px_rgb(var(--brand-shade)/0.5)]"
         >
           {suggestions.map((user, index) => (
             <li
@@ -111,7 +111,7 @@ export default function InviteUserInput({
               }}
               className={clsx(
                 "flex cursor-pointer items-center gap-2.5 rounded-md px-2.5 py-2 transition",
-                index === activeIndex ? "bg-brand-gold/10" : "hover:bg-white/5",
+                index === activeIndex ? "bg-brand-gold/10" : "hover:bg-brand-ink/5",
               )}
             >
               <AvatarDisplay

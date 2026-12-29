@@ -1,0 +1,283 @@
+/* Matinê: o tema claro. Só troca valores; o tema escuro (Noturna) é o padrão em index.css. */
+
+/* .brand-paper devolve o papel claro a painéis que abrem de dentro do cabeçalho azul. */
+[data-theme="light"],
+[data-theme="light"] .brand-paper {
+  --color-brand-bg: #e5dbc8;
+  --color-brand-panel: #f3ede0;
+  --color-brand-card: #fbf8f1;
+  --color-brand-field: #fbf8f1;
+  --color-brand-inner: #fbf8f1;
+  --color-brand-raised: #fbf8f1;
+  --color-brand-well: #fbf8f1;
+  --color-brand-card-light: #dacdb4;
+  --color-brand-chip: #dacdb4;
+  --color-brand-active: #dacdb4;
+  --color-brand-hover: #dacdb4;
+
+  --color-brand-line-soft: #cfc2a8;
+  --color-brand-line: #cfc2a8;
+  --color-brand-line-navy: #cfc2a8;
+  --color-brand-line-navy-strong: #cfc2a8;
+  --color-brand-line-strong: #8a7b5c;
+  --color-brand-line-hover: #8a7b5c;
+  --color-brand-faint: #a8987a;
+  --color-brand-idle: #8a7b5c;
+
+  --color-brand-ink: #0f1e3a;
+  --color-brand-text: #0f1e3a;
+  --color-brand-text-muted: #4a5164;
+
+  /* Dourado preenche; como letra, borda ou foco ele some no bege e vira latão. */
+  --text-color-brand-gold: #74500a;
+  --text-color-brand-gold-alt: #74500a;
+  --text-color-brand-bg: #0f1e3a;
+  --border-color-brand-gold: #74500a;
+  --border-color-brand-gold-alt: #74500a;
+  --ring-color-brand-gold: #74500a;
+  --outline-color-brand-gold: #74500a;
+  --text-color-yellow-400: #74500a;
+  --fill-yellow-400: #e0b22e;
+
+  --brand-shade: 175 161 136;
+  --box-shadow-color-black: #afa188;
+}
+
+[data-theme="light"] {
+  /* Mesmas famílias de cor do Tailwind, escurecidas para ler sobre papel. */
+  --color-red-100: #a50957;
+  --color-red-200: #a50957;
+  --color-red-300: #a50957;
+  --color-red-400: #a50957;
+  --color-red-500: #a50957;
+  --color-rose-300: #a50957;
+  --color-emerald-300: #095346;
+  --color-emerald-500: #095346;
+  --color-green-400: #095346;
+  --color-green-500: #095346;
+  --color-green-600: #095346;
+  --color-green-950: #8fc4b4;
+  --color-sky-300: #115b9c;
+  --color-sky-400: #115b9c;
+  --color-sky-500: #115b9c;
+  --color-sky-950: #a9cbe6;
+  --color-purple-300: #51279b;
+  --color-purple-400: #51279b;
+  --color-purple-500: #51279b;
+  --color-purple-950: #cbbbe8;
+  --color-slate-100: #4f5b6b;
+  --color-slate-200: #4f5b6b;
+  --color-slate-300: #4f5b6b;
+  --color-slate-400: #4f5b6b;
+  --color-slate-500: #4f5b6b;
+  --color-slate-800: #cdd2d8;
+  --color-slate-900: #cdd2d8;
+  --color-gray-400: #4f5b6b;
+  --color-gray-500: #4f5b6b;
+  --color-gray-950: #cdd2d8;
+  --color-amber-200: #74500a;
+  --color-amber-300: #74500a;
+  --color-amber-400: #74500a;
+  --color-yellow-500: #74500a;
+  --color-yellow-600: #74500a;
+  --color-yellow-950: #e9d48a;
+
+  --background-image-brand-auth: linear-gradient(#f3ede0, #f3ede0);
+  --background-image-brand-stage: linear-gradient(#f3ede0, #f3ede0);
+  --background-image-brand-release: linear-gradient(#f3ede0, #f3ede0);
+}
+
+/* O cabeçalho é o azul da marca nos dois temas. */
+[data-theme="light"] .brand-marquee {
+  --color-brand-panel: #0f1e3a;
+  --color-brand-well: #1b2c4d;
+  --color-brand-line: #33466c;
+  --color-brand-line-navy: #d4af37;
+  --color-brand-ink: #ffffff;
+  --color-brand-text: #e0e0e0;
+  --color-brand-text-muted: #b9c0ce;
+  --text-color-brand-gold: #d4af37;
+  --text-color-brand-gold-alt: #d9b978;
+  --border-color-brand-gold: #d4af37;
+  --ring-color-brand-gold: #d4af37;
+  --outline-color-brand-gold: #d4af37;
+}
+
+[data-theme="light"] .brand-paper {
+  color: var(--color-brand-text);
+}
+
+/* Microfuros de tela de cinema, só no fundo da página. */
+[data-theme="light"] .min-h-screen.bg-brand-bg {
+  background-image: radial-gradient(
+    circle,
+    rgb(92 66 20 / 0.11) 0.75px,
+    transparent 1.1px
+  );
+  background-size: 9px 9px;
+}
+
+/* Dourado puro quase se mistura ao bege: o botão ganha contorno. */
+[data-theme="light"] :is(a, button).bg-brand-gold {
+  box-shadow: inset 0 0 0 1px #9a7415;
+}
+
+[data-theme="light"]
+  :is(input, select, textarea).border-brand-line:not(:focus, .brand-marquee *) {
+  border-color: var(--color-brand-line-strong);
+}
+
+[data-theme="light"] ::placeholder {
+  color: var(--color-brand-text-muted);
+}
+
+[data-theme="light"] .scrollbar-custom,
+[data-theme="light"] .scrollbar-custom::-webkit-scrollbar-track {
+  scrollbar-color: #8a7b5c #dacdb4;
+  background-color: transparent;
+}
+
+/* No bege, o texto secundário não tem folga de contraste para ficar translúcido. */
+[data-theme="light"] .text-brand-text-muted\/70 {
+  color: var(--color-brand-text-muted);
+}
+
+/* Faixa azul perfurada atrás das páginas de detalhe; aparece quando não há foto. */
+[data-theme="light"] .brand-band {
+  background: radial-gradient(
+      circle,
+      rgb(212 175 55 / 0.38) 0.9px,
+      transparent 1.3px
+    )
+    0 0 / 9px 9px #0f1e3a;
+}
+
+/* A foto da home vira uma tela emoldurada, ao lado do texto. Qualquer foto 16:9 serve. */
+[data-theme="light"] .brand-hero {
+  position: static;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+  min-height: 0;
+  translate: none;
+  overflow: visible;
+  background: none;
+
+  & picture {
+    width: 100%;
+  }
+
+  & img {
+    position: static;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    scale: none;
+    object-position: center;
+    border: 6px solid var(--color-brand-field);
+    border-radius: 1.25rem;
+    box-shadow:
+      0 0 0 1px var(--color-brand-line),
+      0 18px 40px rgb(var(--brand-shade) / 0.7);
+  }
+
+  & > div {
+    min-height: 0;
+    padding: 1rem 0;
+  }
+
+  @media (width >= 64rem) {
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: 3rem;
+
+    & picture {
+      flex: none;
+      width: 54%;
+    }
+  }
+}
+
+/* No claro, o véu lateral dos carrosséis vira mancha: fica só o botão redondo. */
+[data-theme="light"] .brand-arrow {
+  inset-block: 40% auto;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--color-brand-line-strong);
+  border-radius: 9999px;
+  background: var(--color-brand-field);
+  opacity: 1;
+  backdrop-filter: none;
+}
+
+/* Sobre o fundo escurecido dos modais, sombra clara vira brilho. */
+[data-theme="light"] .fixed:is([role="dialog"], [role="alertdialog"]) {
+  --brand-shade: 0 0 0;
+  --box-shadow-color-black: #000000;
+}
+
+[data-theme="light"] :is(input, select, textarea).bg-brand-chip {
+  background-color: var(--color-brand-field);
+}
+
+[data-theme="light"] :is(input, select, textarea):focus:not(.brand-marquee *) {
+  border-color: var(--border-color-brand-gold);
+}
+
+/* Foco do teclado: latão no papel, dourado no cabeçalho. */
+[data-theme="light"] {
+  & :focus-visible:not([role="dialog"], [role="alertdialog"], [role="menu"]),
+  & div:has(> a.h-full:focus-visible),
+  & div:has(> :is(input, textarea).bg-transparent:focus-visible) {
+    outline: 2px solid var(--outline-color-brand-gold);
+    outline-offset: 2px;
+  }
+
+  & div > :is(input, textarea).bg-transparent:focus-visible {
+    outline: none;
+  }
+
+  /* Dentro de caixas que cortam a sobra, o contorno vai para dentro. */
+  & :is(.overflow-hidden, .overflow-x-auto) > :focus-visible {
+    outline-offset: -3px;
+  }
+
+  /* A página atual não depende só da cor. */
+  & aside [aria-current="page"] {
+    position: relative;
+    border-start-start-radius: 3px;
+    border-end-start-radius: 3px;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 5px;
+      border-radius: 2px;
+      background: var(--border-color-brand-gold);
+    }
+  }
+}
+
+/* Filme, série e artista: título e botões ficam sobre a foto escurecida e, se crescerem, sobem.
+   A altura é a da sobreposição do pôster (md:-mt-40); artista usa --over-photo. No celular, seguem no papel. */
+@media (width >= 48rem) {
+  [data-theme="light"] .brand-over-photo {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 1.25rem;
+    width: 100%;
+    height: var(--over-photo, 10rem);
+    padding-bottom: 1.25rem;
+
+    --color-brand-well: #000000;
+    --color-brand-line: #222222;
+    --color-brand-text: #ffffff;
+    --color-brand-text-muted: #d6d6d6;
+    --text-color-brand-gold: #d4af37;
+    --text-color-brand-gold-alt: #d9b978;
+    --border-color-brand-gold: #d4af37;
+    --outline-color-brand-gold: #d4af37;
+  }
+}

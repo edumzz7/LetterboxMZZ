@@ -46,8 +46,8 @@ export default function ReviewInteractions({
   }
 
   return (
-    <div className="mt-4 border-t border-white/10 pt-3 sm:pt-4">
-      <div className="grid grid-cols-3 gap-1 rounded-xl bg-black/20 p-1 sm:flex sm:flex-wrap sm:gap-2 sm:bg-transparent sm:p-0">
+    <div className="mt-4 border-t border-brand-ink/10 pt-3 sm:pt-4">
+      <div className="grid grid-cols-3 gap-1 rounded-xl bg-brand-well/20 p-1 sm:flex sm:flex-wrap sm:gap-2 sm:bg-transparent sm:p-0">
         {(
           [
             { value: "like", label: "Concordar", Icon: ThumbsUp },
@@ -61,7 +61,7 @@ export default function ReviewInteractions({
             aria-pressed={reaction === value}
             disabled={vote.isPending}
             onClick={() => vote.mutate(reaction === value ? null : value)}
-            className={`flex min-h-8 min-w-0 flex-col items-center justify-center gap-0.5 rounded-lg border px-1 py-0.5 sm:py-2 text-[11px] font-medium transition disabled:cursor-wait disabled:opacity-60 active:scale-95 sm:min-h-10 sm:flex-row sm:gap-2 sm:px-3 sm:text-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold ${reaction === value ? "border-brand-gold/40 bg-brand-gold/10 text-brand-gold" : "border-transparent text-brand-text-muted hover:border-brand-gold/30 hover:text-brand-text sm:border-white/10"}`}
+            className={`flex min-h-8 min-w-0 flex-col items-center justify-center gap-0.5 rounded-lg border px-1 py-0.5 sm:py-2 text-[11px] font-medium transition disabled:cursor-wait disabled:opacity-60 active:scale-95 sm:min-h-10 sm:flex-row sm:gap-2 sm:px-3 sm:text-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold ${reaction === value ? "border-brand-gold/40 bg-brand-gold/10 text-brand-gold" : "border-transparent text-brand-text-muted hover:border-brand-gold/30 hover:text-brand-text sm:border-brand-ink/10"}`}
           >
             <span className="flex items-center gap-1.5">
               <Icon size={17} />
@@ -79,7 +79,7 @@ export default function ReviewInteractions({
           aria-expanded={isOpen}
           aria-controls={commentsId}
           onClick={() => setIsOpen((current) => !current)}
-          className={`flex min-h-8 min-w-0 flex-col items-center justify-center gap-0.5 rounded-lg border px-1 py-0.5 sm:py-2 text-[11px] font-medium transition active:scale-95 sm:min-h-10 sm:flex-row sm:gap-2 sm:px-3 sm:text-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold ${isOpen ? "border-brand-gold/40 bg-brand-gold/10 text-brand-gold" : "border-transparent text-brand-text-muted hover:text-brand-text sm:border-white/10"}`}
+          className={`flex min-h-8 min-w-0 flex-col items-center justify-center gap-0.5 rounded-lg border px-1 py-0.5 sm:py-2 text-[11px] font-medium transition active:scale-95 sm:min-h-10 sm:flex-row sm:gap-2 sm:px-3 sm:text-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold ${isOpen ? "border-brand-gold/40 bg-brand-gold/10 text-brand-gold" : "border-transparent text-brand-text-muted hover:text-brand-text sm:border-brand-ink/10"}`}
         >
           <span className="flex items-center gap-1.5">
             <MessageCircle size={17} />
@@ -100,7 +100,7 @@ export default function ReviewInteractions({
       {(isOpen || commentCount > 0) && (
         <div
           id={commentsId}
-          className="mt-4 space-y-4 border-t border-white/5 pt-4"
+          className="mt-4 space-y-4 border-t border-brand-ink/5 pt-4"
         >
           <div aria-live="polite" className="space-y-3">
             {commentsQuery.isLoading && (
@@ -142,7 +142,7 @@ export default function ReviewInteractions({
                       null,
                     ).avatarId
                   }
-                  className="h-8 w-8 shrink-0 border border-white/10"
+                  className="h-8 w-8 shrink-0 border border-brand-ink/10"
                   emojiClassName="text-sm"
                 />
                 <div className="min-w-0 flex-1 rounded-2xl rounded-tl-sm bg-brand-card p-3">
@@ -169,7 +169,7 @@ export default function ReviewInteractions({
                 aria-expanded={false}
                 aria-controls={commentsId}
                 onClick={() => setIsOpen(true)}
-                className="min-h-11 w-full rounded-xl border border-white/10 px-3 py-2 text-xs text-brand-text-muted transition hover:border-brand-gold/30 hover:text-brand-text"
+                className="min-h-11 w-full rounded-xl border border-brand-ink/10 px-3 py-2 text-xs text-brand-text-muted transition hover:border-brand-gold/30 hover:text-brand-text"
               >
                 Ver mais comentários
               </button>
@@ -179,7 +179,7 @@ export default function ReviewInteractions({
                 type="button"
                 disabled={commentsQuery.isFetchingNextPage}
                 onClick={() => void commentsQuery.fetchNextPage()}
-                className="min-h-11 w-full rounded-xl border border-white/10 px-3 py-2 text-xs text-brand-text-muted disabled:opacity-50"
+                className="min-h-11 w-full rounded-xl border border-brand-ink/10 px-3 py-2 text-xs text-brand-text-muted disabled:opacity-50"
               >
                 {commentsQuery.isFetchingNextPage
                   ? "Carregando…"
@@ -190,7 +190,7 @@ export default function ReviewInteractions({
           {isOpen && (
             <form
               onSubmit={addComment}
-              className="space-y-3 rounded-2xl border border-white/10 bg-brand-card/50 p-3 sm:p-4"
+              className="space-y-3 rounded-2xl border border-brand-ink/10 bg-brand-card/50 p-3 sm:p-4"
             >
               <label
                 htmlFor={inputId}
@@ -207,7 +207,7 @@ export default function ReviewInteractions({
                 rows={3}
                 enterKeyHint="enter"
                 placeholder="Compartilhe o que achou desta resenha…"
-                className="block min-h-24 w-full resize-y rounded-xl border border-white/10 bg-black/25 px-3 py-3 text-base sm:text-sm text-brand-text placeholder:text-brand-text-muted focus:border-brand-gold/50 focus:outline-none"
+                className="block min-h-24 w-full resize-y rounded-xl border border-brand-ink/10 bg-brand-well/25 px-3 py-3 text-base sm:text-sm text-brand-text placeholder:text-brand-text-muted focus:border-brand-gold/50 focus:outline-none"
               />
               <div className="flex items-center justify-between gap-3">
                 <span className="text-[11px] text-brand-text-muted">

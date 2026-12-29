@@ -5,7 +5,7 @@ import AvatarDisplay from "../layout/AvatarDisplay";
 export default function PublicProfile({ user }: { user: RankedUser }) {
   return (
     <main className="mx-auto w-full max-w-2xl px-3 py-10 sm:px-6">
-      <section className="rounded-3xl border border-[#151b28] bg-[#06080d] p-7 text-center sm:p-10">
+      <section className="rounded-3xl border border-brand-line-navy bg-brand-panel p-7 text-center sm:p-10">
         <AvatarDisplay
           avatarId={user.avatar_id}
           className="mx-auto h-20 w-20 border border-brand-gold/40"
@@ -18,7 +18,7 @@ export default function PublicProfile({ user }: { user: RankedUser }) {
           {user.display_name || user.username}
         </h1>
         <p className="mt-1 text-sm text-brand-text-muted">@{user.username}</p>
-        <div className="mx-auto mt-7 flex max-w-sm justify-center gap-8 border-t border-white/10 pt-6">
+        <div className="mx-auto mt-7 flex max-w-sm justify-center gap-8 border-t border-brand-ink/10 pt-6">
           <div>
             <p className="text-2xl text-brand-gold">#{user.rank}</p>
             <p className="mt-1 text-[10px] uppercase tracking-[0.16em] text-brand-text-muted">

@@ -54,7 +54,7 @@ export default function OscarPredictionSearch({
 
   return (
     <div className="flex flex-col gap-2">
-      <label className="flex items-center gap-2 border-b border-white/10 pb-2">
+      <label className="flex items-center gap-2 border-b border-brand-ink/10 pb-2">
         <Search size={16} className="text-brand-text-muted" />
         <input
           value={query}

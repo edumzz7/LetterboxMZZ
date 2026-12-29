@@ -113,7 +113,7 @@ function MediaRow({
                   key={`${item.media_type}-${item.id}`}
                   className="group w-41.5 shrink-0 text-left"
                 >
-                  <div className="aspect-2/3 overflow-hidden rounded-xl border border-[#222] bg-brand-card transition duration-300 group-hover:-translate-y-1 group-hover:border-brand-gold">
+                  <div className="aspect-2/3 overflow-hidden rounded-xl border border-brand-line bg-brand-card transition duration-300 group-hover:-translate-y-1 group-hover:border-brand-gold">
                     {item.poster_path ? (
                       <TmdbImage
                         src={`https://image.tmdb.org/t/p/w500${item.poster_path}`}
@@ -145,7 +145,7 @@ function MediaRow({
               type="button"
               onClick={() => scrollByPage(-1)}
               aria-label="Ver capas anteriores"
-              className="absolute inset-y-0 left-0 z-10 w-10 border-r border-white/10 bg-black/35 text-brand-text opacity-70 backdrop-blur-sm transition hover:opacity-100 hover:text-brand-gold"
+              className="brand-arrow absolute inset-y-0 left-0 z-10 w-10 border-r border-brand-ink/10 bg-brand-well/35 text-brand-text opacity-70 backdrop-blur-sm transition hover:opacity-100 hover:text-brand-gold"
             >
               <ChevronLeft size={20} className="mx-auto" />
             </button>
@@ -155,7 +155,7 @@ function MediaRow({
               type="button"
               onClick={() => scrollByPage(1)}
               aria-label="Ver mais capas"
-              className="absolute inset-y-0 right-0 z-10 w-10 border-l border-white/10 bg-black/35 text-brand-text opacity-70 backdrop-blur-sm transition hover:opacity-100 hover:text-brand-gold"
+              className="brand-arrow absolute inset-y-0 right-0 z-10 w-10 border-l border-brand-ink/10 bg-brand-well/35 text-brand-text opacity-70 backdrop-blur-sm transition hover:opacity-100 hover:text-brand-gold"
             >
               <ChevronRight size={20} className="mx-auto" />
             </button>
@@ -208,7 +208,7 @@ export default function PublicHome({
 
   return (
     <main className="mx-auto w-full max-w-[1700px] space-y-12 overflow-x-hidden px-3 py-7 sm:px-6 lg:px-8 lg:py-10">
-      <section className="relative left-1/2 min-h-90 w-screen -translate-x-1/2 overflow-hidden bg-[#06080d] sm:min-h-107.5">
+      <section className="brand-hero relative left-1/2 min-h-90 w-screen -translate-x-1/2 overflow-hidden bg-brand-panel sm:min-h-107.5">
         <picture>
           <source media="(max-width: 639px)" srcSet={homeHeroMobile} />
           <img
@@ -218,9 +218,9 @@ export default function PublicHome({
             className="absolute inset-0 h-full w-full origin-[68%_32%] scale-[1.8] object-cover object-[68%_25%] sm:origin-center sm:scale-100 sm:object-[center_25%]"
           />
         </picture>
-        <div className="absolute inset-0 bg-linear-to-r from-[#05080f] via-[#071326]/94 via-52% to-[#071326]/10" />
-        <div className="absolute inset-0 bg-linear-to-t from-[#05080f]/40 via-transparent to-[#05080f]/20" />
-        <div className="absolute inset-0 [background:linear-gradient(to_right,#06080d_0%,transparent_15%,transparent_85%,#06080d_100%)]" />
+        <div className="absolute inset-0 bg-linear-to-r from-[#05080f] via-[#071326]/94 via-52% to-[#071326]/10 light:hidden" />
+        <div className="absolute inset-0 bg-linear-to-t from-[#05080f]/40 via-transparent to-[#05080f]/20 light:hidden" />
+        <div className="absolute inset-0 [background:linear-gradient(to_right,#06080d_0%,transparent_15%,transparent_85%,#06080d_100%)] light:hidden" />
         <div className="relative z-10 mx-auto flex min-h-90 w-full max-w-[1700px] flex-col justify-center px-3 py-10 sm:min-h-107.5 sm:px-6 lg:px-8">
           <div className="max-w-xl">
             <p className="text-xs uppercase tracking-[0.25em] text-brand-gold-alt">
@@ -245,7 +245,7 @@ export default function PublicHome({
           </div>
         </div>
       </section>{" "}
-      <section className="rounded-3xl border border-[#151b28] bg-[#06080d] p-5 sm:p-7">
+      <section className="rounded-3xl border border-brand-line-navy bg-brand-panel p-5 sm:p-7">
         <div className="mb-5 flex items-center gap-3">
           <Trophy size={19} className="text-brand-gold" />
           <div>
@@ -262,7 +262,7 @@ export default function PublicHome({
             Array.from({ length: 5 }, (_, index) => (
               <div
                 key={index}
-                className="h-16 animate-pulse rounded-2xl border border-white/5 bg-white/5"
+                className="h-16 animate-pulse rounded-2xl border border-brand-ink/5 bg-brand-ink/5"
               />
             ))
           ) : ranking.length ? (
@@ -270,7 +270,7 @@ export default function PublicHome({
               <Link
                 href={`/${user.username}`}
                 key={user.username}
-                className="flex items-center gap-3 rounded-2xl border border-white/5 bg-black/20 p-3 text-left transition hover:border-brand-gold/40 hover:bg-brand-gold/5"
+                className="flex items-center gap-3 rounded-2xl border border-brand-ink/5 bg-brand-well/20 p-3 text-left transition hover:border-brand-gold/40 hover:bg-brand-gold/5"
               >
                 <span className="text-lg text-brand-gold">{user.rank}</span>
                 <AvatarDisplay
@@ -316,7 +316,7 @@ export default function PublicHome({
             {Array.from({ length: 3 }, (_, index) => (
               <div
                 key={index}
-                className="h-36 animate-pulse rounded-2xl border border-white/5 bg-white/5"
+                className="h-36 animate-pulse rounded-2xl border border-brand-ink/5 bg-brand-ink/5"
               />
             ))}
           </div>
@@ -325,12 +325,12 @@ export default function PublicHome({
             {recentReviews.map((item) => (
               <article
                 key={item.id}
-                className="flex min-w-0 items-start gap-3 rounded-2xl border border-[#222] bg-[#111] p-4 transition-colors hover:border-brand-gold/20"
+                className="flex min-w-0 items-start gap-3 rounded-2xl border border-brand-line bg-brand-inner p-4 transition-colors hover:border-brand-gold/20"
               >
                 <img
                   src={getReviewReaction(Number(item.rating) || 0)}
                   alt={`Reação para nota ${Number(item.rating || 0).toFixed(1)} de 5`}
-                  className="h-10 w-10 shrink-0 object-contain pt-1 sm:h-12 sm:w-12"
+                  className="h-10 w-10 shrink-0 object-contain light:rounded-full light:bg-brand-chip pt-1 sm:h-12 sm:w-12"
                   loading="lazy"
                 />
                 <div className="min-w-0 flex-1">
@@ -382,11 +382,11 @@ export default function PublicHome({
             ))}
           </div>
         ) : recentReviewsQuery.isError ? (
-          <div className="rounded-2xl border border-[#222] bg-[#111] p-6 text-center text-sm text-brand-text-muted">
+          <div className="rounded-2xl border border-brand-line bg-brand-inner p-6 text-center text-sm text-brand-text-muted">
             Não foi possível carregar as resenhas agora.
           </div>
         ) : (
-          <div className="rounded-2xl border border-[#222] bg-[#111] p-6 text-center text-sm text-brand-text-muted">
+          <div className="rounded-2xl border border-brand-line bg-brand-inner p-6 text-center text-sm text-brand-text-muted">
             Ainda não há resenhas recentes para exibir.
           </div>
         )}

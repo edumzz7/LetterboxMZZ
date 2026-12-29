@@ -101,7 +101,7 @@ export default function CineMatchPage({ currentUserId, users }: Props) {
 
   return (
     <main className="mx-auto flex w-full max-w-5xl flex-col gap-6 pb-12">
-      <header className="rounded-2xl border border-[#151b28] bg-[#06080d] p-5 sm:p-8">
+      <header className="rounded-2xl border border-brand-line-navy bg-brand-panel p-5 sm:p-8">
         <div className="flex items-center gap-3 text-brand-gold">
           <Shuffle size={21} />
           <span className="text-xs font-semibold uppercase tracking-[0.25em]">
@@ -121,7 +121,7 @@ export default function CineMatchPage({ currentUserId, users }: Props) {
             <select
               value={partnerId}
               onChange={(event) => setPartnerId(event.target.value)}
-              className="mt-2 w-full cursor-pointer rounded-lg border border-[#252a35] bg-[#111520] p-3 text-sm normal-case tracking-normal text-white"
+              className="mt-2 w-full cursor-pointer rounded-lg border border-brand-line-navy-strong bg-brand-raised p-3 text-sm normal-case tracking-normal text-brand-ink"
             >
               <option value="">Selecione uma pessoa</option>
               {partners.map((user) => (
@@ -143,7 +143,7 @@ export default function CineMatchPage({ currentUserId, users }: Props) {
                     setGenreId(null);
                   }}
                   aria-pressed={mediaType === type}
-                  className={`flex flex-1 cursor-pointer items-center justify-center gap-1 rounded-lg border p-3 text-sm normal-case tracking-normal ${mediaType === type ? "border-brand-gold bg-brand-gold/10 text-brand-gold" : "border-[#252a35] text-white"}`}
+                  className={`flex flex-1 cursor-pointer items-center justify-center gap-1 rounded-lg border p-3 text-sm normal-case tracking-normal ${mediaType === type ? "border-brand-gold bg-brand-gold/10 text-brand-gold" : "border-brand-line-navy-strong text-brand-ink"}`}
                 >
                   {type === "movie" ? <Film size={15} /> : <Tv size={15} />}
                   {type === "movie" ? "Filmes" : "Séries"}
@@ -160,7 +160,7 @@ export default function CineMatchPage({ currentUserId, users }: Props) {
                   event.target.value ? Number(event.target.value) : null,
                 )
               }
-              className="mt-2 w-full cursor-pointer rounded-lg border border-[#252a35] bg-[#111520] p-3 text-sm normal-case tracking-normal text-white"
+              className="mt-2 w-full cursor-pointer rounded-lg border border-brand-line-navy-strong bg-brand-raised p-3 text-sm normal-case tracking-normal text-brand-ink"
             >
               <option value="">Surpreenda-me</option>
               {(genreQuery.data || []).map((genre) => (
@@ -251,7 +251,7 @@ export default function CineMatchPage({ currentUserId, users }: Props) {
                 <button
                   type="button"
                   onClick={() => draw(true)}
-                  className="cursor-pointer rounded border border-white/20 px-3 py-2 text-xs hover:border-brand-gold"
+                  className="cursor-pointer rounded border border-brand-ink/20 px-3 py-2 text-xs hover:border-brand-gold"
                 >
                   Nova sugestão
                 </button>

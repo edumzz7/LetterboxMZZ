@@ -164,7 +164,7 @@ export default function PersonDetailScreen({
 
   return (
     <div className="flex-1 min-w-0 animate-in fade-in duration-500">
-      <div className="relative -mx-4 sm:-mx-7 lg:-mx-9 -mt-4 sm:-mt-7 lg:-mt-9 h-44 sm:h-52 lg:h-56 overflow-hidden rounded-t-3xl bg-[#090d16]">
+      <div className="brand-band relative -mx-4 sm:-mx-7 lg:-mx-9 -mt-4 sm:-mt-7 lg:-mt-9 h-44 sm:h-52 lg:h-56 overflow-hidden rounded-t-3xl bg-brand-field">
         {heroPhotoUrl && (
           <>
             <TmdbImage
@@ -174,20 +174,20 @@ export default function PersonDetailScreen({
               loading="eager"
               className="h-full w-full object-cover object-top opacity-40 blur-[1px] scale-110"
             />
-            <div className="absolute inset-0 bg-linear-to-t from-black via-black/60 to-transparent" />
+            <div className="absolute inset-0 bg-linear-to-t from-black via-black/60 to-transparent light:bg-[linear-gradient(to_top,#000,rgb(0_0_0/0.75)_10rem,transparent)] light:max-md:hidden" />
           </>
         )}
         <button
           type="button"
           onClick={handleBack}
-          className="absolute left-6 top-6 z-10 flex cursor-pointer items-center gap-2 rounded-xl border border-white/10 bg-black/60 px-4 py-2 text-xs uppercase tracking-widest text-brand-text backdrop-blur-md transition-all hover:border-brand-gold/30 hover:text-brand-gold"
+          className="brand-marquee absolute left-6 top-6 z-10 flex cursor-pointer items-center gap-2 rounded-xl border border-white/10 bg-black/60 px-4 py-2 text-xs uppercase tracking-widest text-brand-text backdrop-blur-md transition-all hover:border-brand-gold/30 hover:text-brand-gold"
         >
           <ArrowLeft size={14} /> Voltar
         </button>
       </div>
 
       <div className="relative z-10 flex flex-col items-center gap-6 px-0 sm:px-4 -mt-16 sm:-mt-20 lg:-mt-24 md:items-start md:flex-row">
-        <div className="mx-auto flex h-56 w-44 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-[#222] bg-[#050811] shadow-2xl shadow-black/80 md:mx-0 sm:h-64 sm:w-48">
+        <div className="mx-auto flex h-56 w-44 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-brand-line bg-brand-panel shadow-2xl shadow-black/80 md:mx-0 sm:h-64 sm:w-48">
           {photoUrl ? (
             <TmdbImage
               src={photoUrl}
@@ -196,23 +196,25 @@ export default function PersonDetailScreen({
               className="h-full w-full object-cover"
             />
           ) : (
-            <UserRound className="text-[#333]" size={42} />
+            <UserRound className="text-brand-faint" size={42} />
           )}
         </div>
 
-        <div className="flex w-full min-w-0 flex-1 flex-col items-center gap-5 text-center md:items-start md:pt-8 md:text-left">
-          <div className="w-full text-center md:text-left">
-            <p className="mb-2 text-[10px] uppercase tracking-[0.25em] text-brand-gold-alt">
-              {isActorPage ? "Ator / atriz" : "Diretor / diretora"}
-            </p>
-            <h1 className="wrap-break-word text-center text-3xl font-extralight uppercase tracking-wide text-brand-text sm:text-4xl md:text-left md:text-5xl">
-              {person.name}
-            </h1>
-            {person.known_for_department && (
-              <p className="mt-2 text-xs uppercase tracking-widest text-brand-text-muted">
-                {person.known_for_department}
+        <div className="flex w-full min-w-0 flex-1 flex-col items-center gap-5 text-center md:items-start md:pt-8 md:text-left light:md:pt-0">
+          <div className="brand-over-photo contents light:[--over-photo:5rem] light:lg:[--over-photo:6rem]">
+            <div className="w-full text-center md:text-left">
+              <p className="mb-2 text-[10px] uppercase tracking-[0.25em] text-brand-gold-alt">
+                {isActorPage ? "Ator / atriz" : "Diretor / diretora"}
               </p>
-            )}
+              <h1 className="wrap-break-word text-center text-3xl font-extralight uppercase tracking-wide text-brand-text sm:text-4xl md:text-left md:text-5xl">
+                {person.name}
+              </h1>
+              {person.known_for_department && (
+                <p className="mt-2 text-xs uppercase tracking-widest text-brand-text-muted">
+                  {person.known_for_department}
+                </p>
+              )}
+            </div>
           </div>
 
           <FavoritePersonButton
@@ -226,7 +228,7 @@ export default function PersonDetailScreen({
           />
 
           <div className="mx-auto grid w-full max-w-[18rem] grid-cols-2 gap-2 text-center md:mx-0 md:max-w-3xl md:grid-cols-3 md:text-left">
-            <div className="rounded-2xl border border-[#151515] bg-black/20 p-3">
+            <div className="rounded-2xl border border-brand-line-soft bg-brand-well/20 p-3">
               <CalendarDays
                 size={14}
                 className="mx-auto mb-2 text-brand-gold md:mx-0"
@@ -238,7 +240,7 @@ export default function PersonDetailScreen({
                 {getAge(person.birthday, person.deathday)}
               </span>
             </div>
-            <div className="rounded-2xl border border-[#151515] bg-black/20 p-3">
+            <div className="rounded-2xl border border-brand-line-soft bg-brand-well/20 p-3">
               <MapPin
                 size={14}
                 className="mx-auto mb-2 text-brand-gold md:mx-0"
@@ -250,7 +252,7 @@ export default function PersonDetailScreen({
                 {person.place_of_birth || "Não informado"}
               </span>
             </div>
-            <div className="col-span-2 mx-auto w-full max-w-40 rounded-2xl border border-[#151515] bg-black/20 p-3 md:col-span-1 md:max-w-none">
+            <div className="col-span-2 mx-auto w-full max-w-40 rounded-2xl border border-brand-line-soft bg-brand-well/20 p-3 md:col-span-1 md:max-w-none">
               <Film
                 size={14}
                 className="mx-auto mb-2 text-brand-gold md:mx-0"
@@ -326,7 +328,7 @@ export default function PersonDetailScreen({
                         isMovie ? `/filme/${credit.id}` : `/serie/${credit.id}`
                       }
                       key={`${credit.media_type}-${credit.id}`}
-                      className="group cursor-pointer overflow-hidden rounded-2xl border border-[#151515] bg-black/20 text-left transition hover:-translate-y-1 hover:border-brand-gold/40"
+                      className="group cursor-pointer overflow-hidden rounded-2xl border border-brand-line-soft bg-brand-well/20 text-left transition hover:-translate-y-1 hover:border-brand-gold/40"
                     >
                       <div className="aspect-2/3 bg-brand-card">
                         {credit.poster_path ? (
@@ -339,9 +341,9 @@ export default function PersonDetailScreen({
                         ) : (
                           <div className="flex h-full items-center justify-center">
                             {isMovie ? (
-                              <Film size={24} className="text-[#333]" />
+                              <Film size={24} className="text-brand-faint" />
                             ) : (
-                              <Tv size={24} className="text-[#333]" />
+                              <Tv size={24} className="text-brand-faint" />
                             )}
                           </div>
                         )}

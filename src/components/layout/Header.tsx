@@ -50,8 +50,8 @@ const Header = ({
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-40 w-screen overflow-visible border-b border-[#151b28] bg-[#06080d] shadow-[0_12px_36px_rgba(0,0,0,0.2)]">
-        <div className="mx-auto grid w-full max-w-425 grid-cols-1 items-center gap-3 border-b border-white/5 px-4 py-3 sm:px-6 lg:grid-cols-[auto_1fr_auto] lg:gap-5 lg:px-8">
+      <header className="brand-marquee fixed inset-x-0 top-0 z-40 w-screen overflow-visible border-b border-brand-line-navy bg-brand-panel shadow-[0_12px_36px_rgb(var(--brand-shade)/0.2)]">
+        <div className="mx-auto grid w-full max-w-425 grid-cols-1 items-center gap-3 border-b border-brand-ink/5 px-4 py-3 sm:px-6 lg:grid-cols-[auto_1fr_auto] lg:gap-5 lg:px-8">
           {/* text-box trims the font's extra ascent so the caps share the icons' vertical center. */}
           <div className="flex items-center gap-3 justify-self-center lg:justify-self-start">
             <Link
@@ -68,7 +68,7 @@ const Header = ({
                 onClick={onGoDashboard}
                 aria-label="Ir para a minha dashboard"
                 title="Minha dashboard"
-                className="hidden h-11 w-11 items-center justify-center rounded-full text-white transition hover:bg-white/5 hover:text-brand-gold lg:inline-flex"
+                className="hidden h-11 w-11 items-center justify-center rounded-full text-brand-ink transition hover:bg-brand-ink/5 hover:text-brand-gold lg:inline-flex"
               >
                 <House size={20} />
               </Link>
@@ -105,7 +105,7 @@ const Header = ({
             {onBack && (
               <button
                 onClick={onBack}
-                className="p-2 text-brand-gold hover:bg-white/5 rounded-lg transition"
+                className="p-2 text-brand-gold hover:bg-brand-ink/5 rounded-lg transition"
                 aria-label="Voltar"
               >
                 <svg
@@ -130,7 +130,7 @@ const Header = ({
                   href={tabHref(tab.id)}
                   aria-current={activeTab === tab.id ? "page" : undefined}
                   className={clsx(
-                    "whitespace-nowrap border-r border-white/10 px-3 py-1.5 text-[10px] uppercase tracking-[0.12em] transition last:border-r-0 sm:px-5 sm:text-xs",
+                    "whitespace-nowrap border-r border-brand-ink/10 px-3 py-1.5 text-[10px] uppercase tracking-[0.12em] transition last:border-r-0 sm:px-5 sm:text-xs",
                     activeTab === tab.id
                       ? "text-brand-gold font-semibold border-b-2 border-b-brand-gold"
                       : "text-brand-text-muted hover:text-brand-text",

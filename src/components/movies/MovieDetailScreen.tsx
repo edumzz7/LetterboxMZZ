@@ -286,7 +286,7 @@ export default function MovieDetailScreen({
   return (
     <div className="flex-1 min-w-0 animate-in fade-in duration-500">
       {/* 1. Backdrop Hero Banner */}
-      <div className="relative -mx-4 sm:-mx-7 lg:-mx-9 -mt-4 sm:-mt-7 lg:-mt-9 h-[25vh] sm:h-[35vh] md:h-[40vh] overflow-hidden rounded-t-3xl border-b border-[#151515]">
+      <div className="brand-band relative -mx-4 sm:-mx-7 lg:-mx-9 -mt-4 sm:-mt-7 lg:-mt-9 h-[25vh] sm:h-[35vh] md:h-[40vh] overflow-hidden rounded-t-3xl border-b border-brand-line-soft">
         {backdropUrl && (
           <>
             <TmdbImage
@@ -294,14 +294,14 @@ export default function MovieDetailScreen({
               alt={movie.title}
               sizes="100vw"
               loading="eager"
-              className="w-full h-full object-cover object-top opacity-30 blur-[2px] scale-105"
+              className="w-full h-full object-cover object-top opacity-30 blur-[2px] scale-105 light:scale-100 light:blur-none"
             />
-            <div className="absolute inset-0 bg-linear-to-t from-black via-black/40 to-transparent" />
+            <div className="absolute inset-0 bg-linear-to-t from-black via-black/40 to-transparent light:bg-[linear-gradient(to_top,#000,rgb(0_0_0/0.75)_10rem,transparent)] light:max-md:hidden" />
           </>
         )}
         <button
           onClick={handleBack}
-          className="absolute top-6 left-6 px-4 py-2 border border-white/10 rounded-xl text-xs uppercase tracking-widest bg-black/60 backdrop-blur-md text-brand-text hover:text-brand-gold hover:border-brand-gold/30 transition-all flex items-center gap-2 z-10"
+          className="brand-marquee absolute top-6 left-6 px-4 py-2 border border-white/10 rounded-xl text-xs uppercase tracking-widest bg-black/60 backdrop-blur-md text-brand-text hover:text-brand-gold hover:border-brand-gold/30 transition-all flex items-center gap-2 z-10"
         >
           <ArrowLeft size={14} /> Voltar
         </button>
@@ -310,7 +310,7 @@ export default function MovieDetailScreen({
       {/* 2. Main Content Grid */}
       <div className="relative z-10 px-0 sm:px-4 -mt-24 sm:-mt-32 md:-mt-40 flex flex-col md:flex-row gap-8 items-start">
         {/* Left Side: Poster */}
-        <div className="w-48 sm:w-56 md:w-64 aspect-2/3 shrink-0 rounded-2xl overflow-hidden border border-[#222] bg-[#050811] shadow-2xl shadow-black/80 mx-auto md:mx-0">
+        <div className="w-48 sm:w-56 md:w-64 aspect-2/3 shrink-0 rounded-2xl overflow-hidden border border-brand-line bg-brand-panel shadow-2xl shadow-black/80 mx-auto md:mx-0">
           <TmdbImage
             src={imageSrc}
             alt={movie.title}
@@ -321,95 +321,97 @@ export default function MovieDetailScreen({
 
         {/* Right Side: Information */}
         <div className="flex-1 min-w-0 flex flex-col gap-6 text-center md:text-left">
-          <div className="space-y-2">
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extralight tracking-wide text-brand-text wrap-break-word uppercase">
-              {movie.title}{" "}
-              {releaseYear && (
-                <span className="text-brand-gold-alt font-light text-2xl">
-                  ({releaseYear})
-                </span>
-              )}
-            </h1>
-            <p className="text-xs uppercase tracking-widest text-brand-text-muted font-light">
-              {genres} {movie.runtime ? `• ${movie.runtime} min` : ""}
-            </p>
-          </div>
+          <div className="brand-over-photo contents">
+            <div className="space-y-2">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-extralight tracking-wide text-brand-text wrap-break-word uppercase">
+                {movie.title}{" "}
+                {releaseYear && (
+                  <span className="text-brand-gold-alt font-light text-2xl">
+                    ({releaseYear})
+                  </span>
+                )}
+              </h1>
+              <p className="text-xs uppercase tracking-widest text-brand-text-muted font-light">
+                {genres} {movie.runtime ? `• ${movie.runtime} min` : ""}
+              </p>
+            </div>
 
-          {/* Action Buttons */}
-          <div className="flex flex-wrap items-center justify-center md:justify-start gap-3">
-            <button
-              onClick={() => {
-                // The mutation already reports failures in a toast.
-                handleToggleWatchlist().catch(() => {});
-              }}
-              disabled={isPending || isGuest}
-              title={isGuest ? "Entre para usar a watchlist" : undefined}
-              aria-pressed={userMovieDoc?.status === "watchlist"}
-              className={clsx(
-                "flex items-center gap-2 py-3 px-6 rounded-xl text-xs font-semibold uppercase tracking-wider transition-all active:scale-95 border disabled:opacity-50 disabled:cursor-not-allowed",
-                userMovieDoc?.status === "watchlist"
-                  ? "bg-brand-gold text-brand-bg border-brand-gold font-bold"
-                  : "bg-black/45 border-[#222] text-brand-text hover:border-brand-gold/35 hover:text-brand-gold",
-              )}
-            >
-              {isGuest ? (
-                <Lock size={14} />
-              ) : userMovieDoc?.status === "watchlist" ? (
-                <Trash2 size={14} />
-              ) : (
-                <Plus size={14} />
-              )}
-              {isGuest
-                ? "Watchlist"
-                : userMovieDoc?.status === "watchlist"
-                  ? "Na Watchlist"
-                  : "Watchlist"}
-            </button>
-
-            {canMarkWatched && (
+            {/* Action Buttons */}
+            <div className="flex flex-wrap items-center justify-center md:justify-start gap-3">
               <button
                 onClick={() => {
-                  handleToggleWatched().catch(() => {});
+                  // The mutation already reports failures in a toast.
+                  handleToggleWatchlist().catch(() => {});
                 }}
                 disabled={isPending || isGuest}
-                title={isGuest ? "Entre para marcar como visto" : undefined}
-                aria-pressed={userMovieDoc?.status === "watched"}
+                title={isGuest ? "Entre para usar a watchlist" : undefined}
+                aria-pressed={userMovieDoc?.status === "watchlist"}
                 className={clsx(
                   "flex items-center gap-2 py-3 px-6 rounded-xl text-xs font-semibold uppercase tracking-wider transition-all active:scale-95 border disabled:opacity-50 disabled:cursor-not-allowed",
-                  userMovieDoc?.status === "watched"
-                    ? "bg-green-600 border-green-600 text-white font-bold"
-                    : "bg-black/45 border-[#222] text-brand-text-muted hover:border-brand-gold/35 hover:text-brand-gold",
+                  userMovieDoc?.status === "watchlist"
+                    ? "bg-brand-gold text-brand-bg border-brand-gold font-bold"
+                    : "bg-brand-well/45 border-brand-line text-brand-text hover:border-brand-gold/35 hover:text-brand-gold",
                 )}
               >
                 {isGuest ? (
                   <Lock size={14} />
-                ) : userMovieDoc?.status === "watched" ? (
-                  <EyeOff size={14} />
+                ) : userMovieDoc?.status === "watchlist" ? (
+                  <Trash2 size={14} />
                 ) : (
-                  <Eye size={14} />
+                  <Plus size={14} />
                 )}
                 {isGuest
-                  ? "Marcar visto"
-                  : userMovieDoc?.status === "watched"
-                    ? "Visto"
-                    : "Marcar visto"}
+                  ? "Watchlist"
+                  : userMovieDoc?.status === "watchlist"
+                    ? "Na Watchlist"
+                    : "Watchlist"}
               </button>
-            )}
 
-            {canEditUserReview && userMovieDoc?.status === "watched" && (
-              <button
-                onClick={() => setIsReviewOpen(true)}
-                className="flex items-center gap-2 py-3 px-6 rounded-xl text-xs font-semibold uppercase tracking-wider transition-all active:scale-95 border bg-black/45 border-[#222] text-brand-gold-alt hover:border-brand-gold hover:text-brand-gold"
-              >
-                <Edit3 size={14} />
-                {userMovieDoc.review ? "Editar Resenha" : "Escrever Resenha"}
-              </button>
-            )}
+              {canMarkWatched && (
+                <button
+                  onClick={() => {
+                    handleToggleWatched().catch(() => {});
+                  }}
+                  disabled={isPending || isGuest}
+                  title={isGuest ? "Entre para marcar como visto" : undefined}
+                  aria-pressed={userMovieDoc?.status === "watched"}
+                  className={clsx(
+                    "flex items-center gap-2 py-3 px-6 rounded-xl text-xs font-semibold uppercase tracking-wider transition-all active:scale-95 border disabled:opacity-50 disabled:cursor-not-allowed",
+                    userMovieDoc?.status === "watched"
+                      ? "bg-green-600 border-green-600 text-white font-bold"
+                      : "bg-brand-well/45 border-brand-line text-brand-text-muted hover:border-brand-gold/35 hover:text-brand-gold",
+                  )}
+                >
+                  {isGuest ? (
+                    <Lock size={14} />
+                  ) : userMovieDoc?.status === "watched" ? (
+                    <EyeOff size={14} />
+                  ) : (
+                    <Eye size={14} />
+                  )}
+                  {isGuest
+                    ? "Marcar visto"
+                    : userMovieDoc?.status === "watched"
+                      ? "Visto"
+                      : "Marcar visto"}
+                </button>
+              )}
+
+              {canEditUserReview && userMovieDoc?.status === "watched" && (
+                <button
+                  onClick={() => setIsReviewOpen(true)}
+                  className="flex items-center gap-2 py-3 px-6 rounded-xl text-xs font-semibold uppercase tracking-wider transition-all active:scale-95 border bg-brand-well/45 border-brand-line text-brand-gold-alt hover:border-brand-gold hover:text-brand-gold"
+                >
+                  <Edit3 size={14} />
+                  {userMovieDoc.review ? "Editar Resenha" : "Escrever Resenha"}
+                </button>
+              )}
+            </div>
           </div>
 
           {/* Interactive Rating Input if watched */}
           {canEditUserReview && userMovieDoc?.status === "watched" && (
-            <div className="flex items-center justify-center md:justify-start gap-4 p-4 rounded-2xl bg-black/20 border border-[#151515] w-fit">
+            <div className="flex items-center justify-center md:justify-start gap-4 p-4 rounded-2xl bg-brand-well/20 border border-brand-line-soft w-fit">
               <span className="text-xs uppercase tracking-wider text-brand-text-muted font-light">
                 Sua avaliação:
               </span>
@@ -430,8 +432,8 @@ export default function MovieDetailScreen({
 
           {/* CineRats Stats Block */}
           {cineratsStats && (
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 bg-black/20 border border-[#151515] rounded-2xl p-4 w-full sm:max-w-lg mt-2">
-              <div className="text-center border-r border-[#151515] pr-4">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 bg-brand-well/20 border border-brand-line-soft rounded-2xl p-4 w-full sm:max-w-lg mt-2">
+              <div className="text-center border-r border-brand-line-soft pr-4">
                 <span className="text-[10px] uppercase tracking-widest text-brand-text-muted block">
                   Média CineRats
                 </span>
@@ -457,7 +459,7 @@ export default function MovieDetailScreen({
                   {tmdbRating > 0 ? tmdbRating.toFixed(1) : "-"}
                 </span>
               </div>
-              <div className="col-span-2 border-t border-[#151515] pt-3 text-center sm:col-span-1 sm:border-l sm:border-t-0 sm:pl-4 sm:pt-0 flex flex-col justify-center">
+              <div className="col-span-2 border-t border-brand-line-soft pt-3 text-center sm:col-span-1 sm:border-l sm:border-t-0 sm:pl-4 sm:pt-0 flex flex-col justify-center">
                 <span className="text-[10px] uppercase tracking-widest text-brand-text-muted block">
                   Visto Por
                 </span>
@@ -494,7 +496,7 @@ export default function MovieDetailScreen({
               href={trailerQuery.data.url}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex w-fit items-center gap-2 rounded-xl border border-[#222] bg-black/35 px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-brand-gold-alt transition-colors hover:border-brand-gold hover:bg-brand-gold/10 hover:text-brand-gold"
+              className="inline-flex w-fit items-center gap-2 rounded-xl border border-brand-line bg-brand-well/35 px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-brand-gold-alt transition-colors hover:border-brand-gold hover:bg-brand-gold/10 hover:text-brand-gold"
               aria-label={`Abrir trailer de ${movie.title} no YouTube`}
             >
               <Video size={15} /> Link do Trailer no YouTube
@@ -506,7 +508,7 @@ export default function MovieDetailScreen({
             <h3 className="text-sm font-semibold tracking-[0.25em] uppercase text-brand-gold">
               Ficha Técnica & Elenco
             </h3>
-            <div className="bg-black/10 border border-[#151515] rounded-2xl p-5 space-y-4">
+            <div className="bg-brand-well/10 border border-brand-line-soft rounded-2xl p-5 space-y-4">
               <div className="text-sm">
                 <span className="font-semibold text-brand-text-muted uppercase text-xs tracking-wider">
                   Diretor:
@@ -547,11 +549,11 @@ export default function MovieDetailScreen({
                             <img
                               src={`https://image.tmdb.org/t/p/w185${actor.profile_path}`}
                               alt={actor.name}
-                              className="w-10 h-10 object-cover rounded-full border border-[#222] shrink-0"
+                              className="w-10 h-10 object-cover rounded-full border border-brand-line shrink-0"
                             />
                           ) : (
-                            <div className="w-10 h-10 rounded-full border border-[#222] bg-brand-card flex items-center justify-center shrink-0">
-                              <Film size={14} className="text-[#333]" />
+                            <div className="w-10 h-10 rounded-full border border-brand-line bg-brand-card flex items-center justify-center shrink-0">
+                              <Film size={14} className="text-brand-faint" />
                             </div>
                           )}
                           <div className="flex flex-col min-w-0">
@@ -585,7 +587,7 @@ export default function MovieDetailScreen({
                 {providers.map((p) => (
                   <div
                     key={p.provider_id}
-                    className="flex items-center gap-2 bg-black/35 border border-[#151515] px-3 py-1.5 rounded-xl text-xs font-light text-brand-text shrink-0"
+                    className="flex items-center gap-2 bg-brand-well/35 border border-brand-line-soft px-3 py-1.5 rounded-xl text-xs font-light text-brand-text shrink-0"
                   >
                     {p.logo_path ? (
                       <img
@@ -632,7 +634,7 @@ export default function MovieDetailScreen({
                 return (
                   <div
                     key={idx}
-                    className="bg-black/35 border border-[#151515] rounded-2xl p-4 space-y-3"
+                    className="bg-brand-well/35 border border-brand-line-soft rounded-2xl p-4 space-y-3"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <a
@@ -641,7 +643,7 @@ export default function MovieDetailScreen({
                       >
                         <AvatarDisplay
                           avatarId={author.avatar_id}
-                          className="w-6 h-6 rounded-full overflow-hidden shrink-0 border border-[#222]"
+                          className="w-6 h-6 rounded-full overflow-hidden shrink-0 border border-brand-line"
                         />
                         <span className="text-xs font-semibold text-brand-text group-hover:text-brand-gold transition-colors truncate">
                           {author.display_name || author.username}
@@ -663,7 +665,7 @@ export default function MovieDetailScreen({
                                 ? "text-yellow-400 fill-yellow-400"
                                 : rev.rating! >= star - 0.5
                                   ? "text-yellow-400 fill-yellow-400 overflow-hidden" // Simplified half star
-                                  : "text-[#333]",
+                                  : "text-brand-faint",
                             )}
                           />
                         ))}
@@ -681,7 +683,7 @@ export default function MovieDetailScreen({
               })}
             </div>
           ) : (
-            <div className="bg-[#111] border border-[#222] rounded-2xl p-8 text-center text-brand-text-muted text-xs font-light">
+            <div className="bg-brand-inner border border-brand-line rounded-2xl p-8 text-center text-brand-text-muted text-xs font-light">
               Nenhuma resenha escrita ainda.
             </div>
           )}

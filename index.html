@@ -8,6 +8,29 @@
     <meta name="theme-color" content="#000000" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Cinerats</title>
+    <!-- Define o tema antes da primeira pintura, para a página não piscar na cor errada. -->
+    <script>
+      function applyTheme() {
+        var saved = null;
+        try {
+          saved = localStorage.getItem("cinerats-theme");
+        } catch (e) {}
+        var light =
+          saved === "light" ||
+          (saved === "auto" &&
+            matchMedia("(prefers-color-scheme: light)").matches);
+        document.documentElement.dataset.theme = light ? "light" : "dark";
+        document.querySelector('meta[name="theme-color"]').content = light
+          ? "#0f1e3a"
+          : "#000000";
+      }
+      applyTheme();
+      matchMedia("(prefers-color-scheme: light)").addEventListener(
+        "change",
+        applyTheme,
+      );
+      addEventListener("storage", applyTheme);
+    </script>
     <!-- A imagem de destaque é pedida já, sem esperar o JavaScript. -->
     <link
       rel="preload"
@@ -27,6 +50,9 @@
     <style>
       html {
         background: #000;
+      }
+      html[data-theme="light"] {
+        background: #e5dbc8;
       }
     </style>
   </head>

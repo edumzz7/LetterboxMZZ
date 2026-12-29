@@ -524,7 +524,7 @@ export default function SeriesDetailScreen({
   return (
     <div className="flex-1 min-w-0 animate-in fade-in duration-500">
       {/* 1. Backdrop Hero Banner */}
-      <div className="relative -mx-4 sm:-mx-7 lg:-mx-9 -mt-4 sm:-mt-7 lg:-mt-9 h-[25vh] sm:h-[35vh] md:h-[40vh] overflow-hidden rounded-t-3xl border-b border-[#151515]">
+      <div className="brand-band relative -mx-4 sm:-mx-7 lg:-mx-9 -mt-4 sm:-mt-7 lg:-mt-9 h-[25vh] sm:h-[35vh] md:h-[40vh] overflow-hidden rounded-t-3xl border-b border-brand-line-soft">
         {backdropUrl && (
           <>
             <TmdbImage
@@ -532,14 +532,14 @@ export default function SeriesDetailScreen({
               alt={series.name}
               sizes="100vw"
               loading="eager"
-              className="w-full h-full object-cover object-top opacity-30 blur-[2px] scale-105"
+              className="w-full h-full object-cover object-top opacity-30 blur-[2px] scale-105 light:scale-100 light:blur-none"
             />
-            <div className="absolute inset-0 bg-linear-to-t from-black via-black/40 to-transparent" />
+            <div className="absolute inset-0 bg-linear-to-t from-black via-black/40 to-transparent light:bg-[linear-gradient(to_top,#000,rgb(0_0_0/0.75)_10rem,transparent)] light:max-md:hidden" />
           </>
         )}
         <button
           onClick={handleBack}
-          className="absolute top-6 left-6 px-4 py-2 border border-white/10 rounded-xl text-xs uppercase tracking-widest bg-black/60 backdrop-blur-md text-brand-text hover:text-brand-gold hover:border-brand-gold/30 transition-all flex items-center gap-2 z-10"
+          className="brand-marquee absolute top-6 left-6 px-4 py-2 border border-white/10 rounded-xl text-xs uppercase tracking-widest bg-black/60 backdrop-blur-md text-brand-text hover:text-brand-gold hover:border-brand-gold/30 transition-all flex items-center gap-2 z-10"
         >
           <ArrowLeft size={14} /> Voltar
         </button>
@@ -548,7 +548,7 @@ export default function SeriesDetailScreen({
       {/* 2. Main Content Grid */}
       <div className="relative z-10 px-0 sm:px-4 -mt-24 sm:-mt-32 md:-mt-40 flex flex-col md:flex-row gap-8 items-start">
         {/* Left Side: Poster */}
-        <div className="w-48 sm:w-56 md:w-64 aspect-2/3 shrink-0 rounded-2xl overflow-hidden border border-[#222] bg-[#050811] shadow-2xl shadow-black/80 mx-auto md:mx-0">
+        <div className="w-48 sm:w-56 md:w-64 aspect-2/3 shrink-0 rounded-2xl overflow-hidden border border-brand-line bg-brand-panel shadow-2xl shadow-black/80 mx-auto md:mx-0">
           <TmdbImage
             src={imageSrc}
             alt={series.name}
@@ -559,105 +559,107 @@ export default function SeriesDetailScreen({
 
         {/* Right Side: Information */}
         <div className="flex-1 min-w-0 flex flex-col gap-6 text-center md:text-left">
-          <div className="space-y-2">
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extralight tracking-wide text-brand-text wrap-break-word uppercase">
-              {series.name}{" "}
-              {startYear && (
-                <span className="text-brand-gold-alt font-light text-2xl">
-                  ({startYear})
-                </span>
-              )}
-            </h1>
-            <p className="text-xs uppercase tracking-widest text-brand-text-muted font-light">
-              {genres}{" "}
-              {series.number_of_seasons
-                ? `• ${series.number_of_seasons} temp.`
-                : ""}{" "}
-              {series.number_of_episodes
-                ? `• ${series.number_of_episodes} eps.`
-                : ""}
-            </p>
-          </div>
+          <div className="brand-over-photo contents">
+            <div className="space-y-2">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-extralight tracking-wide text-brand-text wrap-break-word uppercase">
+                {series.name}{" "}
+                {startYear && (
+                  <span className="text-brand-gold-alt font-light text-2xl">
+                    ({startYear})
+                  </span>
+                )}
+              </h1>
+              <p className="text-xs uppercase tracking-widest text-brand-text-muted font-light">
+                {genres}{" "}
+                {series.number_of_seasons
+                  ? `• ${series.number_of_seasons} temp.`
+                  : ""}{" "}
+                {series.number_of_episodes
+                  ? `• ${series.number_of_episodes} eps.`
+                  : ""}
+              </p>
+            </div>
 
-          {/* Action Buttons */}
-          <div className="flex flex-wrap items-center justify-center md:justify-start gap-3">
-            <button
-              onClick={() => {
-                // The mutation already reports failures in a toast.
-                handleToggleWatchlistOnly().catch(() => {});
-              }}
-              disabled={isPending || isGuest}
-              title={isGuest ? "Entre para usar a watchlist" : undefined}
-              aria-pressed={userSeriesDoc?.status === "watchlist"}
-              className={clsx(
-                "flex items-center gap-2 py-3 px-6 rounded-xl text-xs font-semibold uppercase tracking-wider transition-all active:scale-95 border disabled:opacity-50",
-                userSeriesDoc?.status === "watchlist"
-                  ? "bg-brand-gold text-brand-bg border-brand-gold font-bold"
-                  : "bg-black/45 border-[#222] text-brand-text hover:border-brand-gold/35 hover:text-brand-gold",
-              )}
-            >
-              {isGuest ? (
-                <Lock size={14} />
-              ) : userSeriesDoc?.status === "watchlist" ? (
-                <Trash2 size={14} />
-              ) : (
-                <Plus size={14} />
-              )}
-              {isGuest
-                ? "Watchlist"
-                : userSeriesDoc?.status === "watchlist"
-                  ? "Na Watchlist"
-                  : "Watchlist"}
-            </button>
+            {/* Action Buttons */}
+            <div className="flex flex-wrap items-center justify-center md:justify-start gap-3">
+              <button
+                onClick={() => {
+                  // The mutation already reports failures in a toast.
+                  handleToggleWatchlistOnly().catch(() => {});
+                }}
+                disabled={isPending || isGuest}
+                title={isGuest ? "Entre para usar a watchlist" : undefined}
+                aria-pressed={userSeriesDoc?.status === "watchlist"}
+                className={clsx(
+                  "flex items-center gap-2 py-3 px-6 rounded-xl text-xs font-semibold uppercase tracking-wider transition-all active:scale-95 border disabled:opacity-50",
+                  userSeriesDoc?.status === "watchlist"
+                    ? "bg-brand-gold text-brand-bg border-brand-gold font-bold"
+                    : "bg-brand-well/45 border-brand-line text-brand-text hover:border-brand-gold/35 hover:text-brand-gold",
+                )}
+              >
+                {isGuest ? (
+                  <Lock size={14} />
+                ) : userSeriesDoc?.status === "watchlist" ? (
+                  <Trash2 size={14} />
+                ) : (
+                  <Plus size={14} />
+                )}
+                {isGuest
+                  ? "Watchlist"
+                  : userSeriesDoc?.status === "watchlist"
+                    ? "Na Watchlist"
+                    : "Watchlist"}
+              </button>
 
-            {!isUpcoming &&
-              (!userSeriesDoc || userSeriesDoc.status === "watchlist") && (
+              {!isUpcoming &&
+                (!userSeriesDoc || userSeriesDoc.status === "watchlist") && (
+                  <button
+                    onClick={handleStartWatching}
+                    disabled={isPending || isGuest}
+                    title={
+                      isGuest ? "Entre para acompanhar esta serie" : undefined
+                    }
+                    className="flex items-center gap-2 py-3 px-6 rounded-xl text-xs font-semibold uppercase tracking-wider transition-all active:scale-95 border bg-brand-well/45 border-brand-line text-brand-text hover:border-brand-gold/35 hover:text-brand-gold disabled:opacity-50"
+                  >
+                    {isGuest ? (
+                      <Lock size={14} />
+                    ) : (
+                      <Play
+                        size={12}
+                        className="fill-brand-text text-brand-text"
+                      />
+                    )}
+                    Acompanhar
+                  </button>
+                )}
+
+              {!isUpcoming && userSeriesDoc?.status !== "watched" && (
                 <button
-                  onClick={handleStartWatching}
+                  onClick={() => setIsWatchedTimingOpen(true)}
                   disabled={isPending || isGuest}
-                  title={
-                    isGuest ? "Entre para acompanhar esta serie" : undefined
-                  }
-                  className="flex items-center gap-2 py-3 px-6 rounded-xl text-xs font-semibold uppercase tracking-wider transition-all active:scale-95 border bg-black/45 border-[#222] text-brand-text hover:border-brand-gold/35 hover:text-brand-gold disabled:opacity-50"
+                  title={isGuest ? "Entre para marcar como vista" : undefined}
+                  className="flex items-center gap-2 py-3 px-6 rounded-xl text-xs font-semibold uppercase tracking-wider transition-all active:scale-95 border bg-brand-well/45 border-brand-line text-brand-text hover:border-brand-gold/35 hover:text-brand-gold disabled:opacity-50"
                 >
-                  {isGuest ? (
-                    <Lock size={14} />
-                  ) : (
-                    <Play
-                      size={12}
-                      className="fill-brand-text text-brand-text"
-                    />
-                  )}
-                  Acompanhar
+                  {isGuest ? <Lock size={14} /> : <Eye size={14} />}
+                  Marcar Vista
                 </button>
               )}
 
-            {!isUpcoming && userSeriesDoc?.status !== "watched" && (
-              <button
-                onClick={() => setIsWatchedTimingOpen(true)}
-                disabled={isPending || isGuest}
-                title={isGuest ? "Entre para marcar como vista" : undefined}
-                className="flex items-center gap-2 py-3 px-6 rounded-xl text-xs font-semibold uppercase tracking-wider transition-all active:scale-95 border bg-black/45 border-[#222] text-brand-text hover:border-brand-gold/35 hover:text-brand-gold disabled:opacity-50"
-              >
-                {isGuest ? <Lock size={14} /> : <Eye size={14} />}
-                Marcar Vista
-              </button>
-            )}
-
-            {canEditUserReview && userSeriesDoc?.status === "watched" && (
-              <button
-                onClick={() => setIsReviewOpen(true)}
-                className="flex items-center gap-2 py-3 px-6 rounded-xl text-xs font-semibold uppercase tracking-wider transition-all active:scale-95 border bg-black/45 border-[#222] text-brand-gold-alt hover:border-brand-gold hover:text-brand-gold"
-              >
-                <Edit3 size={14} />
-                {userSeriesDoc.review ? "Editar Resenha" : "Escrever Resenha"}
-              </button>
-            )}
+              {canEditUserReview && userSeriesDoc?.status === "watched" && (
+                <button
+                  onClick={() => setIsReviewOpen(true)}
+                  className="flex items-center gap-2 py-3 px-6 rounded-xl text-xs font-semibold uppercase tracking-wider transition-all active:scale-95 border bg-brand-well/45 border-brand-line text-brand-gold-alt hover:border-brand-gold hover:text-brand-gold"
+                >
+                  <Edit3 size={14} />
+                  {userSeriesDoc.review ? "Editar Resenha" : "Escrever Resenha"}
+                </button>
+              )}
+            </div>
           </div>
 
           {/* Interactive Rating Input if watched */}
           {canEditUserReview && userSeriesDoc?.status === "watched" && (
-            <div className="flex items-center justify-center md:justify-start gap-4 p-4 rounded-2xl bg-black/20 border border-[#151515] w-fit">
+            <div className="flex items-center justify-center md:justify-start gap-4 p-4 rounded-2xl bg-brand-well/20 border border-brand-line-soft w-fit">
               <span className="text-xs uppercase tracking-wider text-brand-text-muted font-light">
                 Sua avaliação:
               </span>
@@ -678,7 +680,7 @@ export default function SeriesDetailScreen({
 
           {/* Progress Tracker (If watching or watched) */}
           {userSeriesDoc && userSeriesDoc.status !== "watchlist" && (
-            <div className="bg-black/20 border border-[#151515] rounded-2xl p-4 w-full sm:max-w-md space-y-2 text-left">
+            <div className="bg-brand-well/20 border border-brand-line-soft rounded-2xl p-4 w-full sm:max-w-md space-y-2 text-left">
               <div className="flex items-center justify-between text-xs tracking-wider uppercase font-light">
                 <span className="text-brand-text-muted">
                   Progresso: Temp. {userSeriesDoc.temporada || 1} •{" "}
@@ -689,7 +691,7 @@ export default function SeriesDetailScreen({
                   {progressPercent}%
                 </span>
               </div>
-              <div className="w-full h-1.5 bg-brand-card overflow-hidden rounded-full border border-[#222]">
+              <div className="w-full h-1.5 bg-brand-card overflow-hidden rounded-full border border-brand-line">
                 <div
                   className="h-full bg-linear-to-r from-brand-gold-alt to-brand-gold rounded-full transition-all duration-500"
                   style={{ width: `${progressPercent}%` }}
@@ -700,8 +702,8 @@ export default function SeriesDetailScreen({
 
           {/* CineRats Stats Block */}
           {cineratsStats && (
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 bg-black/20 border border-[#151515] rounded-2xl p-4 w-full sm:max-w-lg mt-2">
-              <div className="text-center border-r border-[#151515] pr-4">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 bg-brand-well/20 border border-brand-line-soft rounded-2xl p-4 w-full sm:max-w-lg mt-2">
+              <div className="text-center border-r border-brand-line-soft pr-4">
                 <span className="text-[10px] uppercase tracking-widest text-brand-text-muted block">
                   Média CineRats
                 </span>
@@ -727,7 +729,7 @@ export default function SeriesDetailScreen({
                   {tmdbRating > 0 ? tmdbRating.toFixed(1) : "-"}
                 </span>
               </div>
-              <div className="col-span-2 border-t border-[#151515] pt-3 text-center sm:col-span-1 sm:border-l sm:border-t-0 sm:pl-4 sm:pt-0 flex flex-col justify-center">
+              <div className="col-span-2 border-t border-brand-line-soft pt-3 text-center sm:col-span-1 sm:border-l sm:border-t-0 sm:pl-4 sm:pt-0 flex flex-col justify-center">
                 <span className="text-[10px] uppercase tracking-widest text-brand-text-muted block">
                   Acompanham/Viram
                 </span>
@@ -764,7 +766,7 @@ export default function SeriesDetailScreen({
               href={trailerQuery.data.url}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex w-fit items-center gap-2 rounded-xl border border-[#222] bg-black/35 px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-brand-gold-alt transition-colors hover:border-brand-gold hover:bg-brand-gold/10 hover:text-brand-gold"
+              className="inline-flex w-fit items-center gap-2 rounded-xl border border-brand-line bg-brand-well/35 px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-brand-gold-alt transition-colors hover:border-brand-gold hover:bg-brand-gold/10 hover:text-brand-gold"
               aria-label={`Abrir trailer de ${series.name} no YouTube`}
             >
               <Video size={15} /> Link do Trailer no YouTube
@@ -776,7 +778,7 @@ export default function SeriesDetailScreen({
             <h3 className="text-sm font-semibold tracking-[0.25em] uppercase text-brand-gold">
               Ficha Técnica & Elenco
             </h3>
-            <div className="bg-black/10 border border-[#151515] rounded-2xl p-5 space-y-4">
+            <div className="bg-brand-well/10 border border-brand-line-soft rounded-2xl p-5 space-y-4">
               <div className="text-sm">
                 <span className="font-semibold text-brand-text-muted uppercase text-xs tracking-wider">
                   Criador:
@@ -822,11 +824,11 @@ export default function SeriesDetailScreen({
                             <img
                               src={`https://image.tmdb.org/t/p/w185${actor.profile_path}`}
                               alt={actor.name}
-                              className="w-10 h-10 object-cover rounded-full border border-[#222] shrink-0"
+                              className="w-10 h-10 object-cover rounded-full border border-brand-line shrink-0"
                             />
                           ) : (
-                            <div className="w-10 h-10 rounded-full border border-[#222] bg-brand-card flex items-center justify-center shrink-0">
-                              <Tv size={14} className="text-[#333]" />
+                            <div className="w-10 h-10 rounded-full border border-brand-line bg-brand-card flex items-center justify-center shrink-0">
+                              <Tv size={14} className="text-brand-faint" />
                             </div>
                           )}
                           <div className="flex flex-col min-w-0">
@@ -859,7 +861,7 @@ export default function SeriesDetailScreen({
                 {providers.map((provider) => (
                   <div
                     key={provider.provider_id}
-                    className="flex items-center gap-2 bg-black/35 border border-[#151515] px-3 py-1.5 rounded-xl text-xs font-light text-brand-text shrink-0"
+                    className="flex items-center gap-2 bg-brand-well/35 border border-brand-line-soft px-3 py-1.5 rounded-xl text-xs font-light text-brand-text shrink-0"
                   >
                     {provider.logo_path ? (
                       <img
@@ -890,7 +892,7 @@ export default function SeriesDetailScreen({
           {/* Seasons and Episodes Selector */}
           {seasonsList.length > 0 && (
             <div className="space-y-6">
-              <div className="flex items-center justify-between border-b border-[#151515] pb-3">
+              <div className="flex items-center justify-between border-b border-brand-line-soft pb-3">
                 <h3 className="text-sm font-semibold tracking-[0.25em] uppercase text-brand-gold">
                   Episódios por Temporada
                 </h3>
@@ -899,7 +901,7 @@ export default function SeriesDetailScreen({
                 <select
                   value={selectedSeason}
                   onChange={(e) => setSelectedSeason(Number(e.target.value))}
-                  className="bg-brand-card border border-[#222] text-xs font-semibold uppercase tracking-wider text-brand-text px-3 py-1.5 rounded-xl focus:outline-none focus:border-brand-gold cursor-pointer"
+                  className="bg-brand-card border border-brand-line text-xs font-semibold uppercase tracking-wider text-brand-text px-3 py-1.5 rounded-xl focus:outline-none focus:border-brand-gold cursor-pointer"
                 >
                   {seasonsList
                     .filter((season) => season.season_number > 0)
@@ -915,7 +917,7 @@ export default function SeriesDetailScreen({
                 </select>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#151515] bg-black/20 p-4">
+              <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-brand-line-soft bg-brand-well/20 p-4">
                 <div className="grid w-full grid-cols-2 text-center sm:w-auto">
                   {[
                     ["Média CineRats", seasonAverage],
@@ -928,7 +930,7 @@ export default function SeriesDetailScreen({
                       key={label}
                       className={clsx(
                         "px-4",
-                        index > 0 && "border-l border-[#151515]",
+                        index > 0 && "border-l border-brand-line-soft",
                       )}
                     >
                       <span className="block text-[10px] uppercase tracking-widest text-brand-text-muted">
@@ -973,7 +975,7 @@ export default function SeriesDetailScreen({
               </div>
 
               {/* Episodes List */}
-              <div className="bg-black/15 border border-[#151515] rounded-2xl p-4">
+              <div className="bg-brand-well/15 border border-brand-line-soft rounded-2xl p-4">
                 {episodesQuery.isLoading ? (
                   <div className="flex items-center justify-center py-12 text-brand-text-muted text-xs uppercase tracking-widest gap-2">
                     <div
@@ -984,7 +986,7 @@ export default function SeriesDetailScreen({
                       {[0, 1, 2, 3].map((item) => (
                         <div
                           key={item}
-                          className="flex items-center gap-3 rounded-xl border border-white/5 p-3"
+                          className="flex items-center gap-3 rounded-xl border border-brand-ink/5 p-3"
                         >
                           <Skeleton className="h-12 w-20 shrink-0 rounded" />
                           <div className="flex-1 space-y-2">
@@ -1021,7 +1023,7 @@ export default function SeriesDetailScreen({
                             "rounded-xl border transition-all",
                             isSeen
                               ? "bg-brand-gold/5 border-brand-gold/20 text-brand-gold"
-                              : "bg-black/20 border-[#151515] text-brand-text-muted",
+                              : "bg-brand-well/20 border-brand-line-soft text-brand-text-muted",
                           )}
                         >
                           <div className="flex items-center justify-between gap-2 p-3">
@@ -1074,8 +1076,8 @@ export default function SeriesDetailScreen({
                                   className={clsx(
                                     "p-1 rounded-full border transition-colors cursor-pointer disabled:cursor-wait disabled:opacity-60",
                                     isSeen
-                                      ? "border-brand-gold bg-brand-gold/25 text-brand-gold"
-                                      : "border-[#222] text-[#333] hover:text-brand-text hover:border-brand-text",
+                                      ? "border-brand-gold bg-brand-gold/25 text-brand-gold light:bg-brand-gold light:text-brand-ink"
+                                      : "border-brand-line text-brand-faint light:border-brand-line-strong light:text-brand-idle hover:text-brand-text hover:border-brand-text",
                                   )}
                                 >
                                   <Eye size={12} />
@@ -1109,7 +1111,7 @@ export default function SeriesDetailScreen({
                           {isExpanded && (
                             <div
                               id={overviewId}
-                              className="space-y-3 border-t border-white/5 px-3 pb-3 pt-2 text-xs font-light leading-relaxed text-brand-text-muted"
+                              className="space-y-3 border-t border-brand-ink/5 px-3 pb-3 pt-2 text-xs font-light leading-relaxed text-brand-text-muted"
                             >
                               <p className="whitespace-pre-line">
                                 {ep.overview ||
@@ -1170,7 +1172,7 @@ export default function SeriesDetailScreen({
                 return (
                   <div
                     key={idx}
-                    className="bg-black/35 border border-[#151515] rounded-2xl p-4 space-y-3"
+                    className="bg-brand-well/35 border border-brand-line-soft rounded-2xl p-4 space-y-3"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <a
@@ -1179,7 +1181,7 @@ export default function SeriesDetailScreen({
                       >
                         <AvatarDisplay
                           avatarId={author.avatar_id}
-                          className="w-6 h-6 rounded-full overflow-hidden shrink-0 border border-[#222]"
+                          className="w-6 h-6 rounded-full overflow-hidden shrink-0 border border-brand-line"
                         />
                         <span className="text-xs font-semibold text-brand-text group-hover:text-brand-gold transition-colors truncate">
                           {author.display_name || author.username}
@@ -1209,7 +1211,7 @@ export default function SeriesDetailScreen({
                                 ? "text-yellow-400 fill-yellow-400"
                                 : rev.rating! >= star - 0.5
                                   ? "text-yellow-400 fill-yellow-400 overflow-hidden"
-                                  : "text-[#333]",
+                                  : "text-brand-faint",
                             )}
                           />
                         ))}
@@ -1227,7 +1229,7 @@ export default function SeriesDetailScreen({
               })}
             </div>
           ) : (
-            <div className="bg-[#111] border border-[#222] rounded-2xl p-8 text-center text-brand-text-muted text-xs font-light">
+            <div className="bg-brand-inner border border-brand-line rounded-2xl p-8 text-center text-brand-text-muted text-xs font-light">
               Nenhuma resenha escrita ainda.
             </div>
           )}

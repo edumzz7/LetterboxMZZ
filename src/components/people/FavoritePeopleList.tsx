@@ -74,10 +74,10 @@ export default function FavoritePeopleList({
               "group flex w-full min-w-0 cursor-pointer items-center gap-3 text-left transition-colors",
               isCompact
                 ? "rounded-md px-2 py-1.5 hover:bg-brand-gold/10"
-                : "rounded-2xl border border-[#222] bg-brand-card p-3 hover:border-brand-gold/40",
+                : "rounded-2xl border border-brand-line bg-brand-card p-3 hover:border-brand-gold/40",
             )}
           >
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#222] bg-[#050811]">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-brand-line bg-brand-panel">
               {person.profilePath ? (
                 <TmdbImage
                   src={`https://image.tmdb.org/t/p/w185${person.profilePath}`}
@@ -86,7 +86,7 @@ export default function FavoritePeopleList({
                   className="h-full w-full object-cover"
                 />
               ) : (
-                <UserRound size={18} className="text-[#333]" />
+                <UserRound size={18} className="text-brand-faint" />
               )}
             </span>
             <span className="min-w-0">

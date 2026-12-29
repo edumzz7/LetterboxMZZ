@@ -131,10 +131,10 @@ export default function ReviewModal({
     <Dialog.Root open={isOpen} onOpenChange={onOpenChange}>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 bg-black/80 backdrop-blur-sm z-40" />
-        <Dialog.Content className="fixed left-[50%] top-[50%] z-50 w-[92vw] max-w-md translate-x-[-50%] translate-y-[-50%] border border-brand-gold/10 bg-[#050811] p-6 shadow-2xl rounded-2xl focus:outline-none">
+        <Dialog.Content className="fixed left-[50%] top-[50%] z-50 w-[92vw] max-w-md translate-x-[-50%] translate-y-[-50%] border border-brand-gold/10 bg-brand-panel p-6 shadow-2xl rounded-2xl focus:outline-none">
           <div className="flex gap-4">
             {/* Media Cover */}
-            <div className="w-24 aspect-2/3 rounded-lg overflow-hidden border border-[#222] shrink-0 bg-brand-card">
+            <div className="w-24 aspect-2/3 rounded-lg overflow-hidden border border-brand-line shrink-0 bg-brand-card">
               <img
                 src={imageSrc}
                 alt={title}
@@ -174,7 +174,7 @@ export default function ReviewModal({
 
           <form onSubmit={handleSave} className="mt-5 flex flex-col gap-4">
             {isReadOnly ? (
-              <div className="bg-brand-card/60 border border-[#222] rounded-xl p-4 min-h-25 flex flex-col justify-between">
+              <div className="bg-brand-card/60 border border-brand-line rounded-xl p-4 min-h-25 flex flex-col justify-between">
                 <p
                   className={clsx(
                     "text-sm leading-relaxed whitespace-pre-wrap",
@@ -193,7 +193,7 @@ export default function ReviewModal({
                     "w-full min-h-30 bg-brand-card border text-brand-text p-3.5 rounded-xl focus:outline-none transition-colors text-sm placeholder-brand-text-muted resize-none",
                     review && sanitizedLength < MIN_REVIEW_LENGTH
                       ? "border-red-400/50 focus:border-red-400"
-                      : "border-[#222] focus:border-brand-gold",
+                      : "border-brand-line focus:border-brand-gold",
                   )}
                   placeholder="Escreva seus pensamentos sobre esta obra (opcional)..."
                   disabled={isSaving || isSkipping}
@@ -266,7 +266,7 @@ export default function ReviewModal({
                 <Dialog.Close asChild>
                   <button
                     type="button"
-                    className="px-6 py-2.5 text-xs uppercase tracking-widest bg-brand-gold text-brand-bg font-semibold rounded-lg transition-all hover:bg-opacity-90 active:scale-95 shadow-[0_0_10px_rgba(212,175,55,0.15)]"
+                    className="px-6 py-2.5 text-xs uppercase tracking-widest bg-brand-gold text-brand-bg font-semibold rounded-lg transition-all hover:bg-opacity-90 active:scale-95 shadow-[0_0_10px_rgb(var(--brand-glow)/0.15)]"
                   >
                     Fechar
                   </button>
@@ -291,7 +291,7 @@ export default function ReviewModal({
                   <button
                     type="submit"
                     disabled={isSaving || isSkipping}
-                    className="px-6 py-2.5 text-xs uppercase tracking-widest bg-brand-gold text-brand-bg font-semibold rounded-lg transition-all hover:bg-opacity-90 active:scale-95 shadow-[0_0_10px_rgba(212,175,55,0.15)] disabled:opacity-50 flex items-center gap-1.5"
+                    className="px-6 py-2.5 text-xs uppercase tracking-widest bg-brand-gold text-brand-bg font-semibold rounded-lg transition-all hover:bg-opacity-90 active:scale-95 shadow-[0_0_10px_rgb(var(--brand-glow)/0.15)] disabled:opacity-50 flex items-center gap-1.5"
                   >
                     {isSaving && <Loader2 size={12} className="animate-spin" />}
                     {isSaving ? "Salvando..." : "Salvar"}
@@ -302,7 +302,7 @@ export default function ReviewModal({
           </form>
 
           <Dialog.Close asChild>
-            <button className="absolute right-4 top-4 rounded-full p-1 text-brand-text-muted hover:text-brand-gold hover:bg-[#111] transition-all">
+            <button className="absolute right-4 top-4 rounded-full p-1 text-brand-text-muted hover:text-brand-gold hover:bg-brand-inner transition-all">
               <X size={16} />
               <span className="sr-only">Fechar</span>
             </button>

@@ -1,11 +1,11 @@
 import { ArrowBigUp, Film, Loader2, UserRound } from "lucide-react";
-import { Link } from "wouter";
+import { Link, useSearchParams } from "wouter";
 import { useOscarPredictions } from "../../hooks/useOscarPredictions";
-import { useRestoredState } from "../../hooks/useRestoredState";
 import { useOscarNominees } from "../../queries/oscar";
 import type { OscarNominee, OscarNomineeList } from "../../service/oscar";
 import {
   ACTING_CATEGORIES,
+  categorySlug,
   nomineePick,
   OSCAR_CATEGORIES,
 } from "../../utils/oscar";
@@ -133,10 +133,17 @@ export default function OscarPage({ userId }: { userId?: string }) {
   const { predictionsQuery, savePredictionMutation } = useOscarPredictions(
     userId ?? null,
   );
-  const [category, setCategory] = useRestoredState<string>(
-    "oscar.category",
-    "best_picture",
-  );
+  const [searchParams, setSearchParams] = useSearchParams();
+  const slug = searchParams.get("categoria");
+  const category: string = (OSCAR_CATEGORIES.find(
+    ([, label]) => categorySlug(label) === slug,
+  ) ?? OSCAR_CATEGORIES[0])[0];
+  // replace: trocar de categoria não enche o histórico do Voltar.
+  const setCategory = (label: string) =>
+    setSearchParams(
+      { categoria: categorySlug(label) },
+      { replace: true, state: window.history.state },
+    );
   const nominees = list?.categories[category] ?? [];
   const categoryLabel = OSCAR_CATEGORIES.find(([id]) => id === category)?.[1];
   const saving = savePredictionMutation.isPending
@@ -182,7 +189,7 @@ export default function OscarPage({ userId }: { userId?: string }) {
                 key={id}
                 type="button"
                 aria-pressed={category === id}
-                onClick={() => setCategory(id)}
+                onClick={() => setCategory(label)}
                 className={`shrink-0 rounded px-3 py-2.5 text-xs transition focus-visible:outline-2 focus-visible:outline-brand-gold ${category === id ? "bg-brand-ink/10 font-semibold text-brand-gold" : "text-brand-text-muted hover:bg-brand-ink/5 hover:text-brand-text"}`}
               >
                 {label}

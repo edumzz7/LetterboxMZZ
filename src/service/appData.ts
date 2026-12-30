@@ -631,6 +631,8 @@ function mapApiActivity(
     message,
     mcoins_delta: 0,
     created_at: a.createdAt,
+    type: a.type,
+    metadata: a.metadata,
   };
 }
 
@@ -2003,6 +2005,7 @@ export async function listMediaReviews(
     async () => {
       const { data } = await apiClient.get<{
         watchersCount: number;
+        watcherIds?: string[];
         averageRating: number;
         reviews: {
           id: string;
@@ -2021,6 +2024,7 @@ export async function listMediaReviews(
         watchersCount: Number.isFinite(Number(data.watchersCount))
           ? Math.max(0, Math.floor(Number(data.watchersCount)))
           : data.reviews.length,
+        watcherIds: data.watcherIds ?? [],
         averageRating: Number(data.averageRating) || 0,
         reviews: data.reviews,
       };
@@ -2029,6 +2033,7 @@ export async function listMediaReviews(
       // Local mode: return empty stats since we don't have review data locally
       return {
         watchersCount: 0,
+        watcherIds: [],
         averageRating: 0,
         reviews: [],
       };
@@ -2228,6 +2233,7 @@ export async function getMovieCineratsStats(
 
       return {
         watchersCount,
+        watcherIds: mediaStats.watcherIds,
         averageRating,
         reviews: reviews.map((r) => ({
           userId: r.userId,
@@ -2274,6 +2280,7 @@ export async function getSeriesCineratsStats(
 
       return {
         watchersCount: mediaStats.watchersCount,
+        watcherIds: mediaStats.watcherIds,
         averageRating,
         reviews: reviews.map((r) => ({
           userId: r.userId,

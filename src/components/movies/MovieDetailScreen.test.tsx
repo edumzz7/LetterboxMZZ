@@ -25,7 +25,11 @@ const dune: PersonalMovie = {
   created_at: "2026-12-01T00:00:00Z",
 };
 
-function renderMovie(id: string, saved: PersonalMovie[]) {
+function renderMovie(
+  id: string,
+  saved: PersonalMovie[],
+  currentUserId: string | null = "user-1",
+) {
   vi.mocked(tmdb.getMovieDetailsWithFallback).mockResolvedValue({
     id: Number(id),
     title: "Duna",
@@ -38,7 +42,7 @@ function renderMovie(id: string, saved: PersonalMovie[]) {
         new QueryClient({ defaultOptions: { queries: { retry: false } } })
       }
     >
-      <MovieDetailScreen id={id} currentUserId="user-1" />
+      <MovieDetailScreen id={id} currentUserId={currentUserId} />
       <Toaster />
     </QueryClientProvider>,
   );
@@ -88,4 +92,35 @@ it("shows the failure and does not treat a same-title movie as saved", async () 
   expect(await screen.findByText("Não deu certo. Sem conexão.")).toBeVisible();
   expect(button).toHaveAttribute("aria-pressed", "false");
   expect(appData.deletePersonalMovie).not.toHaveBeenCalled();
+});
+
+it("skips the login-only requests for visitors", async () => {
+  renderMovie("438631", [], null);
+
+  await screen.findByRole("heading", { name: /Duna/ });
+  expect(appData.listRankedUsers).not.toHaveBeenCalled();
+  expect(appData.getMovieCineratsStats).not.toHaveBeenCalled();
+});
+
+it("lists who watched the movie when the count is clicked", async () => {
+  vi.mocked(appData.listRankedUsers).mockResolvedValue([
+    { id: "user-2", username: "monique", display_name: "Monique" },
+    { id: "user-3", username: "teo", display_name: "Téo" },
+  ] as never);
+  vi.mocked(appData.getMovieCineratsStats).mockResolvedValue({
+    watchersCount: 1,
+    watcherIds: ["user-2"],
+    averageRating: 0,
+    reviews: [],
+  } as never);
+  renderMovie("438631", []);
+
+  await userEvent.click(
+    await screen.findByRole("button", { name: /1 membro/ }),
+  );
+  expect(screen.getByRole("link", { name: /Monique/ })).toHaveAttribute(
+    "href",
+    "/monique",
+  );
+  expect(screen.queryByText("Téo")).toBeNull();
 });

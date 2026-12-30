@@ -164,8 +164,8 @@ export default function ProfileAvatarModal({
       )}
 
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-40 bg-black/80 backdrop-blur-sm" />
-        <Dialog.Content className="fixed left-[50%] top-[50%] z-50 max-h-[90vh] w-[92vw] max-w-lg translate-x-[-50%] translate-y-[-50%] overflow-y-auto rounded-xl border border-brand-line bg-brand-bg p-6 shadow-lg">
+        <Dialog.Overlay className="fixed inset-0 z-80 bg-black/80 backdrop-blur-sm" />
+        <Dialog.Content className="fixed left-[50%] top-[50%] z-80 max-h-[90vh] w-[92vw] max-w-lg translate-x-[-50%] translate-y-[-50%] overflow-y-auto rounded-xl border border-brand-line bg-brand-bg p-6 shadow-lg">
           <Dialog.Title className="text-lg uppercase tracking-widest text-brand-gold">
             Editar Perfil
           </Dialog.Title>

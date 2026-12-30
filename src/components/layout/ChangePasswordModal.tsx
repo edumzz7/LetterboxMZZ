@@ -67,8 +67,8 @@ export default function ChangePasswordModal({
   return (
     <Dialog.Root open={open} onOpenChange={handleOpenChange}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 bg-black/80 backdrop-blur-sm z-40" />
-        <Dialog.Content className="fixed left-[50%] top-[50%] z-50 w-[92vw] max-w-md translate-x-[-50%] translate-y-[-50%] border border-brand-line bg-brand-bg p-6 shadow-lg rounded-xl">
+        <Dialog.Overlay className="fixed inset-0 bg-black/80 backdrop-blur-sm z-80" />
+        <Dialog.Content className="fixed left-[50%] top-[50%] z-80 w-[92vw] max-w-md translate-x-[-50%] translate-y-[-50%] border border-brand-line bg-brand-bg p-6 shadow-lg rounded-xl">
           <Dialog.Title className="text-lg text-brand-gold tracking-widest uppercase flex items-center gap-2">
             <KeyRound size={18} /> Alterar Senha
           </Dialog.Title>

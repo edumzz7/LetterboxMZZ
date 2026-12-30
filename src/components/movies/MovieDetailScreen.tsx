@@ -16,6 +16,7 @@ import { Link, useLocation } from "wouter";
 import { usePersonalMovies } from "../../hooks/usePersonalMovies";
 import { useSocialActions } from "../../hooks/useSocialActions";
 import { useUsers } from "../../hooks/useUsers";
+import WatchersStat from "../ui/WatchersStat";
 import {
   getMovieDetailsWithFallback,
   getMovieCredits,
@@ -103,7 +104,7 @@ export default function MovieDetailScreen({
   const cineratsQuery = useQuery({
     queryKey: ["cinerats-movie-stats", id],
     queryFn: () => getMovieCineratsStats(id, movieQuery.data?.title || ""),
-    enabled: !!movieQuery.data,
+    enabled: !isGuest && !!movieQuery.data,
   });
 
   // 5. Load current user's movies to match local state
@@ -114,7 +115,7 @@ export default function MovieDetailScreen({
     deleteMovieMutation,
   } = usePersonalMovies(currentUserId);
   const { rateMutation } = useSocialActions();
-  const usersQuery = useUsers();
+  const usersQuery = useUsers(!isGuest);
 
   const movie = movieQuery.data;
   const credits = creditsQuery.data;
@@ -459,15 +460,15 @@ export default function MovieDetailScreen({
                   {tmdbRating > 0 ? tmdbRating.toFixed(1) : "-"}
                 </span>
               </div>
-              <div className="col-span-2 border-t border-brand-line-soft pt-3 text-center sm:col-span-1 sm:border-l sm:border-t-0 sm:pl-4 sm:pt-0 flex flex-col justify-center">
-                <span className="text-[10px] uppercase tracking-widest text-brand-text-muted block">
-                  Visto Por
-                </span>
-                <span className="text-xl font-light text-brand-text mt-1">
-                  {cineratsStats.watchersCount}{" "}
-                  {cineratsStats.watchersCount === 1 ? "membro" : "membros"}
-                </span>
-              </div>
+              <WatchersStat
+                label="Visto Por"
+                count={cineratsStats.watchersCount}
+                watchers={users.filter(
+                  (user) =>
+                    "watcherIds" in cineratsStats &&
+                    cineratsStats.watcherIds.includes(user.id),
+                )}
+              />
             </div>
           )}
         </div>

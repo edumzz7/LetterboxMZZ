@@ -203,3 +203,120 @@
     animation: achievement-icon-shake 0.58s ease-in-out;
   }
 }
+
+/* App instalado (PWA): a tela fica fixa, sem zoom. No navegador o zoom continua, por acessibilidade. */
+@media (display-mode: standalone) {
+  html {
+    touch-action: pan-x pan-y;
+  }
+
+  /* O iPhone amplia sozinho ao focar um campo com letra menor que 16px. */
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+/* Botão + em relevo. Sombras adaptadas de uiverse.io/Pradeepsaranbishnoi/jolly-robin-0 (MIT). */
+.fab-3d {
+  color: #6f5316;
+  background: radial-gradient(circle at 35% 28%, #fffdf6, #f7e8c0 55%, #e6cb8a);
+  box-shadow:
+    0 0 18px 3px rgb(246 217 150 / 0.55),
+    0 10px 18px -4px rgb(0 0 0 / 0.4),
+    inset 0 -3px 5px -1px rgb(122 88 20 / 0.35),
+    inset 0 3px 4px -1px rgb(255 255 255 / 0.9),
+    inset 0 0 5px 1px rgb(255 255 255 / 0.6);
+  transition:
+    transform 300ms cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 300ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Apertado ou aberto: o botão afunda e o brilho se recolhe. */
+.fab-3d:active,
+.fab-3d[aria-expanded="true"] {
+  box-shadow:
+    0 0 12px 2px rgb(246 217 150 / 0.4),
+    0 5px 12px -4px rgb(0 0 0 / 0.35),
+    inset 0 4px 9px 0 rgb(122 88 20 / 0.35),
+    inset 0 -4px 10px 0 rgb(255 255 255 / 0.85);
+}
+
+.fab-3d:active {
+  transform: scale(0.92);
+}
+
+/* No claro o botão é azul-escuro, para contrastar com o papel. */
+[data-theme="light"] .fab-3d {
+  color: #f3d68a;
+  background: radial-gradient(circle at 35% 28%, #3a5185, #1c2c55 55%, #0e1a38);
+  box-shadow:
+    0 0 16px 3px rgb(56 88 160 / 0.4),
+    0 10px 18px -4px rgb(14 26 56 / 0.5),
+    inset 0 -3px 5px -1px rgb(0 0 0 / 0.5),
+    inset 0 3px 4px -1px rgb(255 255 255 / 0.35),
+    inset 0 0 5px 1px rgb(140 170 235 / 0.25);
+}
+
+[data-theme="light"] .fab-3d:active,
+[data-theme="light"] .fab-3d[aria-expanded="true"] {
+  box-shadow:
+    0 0 10px 2px rgb(56 88 160 / 0.3),
+    0 5px 12px -4px rgb(14 26 56 / 0.45),
+    inset 0 4px 9px 0 rgb(0 0 0 / 0.55),
+    inset 0 -4px 10px 0 rgb(140 170 235 / 0.3);
+}
+
+/* Com um modal aberto, o "+" fica atrás do fundo escurecido (z-40). */
+body:has([role="dialog"][data-state="open"]) .action-bar {
+  z-index: 30;
+}
+
+/* Menu da engrenagem: cresce a partir do canto junto ao botão. */
+.gear-menu {
+  transform-origin: 100% 100%;
+}
+
+.gear-menu[data-side="bottom"] {
+  transform-origin: 100% 0;
+}
+
+.gear-trigger svg {
+  transition: transform 450ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.gear-trigger[data-state="open"] svg {
+  transform: rotate(120deg);
+}
+
+/* scale-up-br, de animista.net (BSD). Ao abrir para baixo (computador), cresce do canto de cima. */
+@keyframes gear-menu-in {
+  from {
+    transform: scale(0.5);
+  }
+}
+
+@keyframes gear-menu-out {
+  to {
+    opacity: 0;
+    transform: translateY(8px) scale(0.94);
+  }
+}
+
+.gear-menu[data-state="open"] {
+  animation: gear-menu-in 400ms cubic-bezier(0.39, 0.575, 0.565, 1) both;
+}
+
+.gear-menu[data-state="closed"] {
+  animation: gear-menu-out 150ms ease-in forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gear-menu,
+  .gear-trigger svg,
+  .fab-3d {
+    animation: none !important;
+    transition: none;
+  }
+}

@@ -14,6 +14,28 @@ export interface ChangelogLinkItem {
 
 export const CHANGELOGS: ChangelogEntry[] = [
   {
+    date: "2026-12-30",
+    title: "Celular de cara nova e séries mais fáceis de registrar",
+    summaryItems: [
+      "No celular, um botão + reúne menu, configurações, notificações e CineMatch.",
+      "Ao adicionar uma série, informe o último episódio visto e tudo até ele é marcado.",
+      "As notificações agora levam direto ao filme, série ou perfil.",
+      "Na página do filme ou da série, toque no número de membros para ver quem assistiu.",
+    ],
+    items: [
+      "No celular, a barra inferior virou um botão +, que se abre para os lados com menu, configurações, notificações e CineMatch.",
+      "O menu de configurações ganhou uma nova animação e abre também por cima do menu lateral.",
+      "Toque de novo no sino ou no CineMatch para voltar à tela anterior. O CineMatch também ganhou o botão “Voltar”.",
+      "Ao adicionar uma série, informe a temporada e o último episódio visto. Tudo até ele é marcado, e o resto fica em aberto.",
+      "Séries com temporada anunciada, mas ainda sem episódios, não dão mais erro ao serem marcadas como vistas.",
+      "Toque em uma notificação para abrir o filme, a série, o artista ou o perfil de que ela fala.",
+      "Na página do filme ou da série, veja quem já assistiu tocando no número de membros.",
+      "O botão Home não some mais do menu quando você está no perfil de outra pessoa.",
+      "Na página do Oscar, a categoria escolhida fica no endereço: dá para recarregar e compartilhar.",
+      "No app instalado, a tela não dá mais zoom sem querer. No navegador, o zoom continua.",
+    ],
+  },
+  {
     date: "2026-12-28",
     title: "Modo claro, Oscar e melhorias gerais",
     summaryItems: [

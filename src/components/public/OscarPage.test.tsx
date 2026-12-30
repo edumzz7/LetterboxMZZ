@@ -41,13 +41,11 @@ vi.mock("../../queries/oscar", () => ({
     },
   }),
 }));
-vi.mock("../../hooks/useRestoredState", () => ({
-  useRestoredState: () => ["best_actor", vi.fn()],
-}));
 
 describe("OscarPage", () => {
   beforeEach(() => {
     vote.mockClear();
+    window.history.replaceState(null, "", "/oscar?categoria=ator");
     picks = [];
     saving = undefined;
   });
@@ -108,5 +106,14 @@ describe("OscarPage", () => {
       "href",
       "https://example.com",
     );
+  });
+
+  it("guarda a categoria no endereço", () => {
+    render(<OscarPage />);
+    fireEvent.click(screen.getByRole("button", { name: "Ator Coadjuvante" }));
+    expect(window.location.search).toBe("?categoria=ator-coadjuvante");
+    expect(
+      screen.getByRole("heading", { name: "Ator Coadjuvante" }),
+    ).toBeTruthy();
   });
 });

@@ -90,6 +90,8 @@ export interface ActivityEntry {
   message: string;
   mcoins_delta: number;
   created_at: string;
+  type?: string;
+  metadata?: Record<string, unknown> | null;
 }
 
 export interface UserFavorite {

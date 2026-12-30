@@ -885,12 +885,15 @@ export async function getTvDetails(
         data.content_ratings?.results?.find(
           (item: { iso_3166_1?: string }) => item.iso_3166_1 === "BR",
         )?.rating || undefined,
-      seasons: (data.seasons || []).map(
-        (season: { season_number?: number; episode_count?: number }) => ({
+      // Temporada anunciada e sem episódios não conta: não há o que marcar.
+      seasons: (data.seasons || [])
+        .map((season: { season_number?: number; episode_count?: number }) => ({
           season_number: season.season_number ?? 0,
           episode_count: season.episode_count ?? 0,
-        }),
-      ),
+        }))
+        .filter(
+          (season: { episode_count: number }) => season.episode_count > 0,
+        ),
     };
   } catch (error) {
     console.error("Error fetching TV details:", error);

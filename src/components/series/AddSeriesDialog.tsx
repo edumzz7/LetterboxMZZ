@@ -38,6 +38,10 @@ export default function AddSeriesDialog({
   const [streamingData, setStreamingData] = useState<string | null>(null);
   const [selectedTmdbId, setSelectedTmdbId] = useState<string | null>(null);
   const [isRetroactive, setIsRetroactive] = useState(false);
+  // null = a pessoa não mexeu; vale o padrão da aba.
+  const [typedEpisode, setTypedEpisode] = useState<string | null>(null);
+  const lastEpisode =
+    typedEpisode ?? (defaultStatus === "watched" ? totalEps : "1");
   const searchTimeout = useRef<number | null>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
@@ -69,6 +73,7 @@ export default function AddSeriesDialog({
     setStreamingData(null);
     setSelectedTmdbId(null);
     setIsRetroactive(false);
+    setTypedEpisode(null);
   };
 
   const handleTitleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -97,6 +102,7 @@ export default function AddSeriesDialog({
   const handleSelectSeries = (series: TMDBSeries) => {
     setTitulo(series.name);
     setSelectedTmdbId(String(series.id));
+    setTypedEpisode(null);
     if (series.poster_path) {
       setCapaUrl(`https://image.tmdb.org/t/p/w500${series.poster_path}`);
     }
@@ -109,7 +115,9 @@ export default function AddSeriesDialog({
       setStreamingData(JSON.stringify(providers));
       if (details) {
         setSeasonMeta(details.seasons);
-        setTotalSeasons(details.number_of_seasons || details.seasons.length);
+        setTotalSeasons(
+          Math.max(1, ...details.seasons.map((s) => s.season_number)),
+        );
         setTemporada("1");
         const seasonOneCount = details.seasons.find(
           (item) => item.season_number === 1,
@@ -125,6 +133,7 @@ export default function AddSeriesDialog({
 
   const handleSeasonChange = (value: string) => {
     setTemporada(value);
+    setTypedEpisode(null);
     const seasonNumber = parseInt(value, 10);
     if (Number.isNaN(seasonNumber)) return;
     const currentSeason = seasonMeta.find(
@@ -141,11 +150,9 @@ export default function AddSeriesDialog({
 
     const total = parseInt(totalEps, 10) || 0;
     const episodiosVistos =
-      defaultStatus === "watched"
-        ? total
-        : defaultStatus === "watching"
-          ? Math.min(1, total)
-          : 0;
+      defaultStatus === "watchlist"
+        ? 0
+        : Math.min(total, Math.max(1, parseInt(lastEpisode, 10) || 1));
     setSubmitError(null);
 
     try {
@@ -288,7 +295,7 @@ export default function AddSeriesDialog({
               <div className="flex flex-col gap-2 w-full">
                 <label
                   htmlFor="temp"
-                  className="text-xs text-brand-text uppercase tracking-widest"
+                  className="flex min-h-8 items-end text-xs text-brand-text uppercase tracking-widest"
                 >
                   Temporada
                 </label>
@@ -308,24 +315,30 @@ export default function AddSeriesDialog({
                 ) : null}
               </div>
 
-              <div className="flex flex-col gap-2 w-full">
-                <label
-                  htmlFor="total"
-                  className="text-xs text-brand-text uppercase tracking-widest"
-                >
-                  Episodios Totais
-                </label>
-                <input
-                  id="total"
-                  type="number"
-                  min="1"
-                  required
-                  value={totalEps}
-                  onChange={(event) => setTotalEps(event.target.value)}
-                  readOnly
-                  className="w-full bg-brand-card border border-brand-line text-brand-text p-2.5 rounded font-light text-center cursor-not-allowed opacity-80"
-                />
-              </div>
+              {defaultStatus !== "watchlist" ? (
+                <div className="flex flex-col gap-2 w-full">
+                  <label
+                    htmlFor="ultimo-episodio"
+                    className="flex min-h-8 items-end text-xs text-brand-text uppercase tracking-widest"
+                  >
+                    Último episódio visto
+                  </label>
+                  <input
+                    id="ultimo-episodio"
+                    type="number"
+                    inputMode="numeric"
+                    min="1"
+                    max={seasonMeta.length > 0 ? totalEps : undefined}
+                    required
+                    value={lastEpisode}
+                    onChange={(event) => setTypedEpisode(event.target.value)}
+                    className="w-full bg-brand-card border border-brand-line text-brand-text p-2.5 rounded focus:outline-none focus:border-brand-gold font-light text-center"
+                  />
+                  <span className="text-[10px] text-brand-text-muted uppercase tracking-[0.12em]">
+                    de {totalEps} episódios
+                  </span>
+                </div>
+              ) : null}
             </div>
 
             {defaultStatus !== "watchlist" ? (

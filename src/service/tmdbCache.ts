@@ -1,6 +1,6 @@
 import { getTvDetails, type TMDBTvDetails } from "./tmdb";
 
-const CACHE_KEY = "tmdb_tv_details_cache";
+const CACHE_KEY = "tmdb_tv_details_cache_v2";
 const CACHE_DURATION = 1000 * 60 * 60 * 24 * 7; // 7 dias
 
 interface CachedTvDetails {

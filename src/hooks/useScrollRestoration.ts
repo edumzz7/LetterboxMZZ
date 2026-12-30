@@ -52,8 +52,11 @@ export function useScrollRestoration() {
       return;
     }
     // A sub-tab switch keeps the scroll: it is a tab change in the middle of the page.
+    // So is picking another Oscar category, which only changes the query.
     const isSubTabSwitch =
-      previousPath !== null && isSameProfileSection(previousPath, location);
+      previousPath !== null &&
+      (isSameProfileSection(previousPath, location) ||
+        (previousPath === "/oscar" && location === "/oscar"));
     if (!isRestoring() && !window.location.hash && !isSubTabSwitch)
       window.scrollTo(0, 0);
   }, [location, search]);

@@ -88,14 +88,14 @@ export default function UserDropdownMenu({
       >
         <DropdownMenu.Trigger
           aria-label="Abrir opções do perfil"
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full text-brand-ink outline-none transition hover:bg-brand-ink/5 hover:text-brand-gold focus:outline-none focus-visible:outline-none focus:ring-0 focus-visible:ring-0"
+          className="gear-trigger inline-flex h-11 w-11 items-center justify-center rounded-full text-brand-ink outline-none data-[state=open]:bg-brand-gold/12 data-[state=open]:text-brand-gold! transition hover:bg-brand-ink/5 hover:text-brand-gold focus:outline-none focus-visible:outline-none focus:ring-0 focus-visible:ring-0"
         >
           <Settings size={20} />
         </DropdownMenu.Trigger>
 
         <DropdownMenu.Portal>
           <DropdownMenu.Content
-            className="z-50 min-w-60 bg-brand-panel border border-brand-line-navy rounded-md shadow-xl p-1 text-sm text-brand-text"
+            className="gear-menu z-80 min-w-60 bg-brand-panel border border-brand-line-navy rounded-md shadow-xl p-1 text-sm text-brand-text"
             sideOffset={8}
             align="end"
           >

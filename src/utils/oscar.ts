@@ -20,6 +20,14 @@ export const OSCAR_CATEGORIES = [
   ["sound", "Som"],
 ] as const;
 
+/** Nome da categoria no endereço: "Ator Coadjuvante" vira "ator-coadjuvante". */
+export const categorySlug = (label: string) =>
+  label
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    .replaceAll(" ", "-");
+
 export const ACTING_CATEGORIES = new Set([
   "best_actor",
   "best_actress",

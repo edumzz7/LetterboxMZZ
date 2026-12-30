@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Bell, Loader2 } from "lucide-react";
 import { Link } from "wouter";
+import { usePageToggle } from "../../hooks/usePageToggle";
 import clsx from "clsx";
 import { useUserActivity } from "../../hooks/useUserActivity";
 import { useSpecialNotifications } from "../../hooks/useSpecialNotifications";
@@ -15,6 +16,7 @@ interface UserEventBellProps {
   viewedUserId: string;
   isOwnDashboard: boolean;
   friendIds?: string[];
+  onBadgeChange?: (count: number) => void;
 }
 
 const SEEN_KEY_PREFIX = "letterboxmzz_seen_notifications_v1_";
@@ -34,6 +36,7 @@ export default function UserEventBell({
   viewedUserId,
   isOwnDashboard,
   friendIds = [],
+  onBadgeChange,
 }: UserEventBellProps) {
   const [open, setOpen] = useState(false);
   const [seenTimestamp, setSeenTimestamp] = useState(() =>
@@ -49,6 +52,8 @@ export default function UserEventBell({
   const activityQuery = useUserActivity(activityUserIds);
   const special = useSpecialNotifications();
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const activitiesPage = usePageToggle("/atividades");
+  const onActivitiesPage = activitiesPage.active;
 
   useEffect(() => {
     setSeenTimestamp(readSeenTimestamp(currentUserId));
@@ -111,6 +116,8 @@ export default function UserEventBell({
   // Special notifications belong to the logged user, so they count on any profile.
   const badgeCount = Math.min(unseenCount + special.unreadCount, 9);
 
+  useEffect(() => onBadgeChange?.(badgeCount), [badgeCount, onBadgeChange]);
+
   const title = "Atividade";
   const buttonLabel = "Atividade";
   const emptyLabel = "Nenhuma atividade recente por enquanto.";
@@ -131,8 +138,9 @@ export default function UserEventBell({
     <div ref={containerRef} className={clsx("relative", open && "z-100")}>
       {/* Mobile opens the activities page (a link); desktop opens the popover. */}
       <Link
-        href="/atividades"
-        onClick={() => {
+        {...activitiesPage.linkProps}
+        onClick={(event) => {
+          activitiesPage.linkProps.onClick(event);
           if (isOwnDashboard && items.length > 0) {
             const latest = items[0]?.created_at;
             if (latest) {
@@ -141,9 +149,14 @@ export default function UserEventBell({
             }
           }
         }}
-        aria-label={buttonLabel}
+        aria-label={onActivitiesPage ? "Fechar atividades" : buttonLabel}
+        aria-current={onActivitiesPage ? "page" : undefined}
         title={buttonLabel}
-        className={clsx(bellClass, "lg:hidden")}
+        className={clsx(
+          bellClass,
+          "lg:hidden",
+          onActivitiesPage && "bg-brand-gold/12 text-brand-gold!",
+        )}
       >
         {bellIcon}
       </Link>

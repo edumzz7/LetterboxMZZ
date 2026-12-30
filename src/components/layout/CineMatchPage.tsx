@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { BookOpen, Film, Shuffle, Sparkles, Tv } from "lucide-react";
+import { BookOpen, Film, Shuffle, Sparkles, Tv, ArrowLeft } from "lucide-react";
+import { usePageToggle } from "../../hooks/usePageToggle";
 import type { RankedUser, WatchPartyMediaType } from "../../types";
 import { getCatalogGenres } from "../../service/tmdb";
 import {
@@ -20,6 +21,7 @@ interface Props {
 }
 
 export default function CineMatchPage({ currentUserId, users }: Props) {
+  const { close } = usePageToggle("/cinematch");
   const queryClient = useQueryClient();
   const [partnerId, setPartnerId] = useState("");
   const [mediaType, setMediaType] = useState<WatchPartyMediaType>("movie");
@@ -101,6 +103,13 @@ export default function CineMatchPage({ currentUserId, users }: Props) {
 
   return (
     <main className="mx-auto flex w-full max-w-5xl flex-col gap-6 pb-12">
+      <button
+        type="button"
+        onClick={close}
+        className="flex min-h-11 items-center gap-2 self-start text-xs uppercase tracking-widest text-brand-gold hover:underline"
+      >
+        <ArrowLeft size={14} /> Voltar
+      </button>
       <header className="rounded-2xl border border-brand-line-navy bg-brand-panel p-5 sm:p-8">
         <div className="flex items-center gap-3 text-brand-gold">
           <Shuffle size={21} />

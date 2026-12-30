@@ -394,8 +394,8 @@ export default function ShareReviewModal({
   return (
     <Dialog.Root open={open} onOpenChange={handleOpenChange}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 bg-black/80 backdrop-blur-sm z-40" />
-        <Dialog.Content className="fixed left-[50%] top-[50%] z-50 flex max-h-[calc(100dvh-1rem)] w-[calc(100vw-1.5rem)] max-w-xl translate-x-[-50%] translate-y-[-50%] flex-col overflow-hidden rounded-2xl border border-brand-line bg-brand-bg p-4 shadow-lg sm:max-h-[90vh] sm:p-6">
+        <Dialog.Overlay className="fixed inset-0 bg-black/80 backdrop-blur-sm z-80" />
+        <Dialog.Content className="fixed left-[50%] top-[50%] z-80 flex max-h-[calc(100dvh-1rem)] w-[calc(100vw-1.5rem)] max-w-xl translate-x-[-50%] translate-y-[-50%] flex-col overflow-hidden rounded-2xl border border-brand-line bg-brand-bg p-4 shadow-lg sm:max-h-[90vh] sm:p-6">
           <Dialog.Title className="mb-4 flex shrink-0 items-center gap-2 pr-8 text-base uppercase tracking-[0.18em] text-brand-gold sm:text-lg">
             <Instagram size={20} /> Postar no Instagram
           </Dialog.Title>

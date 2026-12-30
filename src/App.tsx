@@ -25,7 +25,10 @@ import UserSidebar, {
 } from "./components/layout/UserSidebar";
 import HomeScreen from "./components/home/HomeScreen";
 import UserDropdownMenu from "./components/layout/UserDropdownMenu";
+import clsx from "clsx";
+import MobileActionBar from "./components/layout/MobileActionBar";
 import UserEventBell from "./components/layout/UserEventBell";
+import { usePageToggle } from "./hooks/usePageToggle";
 import { useAvatarMutation, useUsers } from "./hooks/useUsers";
 import { useFavorites } from "./hooks/useFavorites";
 import { usePersonalMovies } from "./hooks/usePersonalMovies";
@@ -175,6 +178,7 @@ function App() {
   const [matchOscar] = useRoute("/oscar");
   const [matchActivities] = useRoute("/atividades");
   const [matchCineMatch] = useRoute("/cinematch");
+  const cineMatchPage = usePageToggle("/cinematch");
   const [matchGroups] = useRoute("/grupos");
   const [matchGroup, groupParams] = useRoute("/grupo/:id");
   const [matchRequestPasswordReset] = useRoute("/conta/esqueci-senha");
@@ -201,6 +205,7 @@ function App() {
     () => typeof window !== "undefined" && window.innerWidth < 1024,
   );
   const [isNavigationDrawerOpen, setIsNavigationDrawerOpen] = useState(false);
+  const [unseenCount, setUnseenCount] = useState(0);
   // If we have a stored session, skip the loading screen entirely
   const [isBootstrapping, setIsBootstrapping] = useState(!storedSession);
 
@@ -257,6 +262,9 @@ function App() {
     mediaQuery.addEventListener("change", updateLayout);
     return () => mediaQuery.removeEventListener("change", updateLayout);
   }, []);
+
+  // Trocar de página fecha o menu lateral, venha o toque de onde vier.
+  useEffect(() => setIsNavigationDrawerOpen(false), [location]);
 
   // Fix Radix UI overlay lock issues globally when Dialogs or Menus close
   useEffect(() => {
@@ -852,7 +860,7 @@ function App() {
           activeTab={activeTab}
           tabHref={(tab) => profileTabPath(authenticatedSession.username, tab)}
           canAccessOscars={canAccessOscars}
-          canAccessHome={isOwnDashboard}
+          canAccessHome
           dashboardHref={profileTabPath(authenticatedSession.username, "home")}
           onGoDashboard={scrollToTop}
           searchSlot={<GlobalSearch users={users} onSelectUser={selectUser} />}
@@ -897,6 +905,7 @@ function App() {
                 />
                 <Link
                   href="/cinematch"
+                  state={{ fromToggle: true }}
                   aria-label="Abrir CineMatch"
                   title="CineMatch"
                   className="inline-flex h-11 w-11 items-center justify-center rounded-full text-brand-ink transition hover:bg-brand-ink/5 hover:text-brand-gold"
@@ -946,7 +955,6 @@ function App() {
                     className="hidden flex-col rounded-2xl border border-brand-line-navy bg-brand-panel p-2 lg:flex"
                   >
                     {APP_NAVIGATION_TABS.filter((tab) => {
-                      if (tab.id === "home") return true;
                       if (tab.id === "oscars") return canAccessOscars;
                       return true;
                     }).map((tab) => {
@@ -1308,12 +1316,7 @@ function App() {
         </footer>
       </div>
       {isMobileLayout && isNavigationDrawerOpen && (
-        <div
-          className="fixed inset-x-0 top-0 z-60"
-          style={{
-            bottom: "calc(3.25rem + max(0.75rem, env(safe-area-inset-bottom)))",
-          }}
-        >
+        <div className="fixed inset-0 z-60">
           <button
             type="button"
             aria-label="Fechar navegação"
@@ -1324,7 +1327,7 @@ function App() {
             aria-label="Navegação principal"
             role="dialog"
             aria-modal="false"
-            className="relative flex h-full w-[min(26rem,calc(100vw-1rem))] flex-col overflow-y-auto overscroll-contain border-r border-brand-line-navy bg-brand-panel px-3 py-4 shadow-[20px_0_60px_rgb(var(--brand-shade)/0.4)]"
+            className="relative flex h-full w-[min(26rem,calc(100vw-1rem))] flex-col overflow-y-auto overscroll-contain border-r border-brand-line-navy bg-brand-panel px-3 pt-4 pb-[calc(5.5rem+env(safe-area-inset-bottom))] shadow-[20px_0_60px_rgb(var(--brand-shade)/0.4)]"
           >
             <div className="mb-4 flex items-center justify-between px-2">
               <span className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-gold">
@@ -1372,7 +1375,6 @@ function App() {
             )}
             <nav className="flex flex-col gap-1">
               {APP_NAVIGATION_TABS.filter((tab) => {
-                if (tab.id === "home") return isOwnDashboard;
                 if (tab.id === "oscars") return canAccessOscars;
                 return true;
               }).map((tab) => {
@@ -1452,65 +1454,81 @@ function App() {
         </div>
       )}
       {isMobileLayout && (
-        <nav
-          aria-label="Ações rápidas"
-          className="fixed inset-x-0 bottom-0 z-70 border-t border-brand-line-navy bg-brand-panel/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2 shadow-[0_-12px_36px_rgb(var(--brand-shade)/0.25)] backdrop-blur"
-        >
-          <div className="mx-auto flex max-w-md items-center justify-around">
-            <button
-              type="button"
-              onClick={() => setIsNavigationDrawerOpen(true)}
-              aria-label="Abrir navegação"
-              title="Navegação"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full text-brand-ink transition hover:bg-brand-ink/5 hover:text-brand-gold"
-            >
-              <Menu size={20} />
-            </button>
-            <UserDropdownMenu
-              session={authenticatedSession}
-              currentRankedUser={currentRankedUser}
-              users={users}
-              favoriteUserIds={
-                favorites?.map((favorite) => favorite.favoriteUserId) || []
-              }
-              onLogout={handleLogout}
-              avatarMutationPending={avatarMutation.isPending}
-              adminUsername={ADMIN_USERNAME}
-              onChangePassword={handleChangePassword}
-              onAdminReset={handleAdminReset}
-              onSaveAvatar={async (avatarId, displayName) => {
-                await avatarMutation.mutateAsync({
-                  userId: authenticatedSession.id,
-                  avatarId,
-                });
-                if (displayName !== currentRankedUser?.display_name) {
-                  await updateUserProfile(authenticatedSession.id, {
-                    display_name: displayName,
-                  });
-                  await refetchUsers();
+        <MobileActionBar
+          badge={unseenCount}
+          onToggle={() => setIsNavigationDrawerOpen(false)}
+          left={
+            <>
+              <button
+                type="button"
+                onClick={() => setIsNavigationDrawerOpen((open) => !open)}
+                aria-label="Abrir navegação"
+                aria-expanded={isNavigationDrawerOpen}
+                title="Navegação"
+                className={clsx(
+                  "inline-flex h-11 w-11 items-center justify-center rounded-full text-brand-ink transition hover:bg-brand-ink/5 hover:text-brand-gold",
+                  isNavigationDrawerOpen && "bg-brand-gold/12 text-brand-gold!",
+                )}
+              >
+                <Menu size={20} />
+              </button>
+              <UserDropdownMenu
+                session={authenticatedSession}
+                currentRankedUser={currentRankedUser}
+                users={users}
+                favoriteUserIds={
+                  favorites?.map((favorite) => favorite.favoriteUserId) || []
                 }
-              }}
-              onDeleteProfile={handleDeleteProfile}
-              deleteProfilePending={deleteProfilePending}
-            />
-            <UserEventBell
-              currentUserId={authenticatedSession.id}
-              viewedUserId={viewedUser?.id ?? authenticatedSession.id}
-              isOwnDashboard={isOwnDashboard}
-              friendIds={
-                favorites?.map((favorite) => favorite.favoriteUserId) || []
-              }
-            />
-            <Link
-              href="/cinematch"
-              aria-label="Abrir CineMatch"
-              title="CineMatch"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full text-brand-ink transition hover:bg-brand-ink/5 hover:text-brand-gold"
-            >
-              <Shuffle size={20} />
-            </Link>
-          </div>
-        </nav>
+                onLogout={handleLogout}
+                avatarMutationPending={avatarMutation.isPending}
+                adminUsername={ADMIN_USERNAME}
+                onChangePassword={handleChangePassword}
+                onAdminReset={handleAdminReset}
+                onSaveAvatar={async (avatarId, displayName) => {
+                  await avatarMutation.mutateAsync({
+                    userId: authenticatedSession.id,
+                    avatarId,
+                  });
+                  if (displayName !== currentRankedUser?.display_name) {
+                    await updateUserProfile(authenticatedSession.id, {
+                      display_name: displayName,
+                    });
+                    await refetchUsers();
+                  }
+                }}
+                onDeleteProfile={handleDeleteProfile}
+                deleteProfilePending={deleteProfilePending}
+              />
+            </>
+          }
+          right={
+            <>
+              <UserEventBell
+                currentUserId={authenticatedSession.id}
+                viewedUserId={viewedUser?.id ?? authenticatedSession.id}
+                isOwnDashboard={isOwnDashboard}
+                onBadgeChange={setUnseenCount}
+                friendIds={
+                  favorites?.map((favorite) => favorite.favoriteUserId) || []
+                }
+              />
+              <Link
+                {...cineMatchPage.linkProps}
+                aria-label={
+                  cineMatchPage.active ? "Fechar CineMatch" : "Abrir CineMatch"
+                }
+                aria-current={cineMatchPage.active ? "page" : undefined}
+                title="CineMatch"
+                className={clsx(
+                  "inline-flex h-11 w-11 items-center justify-center rounded-full text-brand-ink transition hover:bg-brand-ink/5 hover:text-brand-gold",
+                  cineMatchPage.active && "bg-brand-gold/12 text-brand-gold!",
+                )}
+              >
+                <Shuffle size={20} />
+              </Link>
+            </>
+          }
+        />
       )}
     </div>
   );

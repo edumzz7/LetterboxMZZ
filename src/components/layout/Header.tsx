@@ -63,15 +63,21 @@ const Header = ({
               <span className="text-brand-gold">R</span>ats
             </Link>
             {dashboardHref && (
-              <Link
-                href={dashboardHref}
-                onClick={onGoDashboard}
-                aria-label="Ir para a minha dashboard"
-                title="Minha dashboard"
-                className="hidden h-11 w-11 items-center justify-center rounded-full text-brand-ink transition hover:bg-brand-ink/5 hover:text-brand-gold lg:inline-flex"
-              >
-                <House size={20} />
-              </Link>
+              <>
+                <span aria-hidden="true" className="text-brand-line lg:hidden">
+                  |
+                </span>
+                <Link
+                  href={dashboardHref}
+                  onClick={onGoDashboard}
+                  aria-label="Ir para a minha dashboard"
+                  title="Minha dashboard"
+                  // A margem negativa mantém o toque de 44px sem aumentar a barra.
+                  className="-mx-3 -my-2 inline-flex h-11 w-11 items-center justify-center rounded-full text-brand-ink transition hover:bg-brand-ink/5 hover:text-brand-gold lg:mx-0 lg:my-0"
+                >
+                  <House size={20} />
+                </Link>
+              </>
             )}
           </div>
           <div className="flex w-full min-w-0 justify-center">
@@ -142,11 +148,16 @@ const Header = ({
           </nav>
         )}
       </header>
+      {/* Reserva a altura da barra fixa: abaixo de lg, logo e busca ficam em duas linhas. */}
       <div
         aria-hidden="true"
         className={clsx(
           "shrink-0",
-          hideTabs ? "h-17" : hideTabsOnDesktop ? "h-31 lg:h-17" : "h-31",
+          hideTabs
+            ? "h-26 sm:h-28 lg:h-17"
+            : hideTabsOnDesktop
+              ? "h-31 lg:h-17"
+              : "h-31",
         )}
       />
     </>

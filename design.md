@@ -238,3 +238,9 @@ O poster é o protagonista. Na interação, use escala lenta e pequena (`group-h
 - Cada botão abre e fecha no mesmo toque.
 - Camadas: menu lateral (60), pílula (70), engrenagem e seus modais (80).
 - Com qualquer modal aberto, a barra recolhe e o "+" vai para trás do fundo do modal.
+
+## Barra do topo no celular e no tablet
+
+- "CINERATS | casinha", centralizados: o nome leva à home geral, a casinha à dashboard pessoal.
+- A reserva no fluxo acompanha a altura da barra (104px; 112px a partir de 640px).
+- No celular, o espaço acima do primeiro cartão é igual ao das laterais.

@@ -855,7 +855,7 @@ function App() {
   };
   return (
     <div className="min-h-screen overflow-x-clip bg-brand-bg text-brand-text">
-      <div className="mx-auto flex w-full max-w-425 flex-col gap-6 px-3 pb-24 pt-0 sm:px-6 lg:px-8 lg:pb-6 lg:pt-0">
+      <div className="mx-auto flex w-full max-w-425 flex-col gap-3 px-3 pb-24 pt-0 sm:gap-6 sm:px-6 lg:px-8 lg:pb-6 lg:pt-0">
         <AppHeader
           activeTab={activeTab}
           tabHref={(tab) => profileTabPath(authenticatedSession.username, tab)}

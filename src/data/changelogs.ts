@@ -18,9 +18,11 @@ export const CHANGELOGS: ChangelogEntry[] = [
     title: "Celular de cara nova e séries mais fáceis de registrar",
     summaryItems: [
       "No celular, um botão + reúne menu, configurações, notificações e CineMatch.",
-      "Ao adicionar uma série, informe o último episódio visto e tudo até ele é marcado.",
       "As notificações agora levam direto ao filme, série ou perfil.",
       "Na página do filme ou da série, toque no número de membros para ver quem assistiu.",
+      "Chegou o modo claro! Na engrenagem do seu perfil, escolha entre Matinê, Noturna ou Automático.",
+      "Chegou a página do Oscar! Veja os indicados e registre seus palpites em 16 categorias.",
+      "Agora você pode dar nota e escrever resenhas de episódios e temporadas, não só da série inteira.",
     ],
     items: [
       "No celular, a barra inferior virou um botão +, que se abre para os lados com menu, configurações, notificações e CineMatch.",
@@ -33,6 +35,8 @@ export const CHANGELOGS: ChangelogEntry[] = [
       "O botão Home não some mais do menu quando você está no perfil de outra pessoa.",
       "Na página do Oscar, a categoria escolhida fica no endereço: dá para recarregar e compartilhar.",
       "No app instalado, a tela não dá mais zoom sem querer. No navegador, o zoom continua.",
+      "No celular, a casinha ao lado de “CineRats” leva à sua dashboard; o nome continua levando à página inicial.",
+      "No celular e no tablet, a barra do topo não cobre mais o começo das páginas.",
     ],
   },
   {
